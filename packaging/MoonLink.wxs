@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" UpgradeCode="68AB881B-AD23-493B-8A37-4BB7B7067B2F" Name="月桥远程" Language="2052" Codepage="936" Version="$(var.Version)" Manufacturer="MoonLink">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" SummaryCodepage="936" Description="月桥远程 · 同一套软件控制和共享 Windows 桌面" />
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="这台电脑已经安装了更新版本的月桥远程。" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="MoonLink.ico" SourceFile="$(var.Icon)" />
+    <Binary Id="AppIcon" SourceFile="$(var.Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="MoonLink.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="DESKTOP_LINK" Value="1" />
+    <Property Id="OSBUILD">
+      <RegistrySearch Id="WindowsBuildNumber" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" Win64="yes" />
+    </Property>
+    <Condition Message="月桥远程需使用 Windows 10 或 11 的 64 位版本。">Installed OR (VersionNT64 AND 10240 &lt;= OSBUILD)</Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="AppHome" Name="MoonLink">
+          <Directory Id="INSTALLDIR" Name="Application">
+            <?include Files.wxi?>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="StartShortcut" Win64="yes" Guid="BFCDC0B1-11AA-47B6-945A-5FB6A16E28C5">
+          <RemoveFolder Id="EmptyAppHome" Directory="AppHome" On="uninstall" />
+          <Shortcut Id="OpenMoonLink" Name="月桥远程" Target="[INSTALLDIR]MoonLink.exe" Icon="MoonLink.ico" Description="月桥远程 · 控制其他电脑或共享这台电脑" WorkingDirectory="INSTALLDIR" />
+          <RegistryValue Root="HKCU" Key="Software\MoonLink\Setup" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+      <Directory Id="DesktopFolder">
+        <Component Id="DesktopShortcut" Win64="yes" Guid="3611CCF8-0F67-49A0-90B8-4D34326C057F">
+          <Condition>DESKTOP_LINK</Condition>
+          <Shortcut Id="DesktopMoonLink" Name="月桥远程" Target="[INSTALLDIR]MoonLink.exe" Icon="MoonLink.ico" WorkingDirectory="INSTALLDIR" />
+          <RegistryValue Root="HKCU" Key="Software\MoonLink\Setup" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+    <Feature Id="MoonLink" Title="月桥远程" Display="hidden" Level="1">
+      <ComponentRef Id="StartShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+      <?include Components.wxi?>
+    </Feature>
+    <UIRef Id="WixUI_Common" />
+    <UI>
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Microsoft YaHei UI" Size="9" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Microsoft YaHei UI" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Microsoft YaHei UI" Size="10" Bold="yes" />
+      <TextStyle Id="MoonTitle" FaceName="Microsoft YaHei UI" Size="15" Bold="yes" Red="38" Green="82" Blue="201" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <Property Id="WixUI_Mode" Value="Minimal" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="CancelDlg" />
+      <DialogRef Id="ExitDialog" />
+      <Dialog Id="WelcomeMoon" Width="370" Height="270" Title="安装月桥远程">
+        <Control Id="Logo" Type="Icon" X="21" Y="13" Width="42" Height="42" IconSize="48" Text="AppIcon" FixedSize="yes" />
+        <Control Id="Title" Type="Text" X="67" Y="12" Width="270" Height="27" Text="{\MoonTitle}月桥远程   MoonLink" />
+        <Control Id="Tagline" Type="Text" X="68" Y="39" Width="278" Height="18" Text="Windows x64    ·    $(var.Version)" />
+        <Control Id="Line" Type="Line" X="20" Y="64" Width="330" Height="0" />
+        <Control Id="Lead" Type="Text" X="23" Y="75" Width="322" Height="19" Text="{\WixUI_Font_Title}两台电脑安装同一个月桥，即可双向连接" />
+        <Control Id="Note" Type="Text" X="23" Y="99" Width="326" Height="41" Text="内含 Moonlight 与 Sunshine。个人网络中，运行月桥的设备可以互相查看和操作桌面，无需在连接时确认。只添加你自己的电脑。退出月桥即可停止共享。" />
+        <Control Id="TargetLabel" Type="Text" X="23" Y="143" Width="325" Height="17" Text="安装位置（仅当前 Windows 用户）" />
+        <Control Id="Location" Type="Text" X="23" Y="162" Width="325" Height="31" Text="%LOCALAPPDATA%\MoonLink\Application" />
+        <Control Id="Desktop" Type="CheckBox" X="23" Y="199" Width="260" Height="16" Property="DESKTOP_LINK" CheckBoxValue="1" Text="创建桌面快捷方式" />
+        <Control Id="LineBottom" Type="Line" X="0" Y="225" Width="370" Height="0" />
+        <Control Id="Install" Type="PushButton" X="192" Y="236" Width="85" Height="22" Text="安装月桥" Default="yes">
+          <Publish Event="EndDialog" Value="Return">1</Publish>
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="285" Y="236" Width="65" Height="22" Text="取消" Cancel="yes">
+          <Publish Event="SpawnDialog" Value="CancelDlg">1</Publish>
+        </Control>
+      </Dialog>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999">1</Publish>
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg">1</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg">1</Publish>
+      <InstallUISequence>
+        <Show Dialog="WelcomeMoon" Before="ProgressDlg">NOT Installed</Show>
+      </InstallUISequence>
+    </UI>
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="打开月桥，选择你的电脑并点击「进入桌面」。请在添加新设备时核对设备 ID。退出月桥后，这台电脑将离线。" />
+  </Product>
+</Wix>

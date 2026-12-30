@@ -1,0 +1,12 @@
+@moonlinkPaths path /moonlink/v1 /moonlink/health
+handle @moonlinkPaths {
+    uri strip_prefix /moonlink
+    reverse_proxy https://127.0.0.1:40443 {
+        header_up X-MoonLink-IP {remote_host}
+        transport http {
+            tls_server_name moonlink.invalid
+            tls_trust_pool file /config/moonlink.crt
+        }
+        stream_close_delay 5m
+    }
+}

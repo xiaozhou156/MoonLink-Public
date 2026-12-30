@@ -1,0 +1,12 @@
+*.qm binary
+*.ico binary
+*.icns binary
+*.fxc binary
+*.png binary
+*.svg text eol=lf
+*.cpp diff=cpp
+*.h diff=cpp
+*.cs diff=csharp
+*.py diff=python
+*.md diff=markdown
+
