@@ -21,8 +21,8 @@ dialogs={d for d, in query("SELECT Dialog FROM Dialog",1)}
 assert {"WelcomeMoon","ProgressDlg","ExitDialog"}<=dialogs
 controls=dict(query("SELECT Control,Text FROM Control WHERE Dialog_='WelcomeMoon'",2))
 assert '内含 Moonlight' in controls['Note'] and '安装月桥' in controls['Install']
-assert all(part in controls['Note'] for part in ('个人网络','互相查看和操作桌面','退出月桥'))
-assert '允许本机被控' not in controls['Note'] and '首次连接需' not in controls['Note']
+assert all(part in controls['Note'] for part in ('通用版不预设网络','首次连接时请核对设备并确认授权','退出月桥'))
+assert '个人网络' not in controls['Note'] and '无需在连接时确认' not in controls['Note']
 assert 'WIXUI_EXITDIALOGOPTIONALTEXT' in props
 print("PASS Chinese UI, desktop and Start shortcuts, per-user scope, no service installation")
 directories={k:(parent,name.split('|')[-1]) for k,parent,name in query("SELECT * FROM Directory",3)}
