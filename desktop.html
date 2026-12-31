@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-2lILK3u24yCzhwAmYf3uCv22zZWYpXTkiXaPShD3uVc='; img-src 'self' data: https://xiaozhou156.github.io/MoonLink-Public/lake.png; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>月桥远程 · MoonLink</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#19243d;--muted:#758199;--line:#e6eaf2;--tint:#edf3ff;--blue:#3065f6;--deep:#1d52e5;--success:#109c72;--pale:#f7f9fc;--nav:192px;--shadow:0 3px 8px #21356306,0 1px 2px #21356304;color-scheme:light}
+[data-theme=dark]{--bg:#202124;--panel:#2b2c2f;--ink:#e8eaed;--muted:#b2b5b9;--line:#414347;--tint:#383a3e;--blue:#a8c7fa;--deep:#c3d9fc;--success:#81c995;--pale:#343538;--shadow:0 1px 3px #00000018;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;user-select:none;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;white-space:nowrap;border:0;background:none;padding:0;transition:color .15s,background .15s,box-shadow .15s,transform .15s}button:disabled{cursor:default;opacity:.52}button:active:not(:disabled){transform:scale(.97)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #72a3ff;outline-offset:2px}svg{display:block;flex-shrink:0}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.4px}h2{font-size:18px}h3{font-size:16px}p{line-height:1.7}small,.small{font-size:12px}.muted,small{color:var(--muted)}.row,.spread,.col,.stack,.btn,.bar{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.col,.stack{flex-direction:column;align-items:stretch}.stack{gap:17px}.grow{flex:1;min-width:0}.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.line{height:1px;background:var(--line)}.vr{height:15px;width:1px;background:var(--line);margin:0 4px}.icon{width:32px;height:32px;border-radius:8px;color:var(--muted);flex-shrink:0}.icon:hover,.quiet:hover{color:var(--blue);background:var(--tint)}.btn{display:inline-flex;padding:0 17px;height:38px;border-radius:9px;font-weight:600;gap:7px;border:1px solid var(--line);background:var(--panel);font-size:13px}.btn:hover:not(:disabled){color:var(--blue);border-color:var(--blue)}.primary,.primary:hover:not(:disabled){background:#3266fa;color:#fff;border-color:transparent;box-shadow:0 4px 10px #2c61fa20}.primary:hover:not(:disabled){background:#2156e8}.soft{background:var(--tint);border-color:transparent;color:var(--blue)}.link{color:var(--blue);font-weight:500;font-size:13px;gap:4px}.link:hover{color:var(--deep)}.danger{color:#eb5359}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:.4px;height:86px;padding-left:12px}.brand svg{filter:drop-shadow(0 4px 7px #3065f62e)}aside{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--panel);border-right:1px solid var(--line);padding:0 14px 17px;z-index:2}nav{margin-top:20px;display:flex;gap:7px;flex-direction:column}.nav{display:flex;justify-content:flex-start;gap:13px;padding:0 17px;border-radius:10px;height:46px;color:var(--muted);font-size:14px;font-weight:500}.nav:hover{background:var(--pale);color:var(--ink)}.nav.active{background:var(--tint);color:var(--blue);font-weight:700}.nav.active svg{stroke-width:2.1}.nav .count{margin-left:auto;font-size:12px}.group{margin:22px 16px 4px;color:var(--muted);font-size:12px}.bottom{margin-top:auto;display:flex;flex-direction:column;gap:5px}.self{margin-top:9px;padding:19px 6px 0;border-top:1px solid var(--line);text-align:left}.avatar{width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;flex-shrink:0}.self .ellipsis{font-weight:600;font-size:13px}.self small{font-weight:400}.bar{height:51px;padding:0 26px 0 22px;justify-content:flex-end;gap:15px;font-size:12px;color:var(--muted);position:relative}.bar.native{padding-right:0}.bar .icon{width:29px;height:29px}.win{gap:0;align-self:stretch}.win button{width:45px;color:var(--ink)}.win button:hover{background:var(--line)}.win .exit:hover{background:#e81123;color:white}.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:6px;background:var(--tint);color:var(--blue);padding:4px 9px;font-weight:500}.status{gap:7px;color:var(--muted);font-size:12px}.status b{font-weight:500;color:var(--ink)}.dot{display:inline-block;border-radius:50%;width:7px;height:7px;background:#aab2c1;flex-shrink:0}.on{background:#21c493}.ok{color:var(--success)}.amber{color:#dd8b26}.star{color:#f4ae29}.shell{margin-left:var(--nav);height:100vh;display:flex;flex-direction:column}.shell>section{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--line) transparent}main{max-width:1350px;margin:auto;padding:10px clamp(24px,3.25vw,52px) 24px}header{height:44px;margin-bottom:23px;gap:16px!important}.title{gap:12px}.title small{margin-top:5px;font-size:13px}.tools{gap:12px}.search{background:var(--panel);height:38px;padding:0 11px;border:1px solid var(--line);border-radius:9px;gap:8px;color:var(--muted)}.search input{font-size:13px;border:0;outline:none;background:none;width:137px;color:var(--ink)}input::placeholder{color:var(--muted);opacity:.86}.search:focus-within{border-color:var(--blue)}.seg{padding:3px;border-radius:9px;background:var(--line);gap:2px}.seg button{height:29px;width:34px;border-radius:6px;color:var(--muted)}.seg button.active{color:var(--blue);background:var(--panel);box-shadow:0 1px 3px #00103910}
+.hero{position:relative;padding:29px 35px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:18px;color:white;background:#152c58 center 49%/cover no-repeat;isolation:isolate;min-height:clamp(246px,22vw,320px);box-shadow:0 6px 16px #12307314;overflow:hidden}.kicker{gap:7px;color:#e4ecff;font-size:13px}.hero h2{font-size:clamp(27px,2.65vw,40px);letter-spacing:.5px;margin:9px 0 4px;max-width:80%;line-height:1.42}.hero::after,.screen{background-image:url(lake.png)}.hero::after{content:"";position:absolute;z-index:-2;inset:0;background-size:cover;background-position:inherit}.hero::before{position:absolute;inset:0;content:"";z-index:-1;background-image:linear-gradient(90deg,#071537ad,#0a1b4955 36%,transparent 66%)}.hero .info{gap:14px;color:#eef4ff;font-size:13px;flex-wrap:wrap}.hero .info .row{gap:7px}.hero .dot{background:#47edb4;box-shadow:0 0 0 4px #29e1aa21}.hero .vr{background:#ffffff52;height:12px;margin:0}.hero .actions{gap:12px;margin-top:29px}.hero .btn{height:44px;padding:0 23px;font-size:14px;gap:9px;border-radius:10px}.glass,.glass.icon{color:white;background:#ffffff1f;backdrop-filter:blur(16px);border:1px solid #ffffff38}.glass:hover:not(:disabled){background:#ffffff36;color:white;border-color:#ffffff70}.hero .corner{position:absolute;right:18px;top:17px;gap:7px}.corner button{height:32px;width:32px;border-radius:9px;background:#13235350;color:#fff;backdrop-filter:blur(8px)}.corner button:hover{background:#152c61a1}.corner .star{color:#ffce55}.hero .profile{position:absolute;bottom:17px;right:18px;gap:8px;padding:6px 11px;border-radius:8px;font-size:12px;background:#03123566;color:#fff;backdrop-filter:blur(12px)}.profile:hover{background:#031235aa}.subhead{margin:26px 0 15px;height:32px}.subhead h2{font-size:17px}.subhead .muted{font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card,.box{border-radius:15px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}.card{position:relative;min-width:0;transition:box-shadow .18s,border-color .18s;display:flex;flex-direction:column;cursor:pointer;padding:16px 18px 15px}.card:hover{border-color:#779aff88;box-shadow:0 8px 22px #1938780c}.card .icon{height:28px;width:28px}.card .icons{gap:1px;margin-right:-6px}.card .summary{gap:13px;min-height:91px;margin:3px 0 8px}.card .summary>svg{width:33%;max-width:108px;height:auto}.card .summary h3{font-size:16px;font-weight:650}.card .summary small{display:block;margin-top:4px;font-size:12px}.card .foot{border-top:1px solid var(--line);padding-top:13px;min-height:45px}.foot .btn{height:31px;padding:0 13px;font-size:12px;border-radius:8px}.quality{font-size:12px;color:var(--muted);gap:6px}.quality svg{color:var(--success)}.offline .summary>svg{filter:grayscale(.9);opacity:.68}.offline .quality svg{color:var(--muted)}.list{display:flex;flex-direction:column;gap:10px}.list .card{flex-direction:row;align-items:center;gap:16px;padding:11px 18px}.list .card .summary{order:-2;margin:0;flex:1;min-height:57px;min-width:120px}.list .summary>svg{width:63px}.list .card>.spread:first-child{display:contents}.list .card .icons{order:4}.list .card .foot{border:0;padding:0;width:37%;gap:12px}.list .card .foot .btn{min-width:88px}.card .status{gap:6px}.card .status .dot{margin:0 2px}.list .card .status{width:13%}.empty{padding:45px 20px;text-align:center;align-items:center}.empty .avatar{width:54px;height:54px;border-radius:16px}.notice{padding:13px 17px;background:var(--tint);color:var(--blue);border-radius:11px;font-size:13px;margin-top:15px}.box{padding:22px 25px}.box h3{font-weight:650}.setting{padding:17px 0;border-bottom:1px solid var(--line);gap:18px}.setting:last-child{padding-bottom:0;border:0}.setting small{display:block;margin-top:3px}.setting>div:first-child{min-width:0}.field,select{border:1px solid var(--line);background:var(--pale);padding:0 12px;height:39px;border-radius:8px;width:100%;min-width:0;font-size:13px;user-select:text}select{width:175px}.switch{border-radius:100px;background:var(--line);height:24px;width:43px;position:relative;flex-shrink:0}.switch:after{content:"";width:18px;height:18px;border-radius:10px;background:white;box-shadow:0 1px 4px #14244324;position:absolute;top:3px;left:3px;transition:transform .15s}.switch.active{background:#3266fa}.switch.active:after{transform:translate3d(19px,0,0)}.switch{contain:layout paint;transition:background-color .14s ease-out;touch-action:manipulation}.switch:after{transform:translate3d(0,0,0);transition:transform .145s cubic-bezier(.2,.76,.3,1);will-change:transform}.switch:active:not(:disabled){transform:none}.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.preset{border:1px solid var(--line);border-radius:12px;padding:17px 13px;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;background:var(--panel)}.preset.active,.preset:hover{border-color:var(--blue);background:var(--tint);color:var(--blue)}.preset svg{margin-right:2px}.preset small{white-space:normal}.range{width:215px}.range input{min-width:0;flex:1;accent-color:var(--blue)}.range b{min-width:61px;font-size:13px}.history .avatar{border-radius:10px}.history:first-child{padding-top:0}.code{font-family:Consolas,monospace;user-select:text}.wrap{overflow-wrap:anywhere}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tools .icon{width:30px}.center{text-align:center;align-items:center}.hint{font-size:13px;color:var(--muted);line-height:1.75}.quiet{padding:6px;border-radius:6px;color:var(--muted);font-size:13px}
+
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);width:min(435px,92vw);max-height:90vh;border-radius:18px;padding:23px 25px 25px;box-shadow:0 25px 75px #101c3940}dialog::backdrop{background:#07132866;backdrop-filter:blur(2px)}dialog[open]{animation:appear .16s ease-out}.dialogbody{margin-top:18px;gap:15px}.dialogbody .actions{justify-content:flex-end;gap:9px;margin-top:5px;flex-wrap:wrap}.dialogbody .preview{background:var(--pale);padding:15px;border-radius:12px}.preview>svg{width:84px;height:auto}.dialogbody label{display:flex;flex-direction:column;gap:8px;font-size:13px}.dialogbody .setting{padding:9px 0 12px}.dialogbody .setting:last-child{padding-bottom:2px}.option{padding:13px 14px;border:1px solid var(--line);background:var(--pale);border-radius:10px;justify-content:flex-start;text-align:left;white-space:normal;gap:12px}.option:hover{background:var(--tint);border-color:var(--blue)}.option>.avatar{border-radius:9px;background:var(--panel);width:38px;height:38px}.option b{display:block;overflow-wrap:anywhere;font-weight:600}.option small{display:block}.pill{font-size:12px;border-radius:7px;padding:4px 8px}.spin{animation:spin .95s linear infinite}.toast{position:fixed;bottom:30px;left:50%;max-width:90%;z-index:5;transform:translateX(-50%);border-radius:10px;background:#1a243b;color:white;padding:11px 19px;box-shadow:0 9px 30px #13193633;font-size:13px;pointer-events:none;display:none}.toast.show{display:block}.screen{border-radius:14px;aspect-ratio:16/9;background-position:center;background-size:cover;display:flex;align-items:flex-end;justify-content:center;padding:12px}.screen>span{color:#fff;background:#0e2243ad;backdrop-filter:blur(16px);padding:6px 14px;font-size:12px;border-radius:8px}#modal.wide{width:min(600px,92vw)}@keyframes spin{to{transform:rotate(360deg)}}@keyframes appear{from{transform:translateY(3px)}}
+@media(min-width:1450px){:root{--nav:213px}.grid{gap:22px}.card{padding:20px 23px}.card .summary{min-height:110px}.card .summary h3{font-size:18px}main{padding-top:24px}.hero{padding-left:46px}.subhead{margin:32px 0 19px}}
+@media(max-width:1160px){:root{--nav:169px}aside{padding:0 11px 16px}.brand{font-size:19px;padding-left:6px}.nav{padding:0 13px}.card{padding:13px 14px}.grid{gap:12px}.card .summary{gap:9px;min-height:81px}.card .summary h3{font-size:15px}.hero{padding:24px 29px}.search input{width:95px}main{padding-left:25px;padding-right:25px}.card .foot .btn{padding:0 10px}}
+@media(max-width:1000px){:root{--nav:78px}aside{padding:0 8px 12px}.nav{padding:0;justify-content:center;gap:3px;flex-direction:column;height:61px;font-size:11px}.nav .count,.brand span,.self .grow,.group{display:none}.brand,.self{justify-content:center;padding-left:0;padding-right:0}.brand{height:67px}nav{margin-top:8px}.hero{min-height:224px}.grid{gap:11px}.bar{height:45px}.title small{display:none}.list .card{gap:9px}.preset{font-size:13px}.preset .row{gap:6px}.card .quality{font-size:11px;gap:4px}.card .summary>svg{width:30%}.card .summary h3{font-size:14px}.tools{gap:7px}.card .foot .btn{padding:0 8px}}
+@media(max-height:660px){.brand{height:63px}nav{margin-top:5px;gap:3px}.group{margin-top:9px}.bar{height:41px}header{margin-bottom:15px}.subhead{margin:17px 0 10px}.hero{min-height:207px;padding-top:19px;padding-bottom:19px}.hero .actions{margin-top:19px}.card .summary{min-height:70px}.card{padding-top:10px;padding-bottom:12px}.nav{max-height:47px}.self{margin-top:3px;padding-top:10px}}
+@media(max-width:830px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .profile{display:none}.hero h2{max-width:94%}.hero .btn{padding:0 14px}.hero .info{gap:9px}.search input{width:76px}.tools{gap:5px}.search{padding:0 7px}.bar{gap:9px}.list .card .summary>svg{display:none}.list .card .status{display:none}.list .card .foot{width:42%}.card .summary>svg{width:32%}.box{padding:18px}.presets{gap:7px}.preset .row{font-size:12px}.preset{padding:11px 9px}.range{width:180px}main{padding:10px 19px 28px}}
+@media(max-width:680px){:root{--nav:0px}aside{inset:auto 0 0;width:100%;height:68px;display:flex;flex-direction:row;padding:4px 9px;border-top:1px solid var(--line);border-right:0}nav,.bottom{display:contents}.brand,.self,.bottom .help{display:none}.nav{flex:1;height:100%;max-height:100%}.shell{height:calc(100dvh - 68px)}main{padding:6px 15px 21px}.bar{padding:0 15px;justify-content:space-between}.bar .vr{display:none}.bar .grow{display:none}header{margin-bottom:12px;height:auto;min-height:38px;flex-wrap:wrap;gap:8px!important}h1{font-size:21px}.title small,.search,.seg{display:none}.tools .btn{height:34px;padding:0 12px}.hero{min-height:218px;border-radius:14px;padding:19px;background-position:62% 50%;}.hero::before{background-image:linear-gradient(90deg,#041439d9,#07163649 76%)}.hero h2{font-size:24px;margin-top:13px}.hero .info{font-size:12px}.hero .info .vr{display:none}.hero .actions{gap:8px;margin-top:24px}.hero .btn{height:39px;font-size:13px;gap:6px}.grid{grid-template-columns:1fr}.card{padding:12px 17px}.card .summary{min-height:61px;margin:0 0 8px;gap:16px}.card .summary>svg{width:78px}.card .summary h3{font-size:16px}.card .quality{font-size:12px}.subhead{margin:18px 0 10px}.list .card{padding:10px 12px;gap:4px}.list .card .summary{min-width:0}.list .card .foot{width:auto}.list .quality,.list .summary small{display:none}.two{grid-template-columns:1fr}.presets{grid-template-columns:1fr}.preset{flex-direction:row;justify-content:space-between}.setting{gap:8px}.setting select{width:132px}.setting small{font-size:11px}.range{width:149px}.bar .badge{margin-right:auto}.box{padding:16px}.setting.history{flex-wrap:wrap}.history .avatar{display:none}.history .btn{padding:0 10px}.history .grow{min-width:110px}.hero .corner{top:13px;right:13px}.nav svg{width:20px}.hero .info .os{display:none}.hero .profile{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.range{width:min(355px,51%);gap:9px}.range input[type=range]{width:0;flex:1;cursor:pointer}.range .field{flex:0 0 80px;padding:0 6px;text-align:center;height:35px;font-weight:600}.range span{font-size:13px}.range .field:invalid{border-color:#d78c25}.warning{font-size:12px;color:#b27015;margin-top:5px}[data-theme=dark] .warning{color:#ffca77}@media(max-width:680px){.setting:has(.range){align-items:flex-start;flex-direction:column}.range{width:100%}}
+#rateWarn{margin:0;min-height:21px}#rateWarn[hidden]{display:block;visibility:hidden}.range input[type=range]{touch-action:pan-y}
+.tabsWrap{border-bottom:1px solid var(--line);gap:6px}.tabs{gap:22px}.tab{height:41px;gap:7px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent}.tab.selected,.tab:hover{color:var(--blue);border-color:var(--blue)}.tab.selected{font-weight:650}.rateTip{margin-top:8px;gap:8px;flex-wrap:wrap}.rateTip .link{font-size:12px}.rateSection{padding-bottom:12px}.keysGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}kbd{padding:3px 8px;background:var(--pale);color:var(--blue);border-radius:6px;border:1px solid var(--line);font-weight:600}.rateBox{gap:12px}.nav.engine{white-space:nowrap}.switch:disabled{opacity:.42}.switch:disabled:after{transform:translate3d(0,0,0)}@media(max-width:1050px){.tabsWrap small{display:none}}@media(max-width:680px){.tabs{gap:15px}.tab{font-size:13px}.tab svg{display:none}.rateBox{flex-direction:column;align-items:stretch}.nav.engine{display:none}.keysGrid{grid-template-columns:1fr}.rateTip .warning{font-size:11px}.rateTip{gap:4px}.rateTip .link{font-size:11px}}@media(max-height:620px) and (min-width:681px){.nav{max-height:40px}aside{overflow:auto}.group{margin:5px 13px 0}.nav.engine{margin-top:5px}}@media(max-height:580px) and (max-width:1000px) and (min-width:681px){.nav{gap:1px}.nav svg{width:17px;height:17px}.self{padding-top:5px}}
+.appTile{padding:9px 7px 9px 10px;gap:5px;border:1px solid var(--line);border-radius:12px}.appTile:hover{background:var(--tint)}.appGo{text-align:left;gap:11px;justify-content:flex-start}.appGo b,.appGo small{display:block}.appGo b{font-size:13px}.appGo small{margin-top:3px}.art{width:49px;height:61px;border-radius:8px;display:grid;place-items:center;color:#fff;flex-shrink:0;background:linear-gradient(145deg,#779dff,#2d4ce3);overflow:hidden}.art img{width:100%;height:61px;object-fit:cover}.art1{background:linear-gradient(150deg,#3c8ab4,#132648)}.art2{background:linear-gradient(145deg,#6670e0,#7b40c4)}.art3{background:linear-gradient(145deg,#43c6a2,#04789f)}.appsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:45vh;overflow:auto}.appTile .icon{width:26px}.appsGrid>p{grid-column:1/-1}.dialogbody .setting .link{flex-shrink:0}.row.appActions{gap:8px;flex-wrap:wrap;justify-content:space-between}.row.appActions .link{font-size:12px}.dialogbody h3.wrap{word-break:break-word}@media(max-width:600px){.appsGrid{grid-template-columns:1fr}}
+[data-theme=dark] aside{background:#28292c;border-right-color:#37383b}
+[data-theme=dark] .hero{background-color:#242528;box-shadow:0 4px 12px #0002}
+[data-theme=dark] .hero::after{filter:saturate(.52) brightness(.86)}
+[data-theme=dark] .hero::before{background:linear-gradient(90deg,#1c1d20e8,#2122268a 35%,transparent 76%)}
+[data-theme=dark] .hero .info,[data-theme=dark] .kicker{color:#e8eaed}
+[data-theme=dark] .hero .profile,[data-theme=dark] .corner button{background:#20212488}
+[data-theme=dark] .hero .profile:hover,[data-theme=dark] .corner button:hover{background:#202124cc}
+[data-theme=dark] .card{background:#303134;border-color:#3c4043}
+[data-theme=dark] .card:hover{border-color:#777b82;box-shadow:0 5px 18px #0002}
+[data-theme=dark] .card:not(.offline) .summary>svg{filter:saturate(.7)}
+[data-theme=dark] .brand svg{filter:saturate(.7)}
+[data-theme=dark] .soft,[data-theme=dark] .nav.active,[data-theme=dark] .seg button.active{background:#3c4043}
+[data-theme=dark] .nav.active{color:#aecbfa}
+[data-theme=dark] .badge,[data-theme=dark] .avatar{background:#3c4043;color:#d7d9dd}
+[data-theme=dark] .primary{background:#a8c7fa;color:#062e6f;box-shadow:none}
+[data-theme=dark] .primary:hover:not(:disabled){background:#c2d9ff;color:#062e6f}
+[data-theme=dark] .switch{background:#606368}
+[data-theme=dark] .switch.active{background:#a8c7fa}
+[data-theme=dark] .switch.active:after{background:#08428c}
+[data-theme=dark] .range input{accent-color:#a8c7fa}
+[data-theme=dark] .seg{background:#303134}
+[data-theme=dark] .star{color:#fdd663}
+[data-theme=dark] .on,[data-theme=dark] .hero .dot{background:#81c995;box-shadow:none}
+[data-theme=dark] .toast{background:#e8eaed;color:#202124;box-shadow:0 6px 18px #0004}
+[data-theme=dark] dialog::backdrop{background:#10101199}
+[data-theme=dark] .danger{color:#f28b82}
+/* In-app connection sheets and the interactive offline demonstration */
+.pinCode{display:flex;justify-content:center;gap:12px;margin:12px 0}
+.pinCode b{font:600 34px/68px "Segoe UI",sans-serif;width:56px;text-align:center;color:var(--blue);background:var(--tint);border-radius:12px;user-select:text;font-variant-numeric:tabular-nums}
+.sessionTarget{padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--pale)}
+.sessionTarget>svg{width:68px;height:51px}.sessionTarget small{display:block;margin-top:4px}
+.mlRail{display:flex;justify-content:space-between;padding:8px 2px 4px;position:relative}
+.mlRail:before{content:"";position:absolute;height:1px;background:var(--line);top:21px;left:9%;right:9%}
+.mlRail>div{z-index:1;display:flex;align-items:center;flex-direction:column;gap:8px;font-size:12px;color:var(--muted)}
+.mlRail span{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:var(--pale);border:1px solid var(--line);box-shadow:0 0 0 5px var(--panel)}
+.mlRail .now{color:var(--blue)}.mlRail .now span{background:#3266f7;border-color:transparent;color:white}.mlRail .done span{color:var(--success);background:var(--pale)}
+#flowStatus{font-size:13px;justify-content:center;color:var(--blue);padding:6px}
+.connectNote{font-size:13px;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:13px}
+.connectNote small{display:block;margin-top:2px}.connectNote>span{color:var(--blue)}
+.hostData{user-select:text}.hostData>div{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;gap:18px}.hostData small{flex:none}.hostData span{text-align:right}
+.mapping{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;max-height:47vh;overflow:auto;padding:4px;scrollbar-width:thin}.mapping label{display:flex;flex-direction:column;gap:5px;font-size:13px}.mapping select{width:100%;min-width:0}
+#demoView{position:fixed;inset:0;z-index:2000;aspect-ratio:auto;border-radius:0;outline:none;background-size:cover;background-position:center;width:100%;height:100%;overflow:hidden;color:#e8eaed;display:block;padding:0;box-shadow:0 0 0 120vmax #0008;isolation:isolate}
+#demoView[hidden]{display:none}
+#demoView:before,#demoView:after{display:none}
+#demoView.miniView{inset:6%;width:88%;height:88%;border-radius:14px;border:1px solid #ffffff30}
+.hudDock{position:absolute;top:12px;left:50%;transform:translateX(-50%);text-align:center}
+.hudBar{height:68px;border-radius:18px;display:flex;align-items:center;padding:6px 9px;gap:7px;background:#202124f7;box-shadow:0 4px 16px #0003;border:1px solid #ffffff26}
+.hudBrand{padding:0 12px 0 8px;font-size:15px;font-weight:600;border-right:1px solid #ffffff29;flex:none}
+.hudBrand svg{width:34px;height:34px}.hudBrand small{display:block;font-size:11px;font-weight:400;color:#a5d8c6;line-height:1.35}.hudBrand i{margin-right:5px}
+.hudBar button{width:68px;height:56px;flex-direction:column;gap:5px;font-size:12px;border-radius:11px;font-weight:500}
+.hudBar button.selected,.hudBar button:hover{color:#aacaff;background:#354359}
+.hudBar button.breakLink{color:#ffaaa5}.hudBar button.breakLink:hover,.hudBar button.breakLink.selected{background:#583539}
+.demoKey,.demoSign{display:inline-flex;padding:4px 16px;border-radius:30px;color:#e8eaed;background:#1b1c1ed9;font-size:11px;font-weight:400;text-shadow:none;align-items:center;margin-top:4px}
+.demoSign{position:absolute;bottom:22px;right:22px;gap:14px;max-width:calc(100% - 40px);font-size:12px;height:41px}
+.demoSign button{color:#b4ceff;border-left:1px solid #ffffff42;padding-left:14px}.demoSign button:hover{color:#fff}.barHandle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:95px;height:26px;align-items:start;padding-top:4px}
+.hudMini{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#202124f5;display:flex;box-shadow:0 2px 6px #0003;border:1px solid #ffffff26;border-top:none;border-radius:0 0 13px 13px;padding:2px 3px 3px;gap:2px;color:#e8eaed;text-shadow:none}
+.hudMini button{flex:none;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;line-height:1;height:31px;border-radius:8px;min-width:83px;color:inherit}
+.hudMini button:first-child svg:first-child{width:19px;height:19px}.hudMini button:first-child svg:last-child{transform:rotate(180deg)}
+.hudMini button:hover,.hudMini button.selected{color:#aacaff;background:#354359}
+.hudMini .dockQuit{color:#ffb4ab}.hudMini .dockQuit.selected,.hudMini .dockQuit:hover{color:#ffb4ab;background:#583539}
+#demoView .hudMini~.hudStats{top:48px;max-height:calc(100% - 120px)}
+.barHandle:after{content:"";width:65px;height:5px;border-radius:14px;background:#ffffffac;box-shadow:0 1px 7px #0004}
+aside.hudStats{position:absolute;left:16px;top:116px;width:338px;max-height:calc(100% - 130px);overflow:auto;scrollbar-width:thin;bottom:auto;display:block;padding:16px 17px;color:#e8eaed;background:#202124f5;border:1px solid #ffffff22;border-radius:16px;box-shadow:0 4px 12px #0002;font-size:15px;font-weight:400;text-shadow:none}
+.hudStats .row{gap:8px}.hudStats .row>svg{width:22px;height:22px}.hudStats small{font-size:11px;color:#a3a7af}.hudStats .streamSize{font-size:12px;color:#afceff;margin:10px 0}
+.hudStats .sr{height:25px;font-size:12px;color:#bdc1c6}.hudStats .sr b{font-size:13px;color:#f1f3f4;font-weight:500}.hudStats .sr.rule{border-top:1px solid #ffffff18}
+.hudStats .sr:nth-child(6) b,.hudStats .sr:nth-child(10) b{color:#91e5c9}
+@media(max-width:730px){.hudBar{gap:2px}.hudBar button{width:clamp(45px,14vw,63px);font-size:11px}.hudBrand{display:none}.mapping{grid-template-columns:1fr}.demoSign{left:18px;right:18px;justify-content:space-between}.hudStats .sr{height:22px}aside.hudStats{width:min(338px,calc(100% - 32px));top:112px;max-height:calc(100% - 188px)}}
+@media(max-height:625px){aside.hudStats{padding:10px 14px;top:94px;max-height:calc(100% - 151px)}.hudStats .sr{height:21px}.demoSign{bottom:9px}.demoKey{display:none}}
+
+
+/* The hit target and the hover fill occupy the same complete title-bar cell. */
+#bar.native{flex:none;padding-right:0}
+#bar.native .win{display:flex;align-self:stretch;align-items:stretch;flex:none;height:100%;gap:0;margin:0;padding:0}
+#bar.native .win button{display:grid;place-items:center;position:relative;align-self:stretch;flex:0 0 46px;width:46px;height:100%;min-height:100%;padding:0;margin:0;line-height:1;border:0;border-radius:0;transform:none;transition:background-color 90ms ease-out,color 80ms ease-out;cursor:default}
+#bar.native .win button:active{background:color-mix(in srgb,var(--ink) 16%,transparent);transform:none}
+#bar.native .win .exit:hover{background:#c42b1c;color:white}
+#bar.native .win .exit:active{background:#ad281c;color:white}
+#bar.native .win button:focus-visible{outline-offset:-3px}
+#bar.native .win svg{display:block;pointer-events:none;stroke-width:1.65}
+#bar.native .win .max .restoreIcon{display:none}
+#bar.native.maximized .win .max .maximizeIcon{display:none}
+#bar.native.maximized .win .max .restoreIcon{display:block}
+@media(max-width:880px){#bar.native .win button{width:42px;flex-basis:42px}}
+
+
+@media(max-width:390px){.bar{padding:0 10px;gap:6px}.bar>.status b{display:none}}
+/* Host controls and pairing */
+.hostPill{gap:6px;min-height:28px;padding:0 10px;border-radius:20px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.hostPill.live,.hostPill.waiting{color:var(--blue);background:var(--tint);border-color:transparent}
+.hostPill.sharing{color:#a62620;background:#fce8e6;border-color:transparent}
+.hostPill:hover,.hostPill:focus-visible{color:var(--deep);border-color:currentColor}
+.hostCount{margin-left:auto;font:600 12px/20px "Segoe UI";min-width:20px;border-radius:20px;color:var(--panel);background:var(--blue)}
+.hostStack{display:grid;gap:17px;grid-template-columns:minmax(0,1fr)}
+.hostIntro{position:relative;padding:0;overflow:hidden}
+.hostIntro .hostTop{gap:18px;padding:26px 25px;background:linear-gradient(116deg,var(--tint),var(--panel) 72%)}
+.hostDevice{position:relative;flex:none;line-height:0}
+.hostDevice>svg{width:123px;height:auto}
+.hostDevice>span{border-radius:50%;width:33px;height:33px;background:var(--panel);color:var(--muted);position:absolute;bottom:7%;right:5%;display:grid;place-items:center;box-shadow:0 2px 7px #0002}
+.hostDevice>span.available{color:var(--success)}
+.hostName{font-size:21px;max-width:100%;margin:3px 0}
+.hostMeta{gap:8px;font-size:13px;min-height:29px}
+.hostMeta .icon{width:26px;height:26px}
+.hostMeta .code{font-size:15px}
+.hostArm{align-items:flex-end;flex:none;gap:9px;font-size:13px;font-weight:600}
+.hostArm .switch{width:50px;height:28px}
+.hostArm .switch:after{width:22px;height:22px;border-radius:50%}
+.hostArm .switch.active:after{transform:translate3d(22px,0,0)}
+.hostStack .switch.active:disabled:after{transform:translate3d(19px,0,0)}
+.hostStack .switch:disabled{opacity:.6}
+.hostStack .hostSmall{display:block;margin-top:11px}
+.hostStack .hostColumns>.box:last-child{display:flex;flex-direction:column;align-self:stretch}
+.hostStack .hostColumns>.box:last-child .hostFoot{padding:13px 0 0;margin-top:auto;font-size:12px;color:var(--muted);line-height:1.7}
+.hostStack .hostStep strong{font-weight:600}
+.hostDetail{border-top:1px solid var(--line);padding:15px 25px;font-size:13px;gap:14px;color:var(--muted)}
+.hostDetail span{min-width:0}
+.hostDetail b{color:var(--ink);font-weight:600}
+.hostDetail .row{align-items:flex-start;gap:9px;min-width:0}
+.hostDetail .row>svg{margin-top:2px;flex:none}
+.hostDetail.alert,.hostInlineError{color:#ad342d}
+.hostDetail.alert b{color:inherit}
+.hostColumns{display:grid;align-items:start;grid-template-columns:minmax(0,4fr) minmax(0,5.2fr);gap:17px}
+.hostStack .box:not(.hostIntro){padding:20px 23px}
+.hostStack h3{font-size:16px}
+.hostStack .setting{padding:15px 0}
+.hostStack .setting:last-child{padding-bottom:0}
+.hostStack .setting:first-of-type{padding-top:12px}
+.hostStack .hint{margin:8px 0 0}
+.hostSmall{font-size:12px;line-height:1.7;color:var(--muted)}
+.hostClient{padding:14px 0;gap:11px;border-bottom:1px solid var(--line)}
+.hostClient:first-child{padding-top:0}
+.hostClient:last-child{padding-bottom:0;border:0}
+.hostClient .avatar,.hostIdentity .avatar{flex-shrink:0;width:39px;height:39px;border-radius:12px}
+.hostClient .grow,.hostIdentity .grow{min-width:0}
+.hostClient b,.hostIdentity b{display:block;font-weight:600}
+.hostClient small,.hostIdentity small{display:block;margin-top:2px}
+.hostClient .actions{flex:none;gap:13px}
+.hostClient .actions .btn{height:34px;padding:0 13px}
+.hostEmpty{display:flex;gap:12px;padding:16px 0 2px;align-items:center}
+.hostEmpty .avatar{flex:none;width:41px;height:41px}
+.hostEmpty p{font-size:13px}
+.hostEmpty small{display:block;margin-top:5px}
+.hostRequests{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.hostRequests h3{color:var(--blue)}
+.hostStack .listTitle{margin-bottom:14px}
+.hostStack .listTitle small{font-weight:400}
+.hostSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:16px}
+.hostStep{display:flex;gap:10px;align-items:flex-start}
+.hostStep>b{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:var(--tint);font-size:12px;color:var(--blue)}
+.hostStep strong{font-size:13px;font-weight:600}
+.hostStep small{display:block;line-height:1.7;margin-top:4px}
+.hostIdentity{border-radius:12px;background:var(--pale);padding:14px;gap:12px}
+.hostPin{height:59px;width:100%;text-align:center;font:600 27px/1 "Segoe UI",sans-serif;letter-spacing:.63em;font-variant-numeric:tabular-nums;text-indent:.63em}
+.hostPin::placeholder{font-size:23px;color:var(--muted);font-weight:400}
+.hostInlineError{font-size:13px}
+.hostInlineError:empty,#hostPending:empty{display:none}
+.hostPinLabel input{margin-top:7px}
+.hostHintLink{user-select:text;overflow-wrap:anywhere}
+[data-theme=dark] .hostIntro .hostTop{background:linear-gradient(118deg,#383a3c,#2b2c2f 82%)}
+[data-theme=dark] .hostDevice>svg{filter:saturate(.62)}
+[data-theme=dark] .hostDetail.alert,[data-theme=dark] .hostInlineError{color:#f28b82}
+[data-theme=dark] .hostPill.sharing{color:#f6aea9;background:#502e2d}
+@media(min-width:681px){aside{overflow-y:auto;scrollbar-width:thin}.hostStack .box{min-width:0}.nav,.brand,.bottom{flex-shrink:0}}
+@media(min-width:681px) and (max-height:740px){nav{margin-top:5px;gap:3px}.group{margin:9px 0 3px}.nav{height:42px}.brand{height:62px}.self{padding-top:10px;margin-top:3px}.bottom{gap:2px}}
+@media(min-width:681px) and (max-width:1000px){.hostCount{display:none}.nav{gap:2px;font-size:11px}}
+@media(max-width:1100px){.hostColumns{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.hostIntro .hostTop{padding:21px 20px;gap:12px}.hostStack .box:not(.hostIntro){padding:17px 18px}.hostDetail{padding:14px 20px}.hostClient .actions{gap:8px}.hostClient .avatar{display:none}.hostSteps{gap:12px}.hostDevice>svg{width:95px}}
+@media(max-width:790px){.hostColumns,.hostSteps{grid-template-columns:1fr}.hostDevice>svg{width:83px}.hostName{font-size:17px}.hostClient .avatar{display:grid}}
+@media(max-width:680px){.hostPill{padding:0 7px;font-size:11px}.hostPill>svg{display:none}.hostCount,.bottom .engine{display:none}.hostArm{font-size:12px}.hostStack .hostTop{padding:18px 16px}.hostDevice{display:none}.hostDetail{flex-wrap:wrap}.hostMeta{font-size:12px;gap:5px}.hostClient .avatar{display:none}.hostClient .actions .btn{padding:0 9px}.hostName{font-size:16px}.hostMeta .code{font-size:13px}.hostDetail .row{flex-basis:100%}.hostDetail{gap:9px}.hostSteps{gap:14px}.nav{font-size:11px}.hostStack .link{font-size:12px}}
+.meshJoin{align-items:center;text-align:center;min-height:330px;justify-content:center;padding:40px 22px;gap:15px}.meshJoin .avatar{width:54px;height:54px}.meshJoin h2{font-size:21px}.meshJoin p{max-width:420px}.meshId{display:flex;flex-direction:column;gap:5px;padding:13px 24px;background:var(--pale);border:1px solid var(--line);border-radius:12px}.meshId span{font-size:15px;letter-spacing:.06em;color:var(--deep);user-select:text}.meshPending{margin-bottom:17px;padding:17px 21px;border-color:color-mix(in srgb,var(--blue) 25%,var(--line))}.meshPending .setting:last-child{padding-bottom:0}.meshPending .setting{gap:14px;flex-wrap:wrap}.meshPending small{display:block;line-height:1.55}#relayPolicy{width:188px;flex-shrink:0}#sessionRoute{margin-top:7px;display:block;color:var(--success)}.meshNetworkActions{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.meshNetworkActions .link{font-size:13px}
+#relayPolicy,#relayLimit{width:min(188px,44%);flex-shrink:0}
+.hostStack .hostColumns .setting{padding-block:10px}
+.hostStack .meshPending{margin-bottom:0}
+@media(min-width:1101px) and (max-height:995px){
+ .hostStack{gap:14px}.hostIntro .hostTop{padding-block:21px}
+ .hostStack .box:not(.hostIntro){padding-block:17px}
+ .hostStack .hostSteps{padding-top:12px}
+}
+#publicID{font-family:Consolas,monospace;font-size:13px;resize:none;word-break:break-all;line-height:1.6}
+</style>
+</head>
+<body>
+<aside id="rail"></aside>
+<div class="shell"><div class="bar" id="bar"></div><section id="scroll"><main id="main"></main></section></div>
+<dialog id="modal" aria-labelledby="mt"></dialog><div class="toast" role="status" id="toast"></div>
+<script>'use strict';
+const sampleStorage={cache:new Map(),getItem(key){return this.cache.get(key)??null},setItem(key,value){this.cache.set(key,value)}};
+
+'use strict'
+const $=id=>document.getElementById(id)
+const paths={
+ shield:'M12 2 3.8 5.6v5.3C3.8 16.4 7.4 20 12 22c4.6-2 8.2-5.6 8.2-11.1V5.6L12 2Z M8.6 11.6l2.4 2.6 4.8-5',
+ copy:'M8 8h12v13H8z M4 16H3V3h12v1',
+ restoreIcon:'M3 8h13v13H3Z M8 8V3h13v13h-5',
+ pointer:'M5 9a7 7 0 0 1 14 0v6a7 7 0 1 1-14 0z M12 6v4',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',
+ mini:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2 M9 16h6',
+ off:'M12 2v9M6 5a9 9 0 1 0 12 0',
+ up:'m5 15 7-7 7 7',
+ devices:'M3 4h14v11H3z M7 19h6 M10 15v4 M19 9h3v11h-6v-3',
+ monitor:'M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2Z M12 17v3 M8 20h8',
+ star:'m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1Z',
+ history:'M3 11a9 9 0 1 1 2.1 7 M3 5v6h6 M12 7v5l3.5 2',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2',
+ gear:'M9 4 10 2h4l1 2 2 1 2.3-.2 2 3.4-1.4 2V14l1.4 2-2 3.4-2.3-.3-2 1L14 22h-4l-1-2-2-1-2.3.3-2-3.4 1.4-2V10L2.7 8l2-3.4L7 5Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0',
+ network:'M2 13h4l3-9 5 16 3-10 2 3h3',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4.5 2.6q-1.5.9-1.5 2.4 M12 17h.01',
+ moon:'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M20 20l-1.6-1.6M20 4l-1.6 1.6M4 20l1.6-1.6',
+ add:'M12 4v16M4 12h16',close:'M5 5l14 14 M19 5 5 19',max:'M4 4h16v16H4z',min:'M3 12h18',
+ grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ list:'M3 5h.5 M7 5h14 M3 12h.5 M7 12h14 M3 19h.5 M7 19h14',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ refresh:'M3 10a9 9 0 0 1 15-5l3 4 M21 3v6h-6 M21 14a9 9 0 0 1-15 5l-3-4 M3 21v-6h6',
+ more:'M5 12h.01 M12 12h.01 M19 12h.01',
+ signal:'M4 19v-2 M9 19v-6 M14 19V9 M19 19V5',
+ arrow:'m9 5 7 7-7 7',check:'m4 12 5 5L20 6',
+ game:'M8 6h8q4 0 5 5l1 6q0 4-3 2l-4-4H9l-4 4q-3 2-3-2l1-6q1-5 5-5Z M6 11h4M8 9v4 M15 12h.2M18 10h.2',
+ tune:'M3 7h3m4 0h11 M3 17h10m4 0h4 M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+ link:'M9 15l6-6 M10 7l2-2a5 5 0 0 1 7 7l-2 2 M14 17l-2 2a5 5 0 0 1-7-7l2-2',
+ bolt:'M14 2 4 14h7l-1 8 10-12h-7z',
+ wifi:'M2 8q10-9 20 0M5 12q7-6 14 0M8.5 16q3.5-3 7 0 M12 20h.01',
+ edit:'m14 5 5 5 M4 20l5-1L21 7l-4-4L5 15Z',folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',play:'M6 4v16l14-8Z'
+}
+function ico(name,n=18,filled=false){
+ const width=name==='more'?3.6:name==='signal'?2.7:1.8
+ const body=name==='tail'?Array.from({length:9},(_,i)=>'<circle cx="'+(4+i%3*8)+'" cy="'+(4+Math.floor(i/3)*8)+'" r="2.95" fill="currentColor" opacity="'+([3,4,5,7].includes(i)?1:.34)+'" stroke="none"/>').join(''):'<path d="'+paths[name]+'"/>'
+ return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>'
+}
+const logo='<svg width="38" height="38" viewBox="0 0 48 48"><defs><linearGradient id="blue" x2="0.8" y2="1"><stop stop-color="#66baff"/><stop offset=".53" stop-color="#3974ff"/><stop offset="1" stop-color="#3f45ee"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="14" fill="url(#blue)"/><path d="M33 32a14.5 14.5 0 1 1-11-22 13 13 0 0 0 11 22Z" fill="white"/><path d="M32 9q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="white"/></svg>'
+
+
+let seq=0
+function pc(d){
+ const i=++seq,lap=d.type==='laptop',colors=lap?['#7848da','#f397df','#fbdad8','#8058cc','#4d3189']:d.os==='Linux'?['#1889bd','#5fdbed','#fbf2b5','#229aa7','#115484']:['#2957ee','#799dfc','#ffdbc3','#485de5','#183da1']
+ const display=`<rect width="96" height="55" fill="url(#s${i})"/><circle cx="66" cy="24" r="8.5" fill="#fff8de" opacity=".95"/><path d="M0 37 11 28 18 31 37 19 56 34 64 31 70 34 89 22 96 25V55H0" fill="${colors[3]}" opacity=".52"/><path d="M0 29q16 0 32 10T70 40l26-12v27H0Z" fill="${colors[3]}"/><path d="M0 38 16 41 24 47 42 45 66 41 84 33 96 32V55H0" fill="${colors[4]}"/><path d="M0 51Q54 39 96 49V55H0" fill="#0c2455" opacity=".46"/>`
+ return `<svg viewBox="0 0 128 92" width="105" height="78" aria-hidden="true"><defs><linearGradient id="s${i}" x2="0.28" y2="1">${colors.slice(0,3).map((c,j)=>`<stop offset="${j*.42}" stop-color="${c}"/>`).join('')}</linearGradient><linearGradient id="m${i}" x2="0.1" y2="1"><stop stop-color="#808da4"/><stop offset=".7" stop-color="#d8e0eb"/><stop offset="1" stop-color="#a5afc3"/></linearGradient></defs><ellipse cx="64" cy="85" rx="${lap?59:40}" ry="3.3" fill="#466293" opacity=".11"/>${lap?`<rect x="13" y="16" width="102" height="65" rx="5" fill="#263554"/><g transform="translate(16,19) scale(1,1.01)">${display}</g><path d="M13 75H115L127 81Q126 85 119 85H9Q2 85 1 81Z" fill="url(#m${i})"/><path d="M20 76H108L114 79H14Z" fill="#64738b"/><path d="M54 81H74" stroke="#76869a" stroke-width="2"/>`:`<path d="M55 64H73L75 79 88 82Q90 85 86 85H42Q38 85 40 82L53 79Z" fill="url(#m${i})"/><rect x="8" y="5" width="112" height="66" rx="5" fill="#23304b"/><rect x="9" y="6" width="110" height="64" rx="4" fill="#131e35"/><g transform="translate(12,9) scale(1.083,1.04)">${display}</g><path d="M10 68H118" stroke="#62718c" stroke-width="1.3"/><circle cx="111" cy="68" r=".9" fill="#9affcb"/>`}</svg>`
+}
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+let maximized=false
+const native=false
+let demo=!native,page='devices',query='',busy=false,sending=0,pending=new Map(),toastTimer,diag={},hosts=[],net={},view='grid',mode='',elapsed=0
+const defaults={inherit:false,decoder:'auto',sound:'stereo',capture:'never',mouse:'smart',packet:0,vsync:true,pacing:false,singlePad:false,quitAfter:false,swapMouse:false,trackpad:false,optimize:true,muteBlur:false,bgPad:false,reverse:false,swapPad:false,awake:true,yuv:false,autoRate:true,res:'1920x1080',fps:60,rate:20,codec:'auto',display:'borderless',hdr:false,stats:false,audio:false}
+const presets=[['wifi','省流', '1280x720',60,8],['monitor','均衡','1920x1080',60,20],['game','高帧率','2560x1440',120,50]]
+const samples=[
+ {id:'home',name:'书房游戏主机',os:'Windows 11',ip:'100.86.32.16',online:true,route:'P2P 直连',ms:'12 ms'},
+ {id:'office',name:'工作站',os:'Windows 11',ip:'100.85.42.8',online:true,route:'P2P 直连',ms:'18 ms'},
+ {id:'lab',name:'客厅小主机',os:'Linux',ip:'100.71.16.22',online:true,route:'DERP 中继',ms:'46 ms'},
+ {id:'laptop',name:'随身笔记本',os:'macOS',type:'laptop',ip:'100.64.2.3',online:false}]
+let store
+function read(k){try{return JSON.parse(sampleStorage.getItem('ml1.'+k))}catch{return null}}
+function write(k,v){try{sampleStorage.setItem('ml1.'+k,JSON.stringify(v))}catch{toast('当前环境无法保存偏好设置')}}
+function initStore(){
+ const data=read(demo?'demo':'local')||{}
+ store={hidden:[],manual:[],alias:{},mac:{},appPrefs:{},favorite:demo?['home','office']:[],recent:demo?[{id:'home',name:'书房游戏主机',app:'Desktop',time:Date.now()-720000},{id:'lab',name:'客厅小主机',app:'Steam Big Picture',time:Date.now()-86400000}]:[],...data,settings:{...defaults,...(data.settings&&data.settings.autoRate===undefined?{autoRate:false}:{}),...data.settings}}
+ view=store.view||'grid'
+}
+let saveTimer=0
+function save(){clearTimeout(saveTimer);saveTimer=0;write(demo?'demo':'local',store)}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,220)}
+function flush(){if(saveTimer)save()}
+window.addEventListener('pagehide',flush)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
+function call(cmd,args={}){
+ if(!native||demo)return Promise.reject(Error('浏览模式不会操作实际设备'))
+ return new Promise((ok,no)=>{
+ const key=++sending
+ const t=setTimeout(()=>{pending.delete(key);no(Error('请求超时，请稍后重试'))},cmd==='hardware'?38000:cmd==='discover'?28000:cmd==='apps'?46000:20000)
+ pending.set(key,{ok,no,t})
+ window.chrome.webview.postMessage({key,cmd,...args})
+ })
+}
+if(native)window.chrome.webview.addEventListener('message',({data})=>{
+ if(typeof data.maximized==='boolean'){
+  maximized=data.maximized
+  $('bar').classList.toggle('maximized',maximized)
+  $('bar').querySelector('.win .max')?.setAttribute('aria-label',maximized?'还原':'最大化')
+  return
+ }
+ if(data.meshEvent){if(!demo)meshMessage(data.meshEvent).catch(e=>toast(e.message));return}
+ if(data.hostWarning){if(!demo)toast(data.hostWarning);return}
+ if(data.hostStatus){if(!demo)setHost(data.hostStatus,true);return}
+ if(data.showHost){
+  if(mode==='incoming')$('incomingCode')?.focus()
+  else if(calling())meshReview();else if(!demo&&!task&&!rehearsal)go(net.personal||net.mesh&&net.waiting?.length?'devices':'receive')
+  return
+ }
+ if(data.engineEvent)return engineMessage(data)
+ if(data.confirmClose)return task?askToStop(true):askHostExit()
+ const p=pending.get(data.key)
+ if(!p)return
+ pending.delete(data.key);clearTimeout(p.t)
+ if(data.error)p.no(Error(data.error));else p.ok(data.result)
+})
+// Independent discovery, device approval, NAT traversal and relay status.
+const meshLabel=()=>({starting:'正在连接',roster:'已连接',unregistered:'待加入',pending:'等待批准',rejected:'未获批准',offline:'正在重连',duplicate:'重复登录',key:'身份不可用',config:'配置有误',missing:'组件缺失'}[net.meshState]||'未连接')
+const relayName=v=>({direct:'P2P 直连',p2p:'P2P 直连',turn:'VPS 中转 · UDP',https:'VPS 中转 · HTTPS',checking:'正在协商线路'}[v]||'自动选路')
+const did=key=>String(key||'').slice(0,12).toUpperCase().replace(/(.{4})(?=.)/g,'$1-')
+const deviceAddress=d=>d.mesh?'ID '+did(d.key):d.ip
+const sessionLine=(s=net.session)=>s?.connected?relayName(s.route)+(s.rtt?' · '+s.rtt+' ms':''):'自动选择线路'
+const calling=()=>!net.personal&&net.mesh&&net.session?.sid&&net.session.host&&!net.session.approved
+const linkEstablished=d=>d?.mesh&&net.session?.connected&&!net.session.host&&net.session.key===d.key
+let meshFlow=null,meshRefreshing=false,meshAgain=false
+function meshIdentity(title,key,subtitle){
+ return `<div class="row hostIdentity"><span class="avatar">${ico('monitor',21)}</span><div class="grow"><b class="ellipsis">${esc(title)}</b><small class="code">${esc(key?'ID '+did(key):subtitle||'')}</small></div></div>`
+}
+function meshNote(){
+ return ({unregistered:'第一次使用这台电脑，请向网络管理员申请加入。',pending:'管理员在「全部设备」中核对下方设备 ID 并同意后，这里会自动更新。',rejected:'入网申请未通过或设备已移除。核对本机信息后可重新申请。',offline:'未能连接月桥服务器。请检查网络，月桥会自动重连。',starting:'正在核对服务器和设备身份…',duplicate:'这台电脑已有月桥在运行，请使用原来的窗口。',key:'无法读取本机身份，请使用创建它的 Windows 用户。',config:'服务器配置格式不正确，请重新导入。',missing:'缺少 MoonLinkNet.exe，请重新安装完整的月桥。'})[net.meshState]||'等待其他电脑加入月桥网络。'
+}
+function meshJoinCard(){
+ const may=['unregistered','rejected'].includes(net.meshState),pending=net.meshState==='pending'
+ return `<div class="box meshJoin col"><div class="avatar">${ico(pending?'clock':'shield',26)}</div><h2>${may?'加入月桥网络':pending?'等待管理员批准':meshLabel()}</h2><p class="hint wrap">${esc(meshNote())}</p>${net.personal&&(may||pending)?'<p class="hint">加入后，你的电脑可以互相查看和操作桌面。只添加你自己的设备。</p>':''}
+ ${net.selfIp?`<div class="meshId"><b>${esc(net.self)}</b><span class="code">${esc(did(net.selfIp))}</span></div>`:''}
+ <div class="row actions">${may?button('meshJoin','申请加入','add','btn primary'):''}${button('go','网络设置','network','btn soft','network')}</div></div>`
+}
+function networkRequests(){
+ if(!net.mesh||!net.isOwner||!net.waiting?.length)return ''
+ return `<div class="box meshPending"><div class="row"><span class="avatar">${ico('devices',19)}</span><div class="grow"><h3>新设备申请加入</h3><small>${net.personal?'请核对设备 ID，只添加你自己的电脑。添加后可以互相操作桌面，连接时不再弹窗。':'请在另一台电脑上核对设备 ID。加入网络后，还需要单独确认桌面控制权限。'}</small></div></div>
+ ${net.waiting.map(p=>`<div class="spread setting"><div><strong class="wrap">${esc(p.name)}</strong><small class="code">${esc(did(p.id))}</small></div><div class="row">${button('meshReject','拒绝','','link danger',p.id)}${button('meshAdd',net.personal?'添加为我的设备':'允许加入','check','btn primary',p.id)}</div></div>`).join('')}</div>`
+}
+function meshIncoming(){
+ if(!calling())return ''
+ const s=net.session
+ return `<div class="box meshPending"><div class="spread"><div class="grow"><h3 class="wrap">${esc(s.name)} 请求连接</h3><small class="code">${esc(did(s.key))}</small></div>${button('meshReview','查看请求','shield','btn primary')}</div></div>`
+}
+function meshReview(){
+ const s=net.session
+ if(!calling())return
+ modal('允许连接这台电脑？',`${meshIdentity(s.name,s.key)}<p class="hint">请核对对方的设备名称和 ID。允许后，${sharing.input?'对方可以查看画面并操作键盘和鼠标。':'对方只能查看画面。'}${sharing.input&&sharing.extras?'同时允许手柄与触控输入。':''}${sharing.sound?'将同时传输本机声音。':''}</p>
+ <p class="hint">本机被控开启时，这台设备以后可以直接连接。可随时在「已授权设备」暂停或移除。</p>
+ <div class="row actions">${button('meshDeny','拒绝','','btn danger',s.sid)}${button('meshAccept','允许连接','check','btn primary',s.sid)}</div>`)
+ mode='meshIncoming'
+}
+const relayLevels=[0,0.5,1,1.5,2,3,4,5,8,10,15,20,30,50,80,100,150,250,500]
+const relayLimit=()=>relayLevels.includes(store.relayLimit)?store.relayLimit:2
+function streamSettings(d){
+ const cfg=store.settings
+ if(!d.mesh||cfg.inherit)return cfg
+ const relay=net.session?.route==='https'&&relayLimit()>0
+ return {...cfg,packet:cfg.packet||1024,rate:relay?Math.min(cfg.rate,relayLimit()):cfg.rate}
+}
+function meshNetwork(){
+ const s=net.session||{}
+ return `<header class="spread"><h1>网络诊断</h1>${button('refresh','刷新状态','refresh')}</header><div class="stack">
+ ${networkRequests()}${meshIncoming()}
+ ${net.personal&&net.accessError?'<div class="box danger">无法读取本机设备记录，已暂停接收连接。请使用原来的 Windows 帐户打开月桥。</div>':net.personal&&sharing.stage==='error'?`<div class="box spread"><div><h3>桌面未就绪</h3><p class="hint wrap">${esc(sharing.detail)}</p></div>${button('meshRetry','重试','refresh','btn soft')}</div>`:''}
+ <div class="two"><div class="box col"><div class="row">${ico('network',20)}<h3>月桥网络</h3></div><b class="${net.ready?'ok':'amber'}">${meshLabel()}</b><small class="wrap">${net.ready?(net.personal?'个人网络 · ':'设备已验证 · ')+(net.isOwner?'管理员':'成员'):esc(meshNote())}</small></div>
+ <div class="box col"><div class="row">${ico('monitor',20)}<h3>本机设备 ID</h3></div><b class="code">${esc(did(net.selfIp)||'准备中')}</b><small class="ellipsis">${esc(net.self)}</small></div></div>
+ <div class="box"><h3>串流线路</h3>
+ ${setting('连接偏好','自动模式优先尝试 P2P 直连，打洞失败时使用专属服务器中转。',`<select class="field" id="relayPolicy" aria-label="连接偏好"><option value="auto" ${store.routePolicy!=='https'?'selected':''}>自动选择（推荐）</option><option value="https" ${store.routePolicy==='https'?'selected':''}>始终使用 VPS 中转</option></select>`)}
+ ${setting('HTTPS 中转码率上限','只在以 HTTPS 中转开始串流时生效。直连仍使用串流设置。',`<select class="field" id="relayLimit" aria-label="HTTPS 中转码率上限" ${store.settings.inherit?'disabled':''}>${relayLevels.map(n=>`<option value="${n}" ${relayLimit()===n?'selected':''}>${n?n+' Mbps':'跟随串流设置'}</option>`).join('')}</select>`)}
+ ${store.settings.inherit?'<p class="hint">已开启「使用内核保存的参数」，码率跟随内核。</p>':''}
+ ${setting('当前线路',s.connected?s.name:'建立连接后显示实际路径与往返延迟',s.connected?`<b class="ok">${esc(sessionLine())}</b>`:'未连接')}
+ ${s.connected&&s.videoBytes?setting('视频数据',s.host?'本次会话已发送':'本次会话已接收',(s.videoBytes/1048576).toFixed(2)+' MiB'):''}
+ <p class="hint">自动模式会通过 STUN 探测公网地址。直连时画面不经过服务器，需中转时只使用你的月桥服务器。中转速度受服务器带宽限制。</p>
+ </div>
+ <div class="box"><div class="spread"><h3>网络设备</h3><small>${(net.peers||[]).length} 台</small></div>
+ ${(net.peers||[]).map(p=>setting(p.name,did(p.key)+' · '+state(p)+(p.paused?' · 已暂停访问本机':''),`<div class="row">${net.personal&&!net.accessError?button(p.paused?'meshResume':'meshPause',p.paused?'恢复访问':'暂停访问','','link',p.key):''}${net.isOwner?button('meshRemove','移除','','link danger',p.key):''}${button(dev(p.id)?'detail':'restore',dev(p.id)?'详情':'恢复','','btn soft',p.id)}</div>`)).join('')||'<p class="hint">暂时没有其他设备。</p>'}
+ <div class="spread setting">${button('meshSetup','服务器与兼容模式','tune','link')}${button('prefs','内核偏好设置','tune','link')}</div></div></div>`
+}
+function meshSetup(){
+ modal('连接方式',`<p class="hint">同一套月桥服务器的两台电脑可以自动打洞和中转。安装包附带服务器时，直接使用默认配置即可。</p>
+ ${net.shipped?button('meshBundled','使用安装包的月桥网络','moon','btn soft'):''}
+ <label>其他月桥网络配置<input class="field" id="meshCode" maxlength="1600" autocomplete="off" placeholder="moonlink://… 或 moonlink+https://…"></label>
+ <div id="serverIdentity">${button('meshPublicId','自建服务器用的完整设备 ID','shield','link')}</div>
+ <div class="row actions">${button('meshImport','导入配置','check','btn primary')}</div>${net.mesh?option('meshLegacy','','tail','切换到 Tailscale 兼容模式','用于旧版月桥。已授权设备不会被删除。'):''}${button('close','返回')}`)
+}
+function meshAddDialog(){
+ modal('添加设备',`<p class="hint">在另一台电脑安装同一个月桥，打开后点「申请加入」。${net.personal?'在管理员电脑核对 ID，点「添加为我的设备」。以后可直接互连。':'管理员核对设备 ID 并允许后，两台电脑就能互相看到。'}</p>
+ ${net.waiting?.length?option('go','network','shield','查看入网申请',net.waiting.length+' 条待处理'):''}
+ ${option('pick','','devices','查看网络设备','恢复已隐藏的设备')}
+ ${option('manual','','add','手动添加其他主机','局域网或独立的 Sunshine、Apollo')}
+ ${option('library','','wifi','局域网发现','管理本机已保存的串流主机')}
+ ${option('meshSetup','','network','服务器与兼容模式','导入其他服务器或连接旧版月桥')}`)
+}
+function meshHelp(){
+ if(net.personal)return modal('连接我的电脑',`<div class="stack">
+ <div><h3>1　添加自己的设备</h3><p class="hint">新电脑打开月桥并申请加入。在管理员电脑上核对 ID 后，点「添加为我的设备」。已加入的电脑无需重复添加。</p></div>
+ <div><h3>2　进入桌面</h3><p class="hint">两台电脑都打开月桥。在「全部设备」点「进入桌面」，换个方向操作也一样，无需另一端确认。</p></div>
+ <div><h3>3　断开连接</h3><p class="hint">在串流顶部点「断开」，或在共享桌面的电脑上点「断开连接」。退出月桥后本机离线。暂停或移除设备请到「网络诊断」。</p></div>
+ ${option('tryStream','','play','体验串流操作栏','Ctrl + Alt + F12 展开，Ctrl + Alt + Shift + Q 断开')}
+ ${option('shortcuts','','help','串流快捷键','查看常用操作')}
+ <small>月桥远程 0.6.0 · 个人网络</small></div>${button('close','知道了','','btn primary')}`)
+ modal('首次连接指南',`<div class="stack"><div><h3>1　加入同一个月桥网络</h3><p class="hint">两台电脑安装同一版月桥。新设备点「申请加入」，管理员核对设备 ID 后点「允许加入」。</p></div>
+ <div><h3>2　等待连接</h3><p class="hint">加入后默认开启本机被控，手动关闭后会记住选择。首次请核对对方设备 ID。</p></div>
+ <div><h3>3　连接桌面</h3><p class="hint">在另一台电脑点「进入桌面」，对方确认后自动开始串流。首次无需手输配对码。反向连接时在另一台电脑打开被控。</p></div>
+ ${option('tryStream','','play','体验串流操作栏','桌面顶部可直接查看统计或断开，按 Ctrl + Alt + F12 展开')}
+ ${option('shortcuts','','help','串流快捷键','Ctrl + Alt + Shift + Q 断开串流')}
+ <small>月桥远程 0.6.0 · 独立网络 · Moonlight 与 Sunshine</small></div>${button('close','知道了','','btn primary')}`)
+}
+function meshProgress(text){
+ const f=meshFlow;if(!f)return
+ modal('连接设备',`${preview(f.d)}<div id="flowStatus" class="row"><span class="spin">${ico('refresh',16)}</span><span class="wrap">${esc(text)}</span></div><p class="hint">${store.routePolicy==='https'?'本次使用你的 VPS 加密中转。':'优先尝试 P2P 直连，必要时通过你的 VPS 加密中转。'}</p>
+ <div class="row actions">${button('meshCancel','取消')}</div>`)
+ mode='meshConnect'
+}
+async function dropMesh(){
+ meshFlow=null
+ if(net.mesh)net.session={}
+ if(!demo)try{await call('meshStop')}catch(_){}
+ if(mode==='meshConnect')closeDlg(true)
+}
+function meshError(d,reason){
+ modal('暂时无法连接',`${preview(d)}<p class="wrap hint">${esc(reason)}</p><div class="row actions">${button('close','关闭')}${button('go','网络诊断','network','btn soft','network')}${button('quick','重试','refresh','btn primary',d.id)}</div>`)
+ mode='meshError'
+}
+async function connectMesh(d,app='Desktop',next='stream',replace='',fresh=false){
+ if(!d||!d.mesh||task||meshFlow||rehearsal)return
+ if(!d.online)return meshError(d,'这台电脑的月桥离线。请在对方电脑上打开月桥。')
+ if(!d.serving)return meshError(d,'桌面正在准备，请稍后重试。如果长时间未就绪，请检查这台电脑的网络诊断。')
+ if(linkEstablished(d))return runMesh({d,app,next,replace})
+ if(net.session?.sid)return toast('已有设备正在连接，请先结束当前连接')
+ const f=meshFlow={d,app,next,replace}
+ meshProgress('正在请求连接…')
+ try{
+   await call('meshConnect',{peer:d.key,known:!fresh&&!!d.core?.paired,policy:store.routePolicy==='https'?'https':'auto'})
+ }catch(e){if(meshFlow===f){meshFlow=null;meshError(d,e.message)}}
+}
+async function runMesh(f){
+ meshFlow=null
+ const d=dev(f.d.id)||f.d
+ if(!linkEstablished(d))return meshError(d,'连接已断开，请重新请求。')
+ if(f.next==='apps')return apps(d)
+ if(f.next==='quit')return beginSession('quit',d)
+ return beginSession('stream',d,f.app||'Desktop',f.replace||'')
+}
+async function refreshMesh(){
+ if(meshRefreshing||busy){meshAgain=true;return}
+ meshRefreshing=true
+ try{
+   const r=await call('meshInfo')
+   if(demo||!r.mesh||!net.mesh)return
+   if(+r.revision<+(net.revision||0))return
+   const before=net.meshState,prior=net.waiting?.length||0
+   net=r;merge()
+   if(!query&&page!=='settings'&&document.activeElement?.tagName!=='SELECT')render();else {frame();if(page==='devices')results()}
+   if(before==='pending'&&r.ready)toast('已加入月桥网络')
+   if((r.waiting?.length||0)>prior){if(!['devices','receive','network','settings'].includes(page)&&!task&&!rehearsal&&!$('modal').open)go('devices');toast('有新设备申请加入，请核对名称和设备 ID')}
+ }finally{
+  meshRefreshing=false
+  if(meshAgain){meshAgain=false;setTimeout(()=>refreshMesh().catch(()=>{}),100)}
+ }
+}
+async function meshMessage(e){
+ if(demo)return
+ if(e.kind==='memberLimit')return toast('网络已满，最多可加入 24 台设备。请先移除不用的设备。')
+ if(['roster','unregistered','pending','rejected','duplicate','offline','saveFailed'].includes(e.kind)){
+   if(e.kind==='saveFailed')toast('服务器暂时无法保存授权，请重试')
+   if(e.kind==='offline'&&meshFlow){const d=meshFlow.d;meshFlow=null;meshError(d,'月桥网络刚刚断开，请等待自动重连。')}
+   return refreshMesh()
+ }
+ if(!net.mesh)return
+ const s=e.session||{},previous=net.session||{}
+ if(e.revision&&e.revision<(net.revision||0))return
+ if(e.sid&&previous.sid&&e.sid!==previous.sid&&e.kind!=='asking'&&e.kind!=='request')return
+ net.session=s
+ if(e.kind!=='path')updateLocalStreamSettings()
+ if(e.revision)net.revision=Math.max(net.revision||0,e.revision)
+ if(e.kind==='request'){frame();if(!$('modal').open&&!task&&!rehearsal)meshReview();if(page==='receive')updateHostPage();return}
+ if(mode==='meshIncoming'&&!calling())closeDlg(true)
+ if(e.kind==='path'){
+   if($('sessionRoute'))$('sessionRoute').textContent=sessionLine()
+   if(page==='receive'&&sharing.active&&$('hostDetail'))$('hostDetail').innerHTML=hostDetail()
+   if(page==='network'&&!$('modal').open&&document.activeElement?.tagName!=='SELECT')render()
+   return
+ }
+ if(page==='receive')updateHostPage()
+ frame()
+ if(e.kind==='asking'){if(!meshFlow)return dropMesh();return meshProgress(net.personal?'正在验证设备身份…':'等待对方确认连接…')}
+ if(e.kind==='checking')return meshProgress(store.routePolicy==='https'?'正在建立加密中转…':'正在尝试 P2P 打洞…')
+ if(e.kind==='up'){
+  if(s.host){toast(sessionLine()+'，正在准备桌面');return}
+  const f=meshFlow
+  if(!f||f.d.key!==s.key)return dropMesh()
+  if(s.known)return runMesh(f)
+  return beginSession('pair',f.d)
+ }
+ if(e.kind==='pairFailed')return toast('设备授权未完成，请重新发起连接')
+ if(['denied','failed','notReady','closed','timeout','busy'].includes(e.kind)){
+   const f=meshFlow;meshFlow=null
+   if(task?.d.mesh&&!task.cancelling)call('stop').catch(()=>{})
+   if(f&&!task)return meshError(f.d,({denied:net.personal?'连接已暂停或设备不可用，请检查设备列表。':'对方拒绝了请求，或这台设备的权限已暂停。',notReady:'设备离线或桌面尚未就绪。',busy:'对方正在处理其他连接，请稍后重试。',timeout:net.personal?'连接超时，请确认两端都已更新至个人版并保持在线。':'等待确认超时，请重新请求连接。',failed:'无法建立加密通道，请到网络诊断查看服务器状态。'})[e.kind]||'对方已结束连接。')
+   if(previous.connected&&mode==='apps'){closeDlg(true);toast('对方已停止共享')}
+ }
+}
+async function meshAction(cmd,id){
+ if(demo)return
+ if(cmd==='meshEndShare'){
+   if(!net.personal||!net.session?.host||net.session.sid!==id)return
+   if(await call('meshEndShare',{sid:id}))toast('已断开连接')
+   await refreshMesh();return
+ }
+ if(cmd==='meshRetry'){
+   setHost(await call('hostApply',hostPrefs()));render();return
+ }
+ if(cmd==='meshPause'||cmd==='meshResume'){
+   if(!net.personal)return
+   if(cmd==='meshPause'&&net.session?.host&&net.session.key===id){
+     return modal('暂停这台设备？',`<p class="hint">当前共享也会断开。恢复之前，这台设备无法再连接本机。</p><div class="row actions">${button('close','取消')}${button('meshPauseNow','暂停并断开','','btn danger',id)}</div>`)
+   }
+   await call(cmd,{peer:id});await refreshMesh()
+   toast(cmd==='meshPause'?'已暂停该设备连接本机':'已恢复该设备连接本机');return
+ }
+ if(cmd==='meshPauseNow'){await call('meshPause',{peer:id});closeDlg(true);await refreshMesh();return}
+ if(cmd==='meshSetup')return meshSetup()
+ if(cmd==='meshReview')return meshReview()
+ if(cmd==='meshJoin')return call('meshJoin')
+ if(cmd==='meshPublicId'){
+   const id=await call('meshPublicId')
+   if(!$('serverIdentity')||!/^[a-f0-9]{64}$/.test(id))return
+   $('serverIdentity').innerHTML=`<label>本机公开 ID<textarea readonly id="publicID" rows="2" class="field">${esc(id)}</textarea></label><p class="hint">仅用于初始化自建服务器。可选中复制。</p>`
+   $('publicID').select();return
+ }
+ if(['meshBundled','meshImport','meshLegacy'].includes(cmd)){
+   const next=await call('meshSettings',{mode:cmd==='meshLegacy'?'legacy':cmd==='meshBundled'?'bundled':'manual',profile:$('meshCode')?.value.trim()||''})
+   closeDlg(true);net=next;diag={};savedPCs=[];merge();go('devices');await refresh(true);return
+ }
+ if(cmd==='meshRemove'){
+   const p=net.peers.find(x=>x.key===id);if(!p)return
+   return modal('从月桥网络移除？',`${meshIdentity(p.name,id)}<p class="hint">此设备将无法访问网络中的电脑。重新加入需要管理员批准。</p><div class="row actions">${button('close','取消')}${button('meshRemoveConfirm','确认移除','','btn danger',id)}</div>`)
+ }
+ if(['meshAdd','meshReject','meshRemoveConfirm'].includes(cmd)){
+   await call('meshMember',{action:cmd==='meshAdd'?'memberAdd':cmd==='meshReject'?'memberReject':'memberRemove',peer:id})
+   if(cmd==='meshRemoveConfirm')closeDlg(true)
+   return
+ }
+ if(cmd==='meshAccept'||cmd==='meshDeny'){
+   if(!calling()||net.session.sid!==id)return
+   const s=net.session
+   await call('meshReply',{peer:s.key,sid:s.sid,action:cmd==='meshAccept'?'accept':'deny'})
+   if(mode==='meshIncoming')closeDlg(true)
+   return
+ }
+ if(cmd==='meshCancel')return dropMesh()
+}
+
+
+const dev=id=>hosts.find(x=>x.id===id)
+const name=d=>store.alias[d.id]||d.name
+const fav=d=>store.favorite.includes(d.id)
+const active=d=>d.online!==false
+const state=d=>d.mesh?(!d.online?'月桥离线':d.serving?'可连接':'在线 · 正在准备'):d.online===null?(d.lan?'已保存':'手动添加'):d.online?(demo?'在线':d.ts?'Tailscale 在线':'主机在线'):'离线'
+const fmt=s=>(['1280x720','1920x1080','2560x1440','3840x2160'].includes(s.res)?s.res.split('x')[1]+'p':s.res.replace('x','×'))+' · '+s.fps+' FPS · '+s.rate+' Mbps'
+const button=(cmd,label,ic='',cl='btn',id='')=>`<button class="${cl}" data-cmd="${cmd}" data-id="${esc(id)}">${ic?ico(ic,17):''}${esc(label)}</button>`
+const icon=(cmd,label,ic,id='',cl='',size=17)=>`<button title="${label}" aria-label="${label}" class="icon ${cl}" data-cmd="${cmd}" data-id="${esc(id)}">${ico(ic,size,ic==='star'&&cl==='star')}</button>`
+const star=d=>icon('star',fav(d)?'取消收藏':'收藏设备','star',d.id,fav(d)?'star':'')
+function toast(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3200)}
+function modal(title,body,wide=false){
+ const m=$('modal');m.className=wide?'wide':''
+ m.innerHTML=`<div class="spread"><h2 id="mt">${esc(title)}</h2>${icon('close','关闭','close')}</div><div class="col dialogbody">${body}</div>`
+ if(!m.open)m.showModal()
+ m.scrollTop=0
+}
+function closeDlg(force=false){
+ if(!force&&mode==='meshConnect'){dropMesh();return}
+ if(!force&&net.session?.connected&&!net.session.host&&!task&&!meshFlow)dropMesh()
+ if(!force&&task){if(mode==='confirmSession')describeProgress(task);else askToStop();return}
+ if(!force&&rehearsal?.el.hidden){rehearsal.el.hidden=false;rehearsal.el.focus()}
+ $('modal').close();$('modal').innerHTML='';mode=''}
+$('modal').addEventListener('cancel',e=>{e.preventDefault();closeDlg()})
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDlg()}})
+let autoHighRate=false,savedPCs=[],scanBusy=false,discoveryEnabled=false,scanToken=0,libraryRead=0
+const compareHost=x=>String(x||'').toLowerCase().replace(/:47989$/,'').replace(/^\[([^\]]+)\]$/,'$1')
+function merge(){
+ const all=[...(net.peers||[]).map(x=>({...x,ts:!x.mesh})),...store.manual.filter(x=>!net.peers?.some(h=>compareHost(h.ip)===compareHost(x.ip))).map(x=>({...x}))]
+ for(const pc of savedPCs){
+   if(!pc.uuid||!pc.address||(net.selfIp&&compareHost(pc.address)===net.selfIp))continue
+   const aliases=(pc.addresses||[pc.address]).map(compareHost)
+   let h=all.find(x=>!x.core&&aliases.includes(compareHost(x.ip)))
+   if(!h&&/^127\.(?!0\.0\.1\b)/.test(pc.address))continue
+   if(!h){
+    h={id:'pc-'+pc.uuid,name:pc.name,ip:pc.address,os:'串流主机',online:pc.known?pc.online:null,lan:true}
+    all.push(h)
+   }
+   h.core=pc
+   if(pc.online&&pc.known&&!h.ts&&!h.mesh)h.online=true
+   if(!store.appPrefs[h.id]&&(pc.direct||pc.hidden?.length))store.appPrefs[h.id]={hidden:[...(pc.hidden||[])],direct:pc.direct||''}
+ }
+ hosts=all.filter(x=>!store.hidden.includes(x.id)&&(!x.mobile||store.allowed?.includes(x.id))).map(x=>({...x,...diag[x.id]}))
+}
+async function syncLibrary(scan=false){
+ const stamp=++libraryRead,fromDemo=demo
+ try{
+  if(demo){
+   if(scan)await wait(700)
+   if(stamp!==libraryRead||!demo)return
+   savedPCs=samples.filter((x,i)=>(i===0||store.paired?.[x.id])&&!store.forgotten?.includes(x.id)).map(x=>({name:x.name,uuid:'demo-'+x.id,address:x.ip,addresses:[x.ip,'192.168.1.18'],paired:true,known:true,online:true,manual:x.ip,local:'192.168.1.18',gpu:'示例独立显卡',apps:4,server:'Sunshine',version:'演示模式',mac:'02:00:00:00:00:18'}))
+   discoveryEnabled=store.samplePrefs?.mdns!=='false';autoHighRate=store.samplePrefs?.unlockbitrate==='true'
+  }else{
+   if(!net.engine)return
+   const res=await call(scan?'discover':'library')
+   if(stamp!==libraryRead||fromDemo!==demo)return
+   const previous=savedPCs
+   savedPCs=(res.hosts||[]).map(current=>{
+    const seen=previous.find(x=>x.uuid===current.uuid&&x.known)
+    if(!seen||scan||current.known)return current
+    const merged={...current,gpu:seen.gpu,version:seen.version,server:seen.server}
+    if(Date.now()-(seen.measured||0)<60000)Object.assign(merged,{known:true,online:seen.online,measured:seen.measured,application:seen.application})
+    return merged
+   })
+   if(scan)savedPCs.forEach(item=>item.measured=Date.now())
+   if(!scan){discoveryEnabled=res.auto;autoHighRate=res.unlock===true}
+  }
+  merge()
+  if(!busy&&!query)render()
+  return true
+ }catch(err){if(scan)throw err;net.libraryError=err.message;return false}
+}
+async function refresh(quiet=false){
+ if(busy)return
+ busy=true
+ const before=demo
+ try{
+ net=demo?{ready:true,engine:true,self:'我的笔记本',selfIp:'100.78.24.12',installed:true,peers:samples.map(d=>({...d}))}:await call('status')
+ if(before!==demo)return
+ if(!demo){const h=net.mesh?await call('hostPolicy',hostPrefs()):await call('hostInfo');if(before!==demo)return;setHost(h,true)}
+ if(!scanBusy&&!task)await syncLibrary()
+ merge()
+ if(!quiet)toast(demo?'示例设备已刷新':'已同步设备列表')
+ }catch(e){net={ready:false,error:e.message,peers:[]};merge();if(!quiet)toast(e.message)}
+ finally{busy=false;render();if(meshAgain&&net.mesh){meshAgain=false;refreshMesh().catch(()=>{})}}
+}
+function associated(pc){
+ const a=(pc.addresses||[pc.address]).map(compareHost)
+ return [...(net.peers||[]),...store.manual].find(x=>a.includes(compareHost(x.ip)))?.id||'pc-'+pc.uuid
+}
+function libraryDialog(){
+ mode='library'
+ modal('串流主机',`<div class="spread"><div class="grow hint">${scanBusy?'正在通过局域网发现主机，约需 5 秒…':demo?'下方为示例设备。':'查看已保存的主机，或发现同一局域网内运行 Sunshine 的电脑。'}</div>${scanBusy?'<span class="spin">'+ico('refresh')+'</span>':button('discover','发现设备','wifi','btn primary')}</div>
+ ${savedPCs.map(pc=>{const id=associated(pc),h=dev(id);return option(h?'detail':'restore',id,'monitor',h?name(h):pc.name,[h?.mesh?deviceAddress(h):pc.address,pc.paired?'已配对':'未配对',h?(pc.known?pc.online?'在线':'离线':'已保存'):'点击恢复'].join(' · '))}).join('')||'<div class="center box"><p class="hint">尚未保存主机。可手动添加 IP 或主机名。</p></div>'}
+ ${net.libraryError?'<p class="danger small">'+esc(net.libraryError)+'</p>':''}
+ <div class="row actions">${button('pick',net.mesh?'月桥设备':'Tailscale 设备',net.mesh?'network':'tail')}${button('manual','手动添加','add','btn soft')}</div>`)
+}
+async function scan(auto=false){
+ if(scanBusy||!demo&&!net.engine||task)return
+ const token=++scanToken;scanBusy=true
+ if(!auto||mode==='library')libraryDialog()
+ try{await syncLibrary(true);net.libraryError=''}
+ catch(e){net.libraryError=e.message}
+ finally{
+  if(token!==scanToken)return
+  scanBusy=false
+  if(mode==='library'&&$('modal').open)libraryDialog()
+ }
+}
+function deviceInfo(d){
+ const h=d.core||{},id=d.id
+ const items=[[d.mesh?'设备 ID':'连接地址',d.mesh?did(d.key):d.ip],['设备名称',d.name],['配对状态',h.paired?'已配对':h.uuid?'未配对':'尚未读取'],['主机服务',h.server],['版本',h.version],['显卡',h.gpu],['主机应用',h.application||(+h.apps?h.apps+' 个应用':'')],['本地地址',h.local],['外部地址',h.remote],['IPv6',h.ipv6],['网卡地址',h.mac||store.mac[id]],['设备标识',h.uuid]]
+ modal('主机信息',`<div class="hostData">${items.filter(([,v])=>v).map(([k,v])=>`<div class="spread"><small>${k}</small><span class="wrap">${esc(v)}</span></div>`).join('')}</div>
+ <small>${demo?'示例设备信息。':'通过「发现设备」刷新在线状态、显卡和运行中的应用。'}</small>
+ <div class="spread">${h.uuid?button('forget','忘记主机','','link danger',id):''}<div class="row">${button('detail','返回','','btn',id)}${button('discover','发现设备','refresh','btn soft')}</div></div>`)
+}
+function detail(d){
+ mode='detail'
+ const h=d.core||{}
+ modal('设备详情',`${preview(d)}<div class="col">${setting('网络线路',quality(d),button('ping','检测','network','link',d.id))}
+ ${net.personal&&d.mesh?setting('设备 ID',did(d.key),button('go','管理设备','devices','link','network')):setting('主机配对',h.paired?'已保存本机配对凭据':d.mesh?'首次连接由对方点击允许，无需手输配对码':'首次连接请在对方月桥确认 PIN',h.paired?button('info','已配对','check','link',d.id):button('pair',d.mesh?'请求连接':'开始配对','lock','link',d.id))}
+ ${setting('设备名称',d.name,button('rename','修改备注','edit','link',d.id))}
+ ${h.application?setting('正在运行',h.application,button('resume','继续串流','play','link',d.id)):''}
+ </div>${active(d)?`<div class="row">${button('desktop','进入桌面','monitor','btn primary grow',d.id)}${button('apps','游戏与应用','game','btn grow',d.id)}</div>`:'<p class="hint">当前未检测到主机在线。可检查主机电源和网络，稍后刷新。</p>'}
+ <div class="row appActions">${button('wake','唤醒主机','bolt','link',d.id)}${button('info','主机信息','devices','link',d.id)}${active(d)?button('quit','退出主机应用','','link danger',d.id):''}</div>
+ <div class="spread">${button('hide',d.manual&&!d.core?'移除设备':'从列表隐藏','','link danger',d.id)}${button('close','完成','','link')}</div>`)
+}
+function wake(d){
+ const mac=d.core?.mac||store.mac[d.id]||''
+ modal('唤醒主机',`${preview(d)}
+ ${d.core?.mac?option('wakeSaved',d.id,'bolt','使用已保存的地址唤醒','按这台主机的网络信息发送唤醒包'):''}
+ <label>本地广播使用的网卡地址<input class="field code" placeholder="00:11:22:33:44:55" id="mac" maxlength="17" value="${esc(mac)}"></label>
+ <p class="hint">请先在主机上启用 Wake-on-LAN。跨网连接不会自动转发广播，异地唤醒通常需要同一局域网内的辅助设备。</p><div class="row actions">${button('detail','返回','','btn',d.id)}${button('doWake',demo?'模拟唤醒':'发送本地广播','bolt','btn primary',d.id)}</div>`)
+}
+function validHost(x){
+ if(!x||x.length>260||!/^[a-zA-Z0-9.:\[\]-]+$/.test(x))return false
+ const v6=x.includes('[')||x.split(':').length>2
+ if(v6){
+    try{
+     const z=x.startsWith('[')?x:'['+x+']'
+     if(!/^\[[0-9a-f:.]+\](?::\d{1,5})?$/i.test(z))return false
+     const u=new URL('http://'+z);return u.port!=='0'&&u.hostname.startsWith('[')
+    }catch{return false}
+ }
+ const [v,p]=x.split(':')
+ if(p!==undefined&&(!/^\d{1,5}$/.test(p)||Number(p)<1||Number(p)>65535))return false
+ if(/^\d+(\.\d+){3}$/.test(v))return v.split('.').every(n=>String(+n)===n&&+n<=255)
+ return v.length<=253&&!/^[.\d]+$/.test(v)&&v.split('.').every(part=>/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/.test(part))
+}
+
+
+function go(p){clearTimeout(toastTimer);$('toast').classList.remove('show');closeDlg();page=p;query='';$('scroll').scrollTop=0;render()}
+function frame(){
+ const nav=(k,ic,t,count='')=>`<button class="nav ${page===k?'active':''}" data-cmd="go" data-id="${k}">${ico(ic,20)}${t}${count!==''?`<span class="count">${count}</span>`:''}</button>`
+ $('rail').innerHTML=`<div class="brand">${logo}<span>月桥远程</span></div><nav>${nav('devices','devices','全部设备',hosts.length)}${nav('favorite','star','我的收藏')}${nav('recent','history','最近连接')}<div class="group">${net.personal?'工具':'远程控制'}</div>${net.personal?'':nav('receive','shield','本机被控',calling()?1:sharing.requests.length||'')}${nav('network','network','网络诊断',net.waiting?.length||'')}${nav('settings','tune','串流设置')}</nav><div class="bottom"><button class="nav engine" data-cmd="library" title="管理主机与局域网发现">${ico('wifi',20)}串流主机</button><button class="nav help" data-cmd="help">${ico('help',20)}使用帮助</button><button class="row self" data-cmd="self" title="本机信息"><div class="avatar">${ico('monitor',19)}</div><div class="grow"><div class="ellipsis">${esc(net.self||'当前电脑')}</div><small>本机 · ${sharing.active?'共享中':net.personal?(net.ready?'在线':meshLabel()):serving()?'被控已开启':'控制端'}</small></div></button></div>`
+ const dark=document.documentElement.dataset.theme==='dark'
+ $('bar').className='bar'+(native?' native'+(maximized?' maximized':''):'')
+ $('bar').innerHTML=`<div class="grow" style="height:100%"></div>${demo?button('demo',native?'退出演示':'演示模式','','badge'):''}${hostButton()}<button data-cmd="go" data-id="network" class="status">${ico(net.mesh?'network':'tail',17)}<b>${net.mesh?'月桥网络':'Tailscale'}</b><i class="dot ${net.ready?'on':''}"></i>${net.mesh?meshLabel():net.ready?'已连接':'未连接'}</button><div class="vr"></div>${icon('theme',dark?'切换浅色':'切换深色',dark?'sun':'moon','','',18)}${native?'<div class="row win">'+['min','max','exit'].map((k,i)=>`<button data-cmd="win" data-id="${k}" class="${k}" aria-label="${['最小化',maximized?'还原':'最大化','关闭客户端'][i]}">${i===1?'<span class="maximizeIcon">'+ico('max',14)+'</span><span class="restoreIcon">'+ico('restoreIcon',14)+'</span>':ico(i===2?'close':k,15)}</button>`).join('')+'</div>':''}`
+}
+function status(d){return `<span class="row status ${d.online?'ok':''}"><i class="dot ${d.online?'on':''}"></i>${state(d)}</span>`}
+function quality(d){if(d.mesh)return linkEstablished(d)?sessionLine():!d.online?'设备离线':!d.serving?'桌面未就绪':store.routePolicy==='https'?'VPS 中转':'自动选择线路';return d.online===false?'设备离线':d.route?d.route+(d.ms?' · '+d.ms:''):d.online===null?'连接待检测':'尚未测速'}
+function card(d){return `<article class="card ${active(d)?'':'offline'}" data-cmd="detail" data-id="${esc(d.id)}" tabindex="0" aria-label="${esc(name(d))} 设备详情">
+ <div class="spread">${status(d)}<div class="row icons">${star(d)}${icon('detail','设备详情','more',d.id,'',19)}</div></div>
+ <div class="row summary">${pc(d)}<div class="grow"><h3 class="ellipsis" title="${esc(name(d))}">${esc(name(d))}</h3><small class="ellipsis">${esc(d.os)}</small></div></div>
+ <div class="spread foot"><span class="row quality ellipsis">${ico(active(d)?'signal':'clock',14)}<span class="ellipsis">${esc(quality(d))}</span></span>${active(d)?button('quick',d.mesh?(!d.serving?'查看详情':'进入桌面'):!demo&&!d.core?.paired?'配对连接':appItems(d).direct?'直接启动':'进入桌面','','btn soft',d.id):button('detail','查看详情','','btn',d.id)}</div></article>`}
+function hero(d){
+ const isRecent=store.recent[0]?.id===d.id
+ return `<div class="hero"><div class="row kicker">${ico(isRecent?'history':'bolt',16)}${isRecent?'最近连接':'快速连接'}</div><h2 class="ellipsis" title="${esc(name(d))}">${esc(name(d))}</h2>
+ <div class="row info"><span class="row">${d.online?'<i class="dot"></i>':''}${state(d)}</span><i class="vr"></i><span class="os">${esc(d.os)}</span><i class="vr"></i><button class="row" data-cmd="ping" data-id="${esc(d.id)}">${ico('signal',16)}${esc(d.mesh?quality(d):d.route?quality(d):d.online===null?'检查连接':'检测线路')}</button></div>
+ ${appItems(d).direct?`<small style="color:#fff;max-width:80%;margin-top:7px" class="ellipsis">直接启动 · ${esc(appItems(d).direct)}</small>`:''}<div class="row actions">${button('quick',d.mesh?(!d.serving?'查看详情':'进入桌面'):!demo&&!d.core?.paired?'配对连接':appItems(d).direct?'直接启动':'进入桌面',!d.mesh&&!demo&&!d.core?.paired?'lock':appItems(d).direct?'play':'monitor','btn primary',d.id)}${button('apps','游戏与应用','game','btn glass',d.id)}</div>
+ <div class="row corner">${star(d)}${icon('detail','设备详情','more',d.id,'',20)}</div>
+ <button class="profile" data-cmd="go" data-id="settings">${ico('tune',15)}${store.settings.inherit?'使用内核配置':fmt(store.settings)}</button></div>`
+}
+function empty(title,desc,act=''){return `<div class="box col empty"><span class="avatar">${ico('devices',26)}</span><h3>${title}</h3><p class="hint">${esc(desc)}</p>${act}</div>`}
+function devicePage(){
+ const title=page==='favorite'?'我的收藏':'全部设备'
+ $('main').innerHTML=`<header class="spread"><div class="row title"><h1>${title}</h1><small id="summary"></small></div><div class="row tools">
+ <label class="row search">${ico('search',16)}<input type="search" id="search" maxlength="80" value="${esc(query)}" placeholder="搜索设备" aria-label="搜索设备"></label>
+ ${icon('refresh','刷新设备','refresh','','',18)}${button('add','添加设备','add','btn primary')}</div></header><div id="results"></div>`
+ $('search').oninput=e=>{query=e.target.value;results()}
+ results()
+}
+function results(){
+ const list=hosts.filter(d=>(page==='devices'||fav(d))&&[name(d),d.name,deviceAddress(d),d.key||'',d.os].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+ $('summary').textContent=list.filter(d=>d.online).length+' 台在线 / 共 '+list.length+' 台'
+ const main=view==='grid'&&!query&&page==='devices'&&(list.find(d=>d.mesh&&d.online&&d.serving)||list.find(d=>active(d)&&d.id===store.recent[0]?.id)||list.find(d=>active(d)&&fav(d))||list.find(active))
+ const rest=list.filter(d=>d!==main)
+ const controls=`<div class="row seg">${icon('view','卡片视图','grid','grid',view==='grid'?'active':'',16)}${icon('view','列表视图','list','list',view==='list'?'active':'',16)}</div>`
+ const join=net.mesh&&page==='devices'&&!query&&!net.ready?meshJoinCard():''
+ if(join&&!list.length){$('results').innerHTML=join;return}
+ $('results').innerHTML=join+(page==='devices'?networkRequests()+meshIncoming():'')+(main?hero(main):'')+(list.length?`<div class="spread subhead" ${main?'':'style="margin-top:0"'}><div class="row"><h2>${main?(rest.length?'其他设备':'添加设备'):query?'搜索结果':'设备列表'}</h2><span class="muted">${rest.length||''}</span></div>${controls}</div><div class="${view}">${rest.map(card).join('')}</div>`:query?empty('没有找到设备','试试其他设备名或 IP 地址',button('clearquery','清空搜索')):page==='favorite'?empty('还没有收藏','点击设备右上角的星标，即可在这里快速找到它。',button('go','查看全部设备','','btn soft','devices')):empty('添加第一台电脑',net.mesh?'在另一台电脑打开月桥，申请加入后在这里核对设备。':net.ready?'选择 Tailscale 设备，或手动输入主机地址。':net.error||'请连接 Tailscale，或手动添加局域网设备。',button('add','添加设备','add','btn primary')))+
+ (main&&!rest.length?`<button class="btn" data-cmd="add">${ico('add',16)}添加另一台电脑</button>`:'')+
+ (!net.engine?`<div class="spread notice"><span>月桥串流内核缺失，请完整解压 Windows 版。</span>${button('refresh','重试','refresh','link')}</div>`:'')+
+ (!join&&!net.ready&&list.length?`<div class="spread notice"><span>${esc((net.mesh?meshNote():net.error||'Tailscale 未连接'))}</span>${button('refresh','重试','refresh','link')}</div>`:'')
+}
+
+
+function setting(title,desc,control){return `<div class="spread setting"><div><div>${esc(title)}</div>${desc?`<small class="wrap">${esc(desc)}</small>`:''}</div>${control}</div>`}
+let pane='video'
+const sections=[['video','画面','monitor'],['sound','音频与主机','network'],['keys','键鼠与手柄','game'],['advanced','高级设置','tune']]
+const rangeHtml=s=>`<div class="row range"><input aria-label="视频码率" id="rate" type="range" min="0.5" max="500" step="0.5" value="${s.rate}"><input class="field" aria-label="输入码率，单位 Mbps" id="rateVal" type="number" min="0.5" max="500" step="0.5" required value="${s.rate}"><span>Mbps</span></div>`
+const choice=(key,label,items,selected=store.settings[key])=>`<select aria-label="${esc(label)}" data-setting="${key}">${items.map(opt=>{const [v,t]=Array.isArray(opt)?opt:[opt,opt];return `<option value="${esc(v)}" ${selected==v?'selected':''}>${esc(t)}</option>`}).join('')}</select>`
+const toggle=(k,label)=>`<button role="switch" aria-label="${esc(label)}" aria-checked="${!!store.settings[k]}" data-cmd="toggle" data-id="${k}" class="switch ${store.settings[k]?'active':''}" ${k==='pacing'&&!store.settings.vsync?'disabled':''}></button>`
+const line=(k,title,hint='')=>setting(title,hint,toggle(k,title))
+const selectLine=(k,title,items,hint='')=>setting(title,hint,choice(k,title,items))
+function suggest(s){
+ const [w,h]=s.res.split('x').map(Number),px=w*h
+ const table=[[230400,1],[409920,2],[921600,5],[2073600,10],[3686400,20],[8294400,40]]
+ let f=40
+ if(px<=table[0][0])f=1
+ else for(let i=1;i<table.length;i++){
+   const [x,a]=table[i-1],[y,b]=table[i]
+   if(px<=y){f=a+(b-a)*(px-x)/(y-x);break}
+ }
+ return Math.min(autoHighRate?500:150,Math.max(.5,Math.round(f*(s.yuv?2:1)*(s.fps<=60?s.fps/30:2*Math.sqrt(s.fps/60)))))
+}
+function videoPane(s){
+ const resolutions=['1280x720','1920x1080','1920x1200','2560x1440','2560x1600','3440x1440','3840x2160']
+ const frames=[30,60,90,120,144,165,240,360,480]
+ if(!resolutions.includes(s.res))resolutions.push(s.res)
+ if(!frames.includes(s.fps))frames.push(s.fps)
+ const manual=button('customVideo','自定义','edit','link')
+ return `<div class="presets">${presets.map(([ic,title,res,fps,rate],i)=>`<button class="preset ${res===s.res&&fps===s.fps&&rate===s.rate?'active':''}" data-cmd="preset" data-id="${i}"><span class="row">${ico(ic,18)}<b>${title}</b></span><small>${fmt({res,fps,rate})}</small></button>`).join('')}</div>
+ <div class="box"><div class="spread"><h3>画面与性能</h3>${manual}</div>
+ ${selectLine('res','分辨率',resolutions.map(x=>[x,x.replace('x',' × ')]).concat([['custom','自定义…']]),'可自定义宽度与高度')}
+ ${selectLine('fps','帧率',frames.map(n=>[n,n+' FPS']).concat([['custom','自定义…']]),s.fps>480?'高于内核建议范围，可能无法正常串流。':'')}
+ <div class="setting rateSection"><div class="spread rateBox"><div><div>视频码率</div><small>0.5–500 Mbps，步进 0.5 Mbps</small></div>${rangeHtml(s)}</div>
+ <div class="spread rateTip"><button class="link" id="recommend" data-cmd="recommend">使用推荐值 · ${suggest(s)} Mbps</button><span id="rateWarn" class="warning" ${s.rate>150?'':'hidden'}>超过 150 Mbps，建议使用有线局域网</span></div></div>
+ ${line('autoRate','自动调整码率','修改分辨率、帧率或色度采样时，重新计算推荐码率。手动调节后关闭。')}
+ ${selectLine('display','窗口模式',[['borderless','无边框全屏'],['fullscreen','独占全屏'],['windowed','窗口化']])}
+ ${line('vsync','垂直同步','减少画面撕裂')}
+ ${line('pacing','帧同步优化','开启垂直同步后可用，减少画面微卡顿')}
+ </div>
+ <div class="box"><h3>编解码与色彩</h3>
+ ${selectLine('codec','视频编码',[['auto','自动'],'H.264',['HEVC','HEVC (H.265)'],'AV1'])}
+ ${selectLine('decoder','视频解码',[['auto','自动（推荐）'],['hardware','强制硬件解码'],['software','强制软件解码']])}
+ ${line('hdr','HDR','需要主机、显示器和编解码器支持，H.264 不支持 HDR。')}
+ ${line('yuv','YUV 4:4:4','让彩色文字边缘更清晰，需两端支持并占用更多带宽。')}
+ ${line('stats','显示性能统计','查看帧率、网络与解码信息')}
+ </div>`
+}
+function audioPane(s){
+ return `<div class="box"><h3>音频</h3>
+ ${selectLine('sound','声道配置',[['stereo','立体声'],['5.1-surround','5.1 环绕声'],['7.1-surround','7.1 环绕声']])}
+ ${line('audio','在主机上播放声音','关闭后，串流时主机扬声器静音。正在运行的游戏可能需要重启。')}
+ ${line('muteBlur','窗口失去焦点时静音','切换到其他窗口时，暂停播放本机的串流声音。')}
+ </div><div class="box"><h3>主机和会话</h3>
+ ${line('optimize','为串流优化游戏设置','由兼容的主机软件处理。')}
+ ${line('awake','串流期间保持屏幕常亮')}
+ ${line('quitAfter','断开时退出主机应用','会关闭主机上的游戏或应用，未保存的进度可能丢失。')}
+ </div>`
+}
+function keysPane(s){
+ return `<div class="box"><h3>键盘、鼠标与触控</h3>
+ ${selectLine('mouse','鼠标模式',[['smart','按应用切换'],['absolute','桌面 · 绝对定位'],['relative','游戏 · 相对移动']],'按应用切换时，Desktop 使用绝对定位，其他应用使用相对移动。')}
+ ${selectLine('capture','捕获系统快捷键',[['never','从不'],['fullscreen','仅全屏时'],['always','始终']],'将 Alt + Tab 等按键组合传给主机。')}
+ ${line('trackpad','将触摸屏用作触控板')}
+ ${line('swapMouse','交换鼠标左右键')}
+ ${line('reverse','反转鼠标滚轮方向')}
+ </div><div class="box"><h3>手柄</h3>
+ ${line('singlePad','始终连接 1 号手柄','关闭时支持多个手柄。开启后主机将只使用一个虚拟手柄。')}
+ ${line('swapPad','交换 A/B 和 X/Y 键','使用任天堂式按钮布局')}
+ ${line('bgPad','允许在后台接收手柄输入')}
+ ${setting('手柄按键映射','为已连接手柄配置按键、摇杆和扳机。',button('pads','配置手柄','game','link'))}
+ ${setting('手柄控制鼠标','在偏好设置中启用后，长按 Start 键切换。',button('prefs','偏好设置','tune','link'))}
+ </div>${option('shortcuts','','help','串流快捷键','退出、全屏、鼠标、键盘捕获与性能统计')}`
+}
+let prefBefore=null,prefDraft=null
+async function prefsDialog(){
+ const preset={connwarnings:'true',confwarnings:'true',richpresence:'true',gamepadmouse:'true',mdns:'true',detectnetblocking:'true',unlockbitrate:'false',language:'0',uidisplaymode:'0'}
+ prefBefore=demo?store.samplePrefs||preset:await call('preferences')
+ prefDraft={...prefBefore}
+ const languages=['跟随系统','English','Français','简体中文','Deutsch','Norsk bokmål','Русский','Español','日本語','Tiếng Việt','ภาษาไทย','한국어','Magyar','Nederlands','Svenska','Türkçe','Українська','繁體中文','Português','Português do Brasil','Ελληνικά','Italiano','हिन्दी','Polski','Čeština','עברית','کوردی','Lietuvių','Eesti','Български','Esperanto','தமிழ்']
+ const opt=(k,title,values)=>setting(title,'',choice(k,title,values.map((v,i)=>[i,v]),prefDraft[k]).replace('data-setting','data-pref'))
+ const sw=(k,title,desc='')=>setting(title,desc,`<button role="switch" class="switch ${prefDraft[k]==='true'?'active':''}" data-cmd="prefToggle" data-id="${k}" aria-label="${title}" aria-checked="${prefDraft[k]}"></button>`)
+ modal('偏好设置',`<p class="hint">${demo?'当前为演示模式，仅保存在此预览中。':'提示语言仅用于内核返回的信息。窗口模式在下次启动月桥时生效。'}</p><div>
+ ${opt('language','内核提示语言',languages)}${opt('uidisplaymode','月桥启动方式',['窗口化','最大化','全屏'])}
+ ${sw('connwarnings','显示连接质量警告')}
+ ${sw('confwarnings','显示启动前配置警告')}
+ ${sw('gamepadmouse','长按手柄 Start 键控制鼠标')}
+ ${sw('unlockbitrate','自动推荐可超过 150 Mbps','影响自动推荐的码率上限。手动设置始终支持 0.5–500 Mbps。')}
+ ${sw('mdns','启动时自动发现局域网主机')}
+ ${sw('detectnetblocking','自动检测连接阻断')}
+ ${sw('richpresence','Discord 动态','在 Discord 中显示正在串流的游戏名。')}
+ </div><p id="prefError" class="danger small"></p>
+ <div class="row actions">${button('close','取消')}${button('savePrefs',demo?'保存演示偏好':'保存偏好','check','btn primary')}</div>`,true)
+}
+const mappingNames={a:'A',b:'B',x:'X',y:'Y',back:'返回 / Select',start:'菜单 / Start',guide:'主页 / Guide',leftstick:'左摇杆按下',rightstick:'右摇杆按下',leftshoulder:'左肩键 LB',rightshoulder:'右肩键 RB',lefttrigger:'左扳机 LT',righttrigger:'右扳机 RT',dpup:'方向上',dpdown:'方向下',dpleft:'方向左',dpright:'方向右',leftx:'左摇杆 X',lefty:'左摇杆 Y',rightx:'右摇杆 X',righty:'右摇杆 Y',misc1:'功能键',paddle1:'背键 1',paddle2:'背键 2',paddle3:'背键 3',paddle4:'背键 4',touchpad:'触控板'}
+const baseMapping='a:b0,b:b1,x:b2,y:b3,leftshoulder:b4,rightshoulder:b5,back:b6,start:b7,guide:b8,leftstick:b9,rightstick:b10,dpup:h0.1,dpright:h0.2,dpdown:h0.4,dpleft:h0.8,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:a4,righttrigger:a5'
+let pads=[],currentPad=null
+async function gamepads(){
+ const key=mode='pads'+(++requestID)
+ modal('手柄映射',`<div class="row"><span class="spin">${ico('refresh')}</span>正在读取本机手柄…</div>`)
+ const list=demo?[{name:'无线游戏手柄 · 示例',guid:'example',buttons:12,hats:1,axes:6,mapping:'example,Gamepad,'+(store.demoMapping||baseMapping)}]:(await call('pads')).pads
+ if(mode!==key||!$('modal').open)return
+ pads=list
+ modal('手柄映射',`<p class="hint">${demo?'演示映射保存在当前预览中。':'连接手柄后刷新列表。保存的映射按设备型号生效，下一次串流时启用。'}</p>
+ ${pads.map((p,i)=>option('editPad',i,'game',p.name||'手柄 '+(i+1),(p.buttons||0)+' 个按键 · '+(p.axes||0)+' 个轴 · '+(p.hats||0)+' 个方向帽')).join('')||'<div class="box center"><h3>未检测到手柄</h3><p class="hint">请通过 USB 或蓝牙连接手柄。</p></div>'}
+ <div class="row actions">${button('close','完成')}${button('pads','刷新','refresh','btn soft')}</div>`)
+}
+function editPad(i){
+ const p=currentPad=pads[i],map={},choices=[['','不映射']]
+ if(!p)return
+ for(const line of p.mapping.split(',').slice(2)){
+  const [k,v]=line.split(':');if(v&&/^[+-]?[a-z0-9]+$/.test(k)&&/^[+-]?[abh][0-9]+(?:\.\d+)?~?$/.test(v))map[k]=v
+ }
+ p.extra=Object.entries(map).filter(([k])=>!Object.hasOwn(mappingNames,k))
+ for(let j=0;j<Math.min(128,p.buttons||0);j++)choices.push(['b'+j,'按键 '+j])
+ for(let j=0;j<Math.min(16,p.axes||0);j++)for(const [sign,title,end] of [['','',''],['',' · 反向','~'],['+',' · 正向半轴',''],['-',' · 负向半轴','']])choices.push([sign+'a'+j+end,'轴 '+j+title])
+ for(let j=0;j<Math.min(8,p.hats||0);j++)['上','右','下','左'].forEach((s,k)=>choices.push(['h'+j+'.'+(1<<k),'方向帽 '+j+' · '+s]))
+ for(const v of Object.values(map))if(!choices.some(c=>c[0]===v))choices.push([v,v])
+ modal('编辑手柄映射',`<div class="row"><span class="avatar">${ico('game',20)}</span><div class="grow"><b class="ellipsis">${esc(p.name)}</b><small class="wrap">${esc(p.guid)}</small></div></div>
+ <p class="hint">选择与目标按键对应的物理输入。按键和轴编号从 0 开始。</p>
+ <div class="mapping">${Object.entries(mappingNames).map(([k,v])=>`<label>${esc(v)}${choice(k,v,choices,map[k]||'').replace('data-setting','data-pad')}</label>`).join('')}</div>
+ <p class="small danger" id="mapError"></p><div class="spread">${button('resetPad','恢复默认映射','','link')}<div class="row">${button('pads','取消')}${button('savePad','保存映射','check','btn primary')}</div></div>`,true)
+}
+async function savePad(clear){
+ const p=currentPad,err=$('mapError')
+ try{
+  const mapped=[...document.querySelectorAll('[data-pad]')].filter(el=>el.value).map(el=>[el.dataset.pad,el.value])
+  const extra=p.extra.filter(([k])=>!mapped.some(([name])=>name===k.replace(/^[-+]/,'')))
+  const mapping=clear?'':mapped.concat(extra).map(([k,v])=>k+':'+v).join(',')
+  if(!clear&&!mapping)throw Error('请至少映射一个按键。')
+  if(!demo)await call(clear?'unmap':'map',{guid:p.guid,mapping})
+  else{store.demoMapping=mapping;save()}
+  if(!err.isConnected)return
+  closeDlg();toast(clear?'已恢复默认手柄映射':'手柄映射已保存')
+ }catch(e){err.textContent=e.message}
+}
+function enginePane(s){
+ return `<div class="box"><div class="spread"><h3>月桥串流内核</h3><span class="badge">${demo?'演示模式':net.engine?'已就绪':'需要修复'}</span></div>
+ ${setting('MoonLink Core 0.6.0','基于 Moonlight PC 6.2.0 · 视频解码、输入与音频均在本机处理。',button('prefs','偏好设置','gear','btn soft'))}
+ ${line('inherit','使用内核保存的参数','启用后，画质、输入及音频使用便携配置中保存的值。关闭后使用月桥当前设置。')}
+ ${setting('网络数据包大小',s.packet?'自定义 UDP 负载，单位为字节。':'自动协商，网络正常时建议保持默认。',button('packet',s.packet?s.packet+' 字节':'自动','edit','link'))}
+ </div>
+ <div class="box"><h3>设备与控制</h3>
+ ${setting('串流操作栏','桌面顶部常驻操作条。按 Ctrl + Alt + Shift + Q 断开，也可右键月桥托盘图标断开。',button('tryStream','体验操作栏','play','btn soft'))}
+ ${setting('局域网发现与配对','查看本机保存的设备，发现正在运行 Sunshine 的局域网主机。',button('library','管理主机','devices','link'))}
+ ${setting('本机检测','查看硬件解码、HDR 和显示器刷新率。',button('hardware','开始检测','monitor','link'))}
+ ${setting('手柄映射','修改按键、方向帽、摇杆及扳机的对应关系。',button('pads','配置手柄','game','link'))}
+ ${setting('串流快捷键','全屏、性能统计、鼠标捕获和断开连接。',button('shortcuts','查看快捷键','help','link'))}
+ </div>`
+}
+
+
+function localStreamSettings(){
+ const o=hostPrefs(),locked=!!net.session?.sid||sharing.stage==='starting'||sharing.stage==='stopping'||hostBusy
+ return `<div class="box" id="localStreamSettings"><h3>这台电脑的声音与输入</h3>
+ ${setting('键盘和鼠标',o.input?'从其他个人设备操作本机':'其他设备只能观看画面',hostSwitch('hostInput','键盘和鼠标',o.input,locked))}
+ ${setting('手柄与触控','包括手写笔输入',hostSwitch('hostExtras','手柄与触控',o.input&&o.extras,locked||!o.input))}
+ ${setting('传输本机声音','将这台电脑的声音发送到其他个人设备',hostSwitch('hostSound','传输本机声音',o.sound,locked))}
+ ${net.session?.sid?'<small>当前连接结束后可以修改。</small>':''}</div>`
+}
+function settings(){
+ const s=store.settings
+ return `<header class="spread"><h1>串流设置</h1>${button('defaults','恢复默认','refresh')}</header><div class="stack">
+ <div class="spread tabsWrap"><div class="row tabs">${sections.map(([k,t,ic])=>button('pane',t,ic,'tab '+(pane===k?'selected':''),k)).join('')}</div><small>自动保存 · 下次串流生效</small></div>
+ ${s.inherit&&pane!=='advanced'?`<div class="spread notice">正在使用内核保存的参数，以下设置暂不生效。${button('useLocal','启用月桥设置','','link')}</div>`:''}
+ ${({video:videoPane,sound:audioPane,keys:keysPane,advanced:enginePane})[pane](s)}${net.personal&&pane==='advanced'?localStreamSettings():''}</div>`
+}
+function customVideo(){
+ const s=store.settings,[w,h]=s.res.split('x')
+ const field=(k,t,x,min,max)=>`<label>${t}<input class="field" type="number" id="${k}" min="${min}" max="${max}" step="1" required value="${x}"></label>`
+ modal('自定义分辨率与帧率',`<div class="two">${field('cw','宽度',w,256,8192)}${field('ch','高度',h,256,8192)}</div>${field('cf','每秒帧数',s.fps,10,9999)}<p class="hint">宽高各 256–8192 像素。帧率支持 10–9999 FPS，建议使用 10–480 FPS。实际帧率受硬件与主机限制。</p><div class="row actions">${button('close','取消')}${button('saveVideo','应用','','btn primary')}</div>`)
+}
+function syncSwitch(k,value){
+ const el=document.querySelector('.switch[data-id="'+k+'"]')
+ if(el){el.classList.toggle('active',value);el.setAttribute('aria-checked',String(value))}
+}
+function setAuto(){
+ const s=store.settings
+ s.autoRate=true;syncSwitch('autoRate',true)
+ updateRate(suggest(s),true,true)
+}
+function shortcuts(){
+ const keys=[['空格','打开或收起操作栏'],['Q','断开串流'],['X','切换全屏'],['Z','切换鼠标捕获'],['S','性能统计'],['M','切换鼠标模式'],['C','切换光标显示'],['D','最小化'],['V','向主机粘贴文本'],['L','锁定指针区域'],['K','切换系统按键捕获'],['E','断开并退出月桥']]
+ modal('串流快捷键',`<p class="hint">按 Ctrl + Alt + F12 可快速展开操作栏。也可以按住 Ctrl + Alt + Shift，再按下列按键。</p><div class="keysGrid">${keys.map(([k,t])=>`<div class="row"><kbd>${k}</kbd>${t}</div>`).join('')}</div>${button('close','完成','','btn primary')}`)
+}
+
+function network(){
+ if(net.mesh)return meshNetwork()
+ return `<header class="spread"><h1>网络诊断</h1><div class="row">${!demo?button('meshSetup','月桥网络','network','btn soft'):''}${button('refresh','刷新状态','refresh')}</div></header><div class="stack">
+ <div class="two"><div class="box col"><div class="row">${ico('tail',21)}<h3>Tailscale</h3></div><b class="${net.ready?'ok':'amber'}">${net.ready?'已连接':'未连接'}</b><small class="wrap">${esc(net.error||net.self||'请先在本机登录 Tailscale')}</small></div><div class="box col"><div class="row">${ico('moon',21)}<h3>月桥串流内核</h3></div><b class="${net.engine?'ok':'amber'}">${demo?'演示模式':net.engine?'已找到引擎':'未配置引擎'}</b>${demo?'<small>使用示例数据，不会发起连接。</small>':button('prefs','偏好设置','tune','link')}</div></div>
+ <div class="box"><h3>主机线路</h3><p class="hint" style="margin-top:5px">在线只表示设备接入了 Tailscale。测速会检查当前路径，并尝试读取主机的串流服务信息。</p>
+ ${hosts.map(d=>setting(name(d),d.ip+'  ·  '+quality(d)+(d.service?'  ·  '+d.service:''),button('ping','检测线路','network','btn soft',d.id))).join('')||'<p class="hint">暂无可检测设备</p>'}</div>
+ <div class="box stack"><h3>如何理解检测结果</h3><p class="hint">P2P 直连通常更适合游戏。Tailscale 也可能通过其他节点或 DERP 服务器中继，路径会随网络变化。这里测到的是探测包往返时间，不能代表操作到画面显示的总延迟。</p><p class="hint">若主机在线却无法串流，请检查对方的「本机被控」、两端的访问策略与主机防火墙。默认服务检测仅覆盖控制端口，视频与音频还需要 UDP 通信。</p></div></div>`
+}
+function historyPage(){
+ const rows=store.recent.map((r,i)=>{
+ const d=dev(r.id),title=d?name(d):r.name
+ return `<div class="row setting history"><span class="avatar">${ico(r.app==='Desktop'?'monitor':'game',19)}</span><div class="grow"><b class="ellipsis" style="display:block">${esc(title)}</b><small class="ellipsis">${esc(r.app==='Desktop'?'远程桌面':r.app)} · ${esc(new Date(r.time).toLocaleString('zh-CN',{hour12:false}))}</small></div>${d&&active(d)?button('again','再次启动','play','btn soft',i):'<span class="muted">设备不可用</span>'}</div>`
+ }).join('')
+ return `<header class="spread"><h1>最近连接</h1>${rows?button('clear','清空记录','','btn'):''}</header>${rows?'<div class="box">'+rows+'</div><p class="hint" style="margin-top:12px">仅在本机保留最近 30 次启动请求，记录不代表串流已成功。</p>':empty('暂无连接记录','启动桌面或游戏后，可以在这里快速重连。',button('go','查看设备','','btn soft','devices'))}`
+}
+function render(){
+ if(net.personal&&page==='receive')page='devices'
+ frame()
+ if(['devices','favorite'].includes(page))devicePage()
+ else $('main').innerHTML=page==='receive'?hostPage():page==='settings'?settings():page==='network'?network():historyPage()
+}
+function option(cmd,id,ic,t,desc=''){
+ return `<button class="option" data-cmd="${cmd}" data-id="${esc(id)}"><span class="avatar">${ico(ic,19)}</span><span class="grow"><b>${esc(t)}</b>${desc?`<small>${esc(desc)}</small>`:''}</span>${ico('arrow',15)}</button>`
+}
+function preview(d){return `<div class="row preview">${pc(d)}<div class="grow"><h3 class="ellipsis">${esc(name(d))}</h3><div class="muted code">${esc(deviceAddress(d))}</div><small>${esc(d.os)} · ${state(d)}</small></div>${star(d)}</div>`}
+function add(){
+ if(net.mesh)return meshAddDialog()
+ const hidden=(net.peers||[]).filter(p=>!dev(p.id))
+ modal('添加设备',`<p class="hint">已自动显示 Tailscale 中的电脑。在另一台电脑打开月桥的「本机被控」，再在这里发起配对。</p>
+ ${option('library','','wifi','发现局域网主机','扫描运行 Sunshine 的主机，管理已保存的配对')}
+ ${option('manual','','add','手动添加主机','输入 Tailscale IP、MagicDNS 名称或局域网地址')}
+ ${option('pick','','tail','从 Tailscale 选择',net.ready?'查看设备列表，恢复已隐藏的设备':'检查 Tailscale 连接')}
+ ${hidden.length?`<small>另有 ${hidden.length} 台设备未显示在主页。</small>`:''}
+ ${option('help','','help','首次连接指南','安装、配对与串流快捷键')}`)
+}
+function pick(){
+ if(!net.ready)return go('network')
+ const a=net.peers||[]
+ modal(net.mesh?'月桥设备':'Tailscale 设备',`<p class="hint">仅添加你有权访问且已配置串流服务的主机。手机和平板一般用作控制端。</p>${a.map(d=>option(dev(d.id)?'detail':'restore',d.id,d.mobile?'devices':'monitor',name(d),d.os+' · '+state(d)+(dev(d.id)?' · 已添加':' · 点击添加'))).join('')||'<p>暂无设备</p>'}${button('add','返回')}</div>`)
+}
+function manual(){
+ modal('手动添加主机',`<label>主机地址<input id="ip" class="field" placeholder="100.x.x.x 或主机名" maxlength="253" autofocus></label><label>备注名（可选）<input id="label" class="field" placeholder="例如，家里的电脑" maxlength="36"></label><p class="hint">支持 IPv4、IPv6 和 DNS，可附端口，如 192.168.1.8:47989 或 [::1]:47989。${demo?'此操作只保存到示例列表。':''}</p><p class="danger small" id="err"></p><div class="row actions">${button('add','返回')}${button('savehost','添加设备','','btn primary')}</div>`)
+ $('ip').focus()
+}
+function savehost(){
+ const ip=$('ip').value.trim().toLowerCase(),label=$('label').value.trim()
+ if(!validHost(ip))return $('err').textContent='地址格式无效，请检查地址和端口，勿输入协议名。'
+ const old=[...hosts,...net.peers,...store.manual].find(d=>d.ip.toLowerCase()===ip||d.name.toLowerCase()===ip)
+ if(old)return restore(old.id)
+ const d={id:'manual-'+Date.now(),name:label||ip,ip,os:'手动主机',manual:true,online:null}
+ store.manual.unshift(d);save();merge();go('devices');detail(d)
+}
+function restore(id){
+ store.hidden=store.hidden.filter(x=>x!==id)
+ store.allowed=[...new Set([...(store.allowed||[]),id])]
+ save();merge();go('devices');if(dev(id))detail(dev(id))
+}
+function help(){
+ if(net.mesh)return meshHelp()
+ modal('首次连接指南',`<div class="stack">
+ <div><h3>1　准备被控电脑</h3><p class="hint">两台电脑安装同一个月桥，连接同一个 Tailscale 网络。要被控制的电脑打开「本机被控」，开启「允许本机被控」。</p></div>
+ <div><h3>2　配对你的主机</h3><p class="hint">在「全部设备」点对方电脑的「配对连接」。核对设备名称和地址，在被控电脑的月桥弹窗里输入控制端显示的四位 PIN。</p></div>
+ <div><h3>3　启动串流</h3><p class="hint">点击「进入桌面」即可远程操作。要反向控制，在另一台电脑打开被控，交换角色再配对一次。两个方向分别授权。</p></div>
+ ${option('tryStream','','play','体验串流操作栏','桌面顶部常驻操作条，按 Ctrl + Alt + F12 展开')}
+ ${option('shortcuts','','help','串流快捷键','Ctrl + Alt + Shift + Q 断开串流')}
+ <small>月桥远程 0.6.0 · Moonlight PC 6.2.0 与内置 Sunshine</small></div>
+ ${native?button('demo',demo?'返回真实设备':'体验演示模式','','btn soft'):button('close','知道了','','btn primary')}`)
+}
+function fail(message,id=''){
+ modal('暂时无法连接',`<p class="hint wrap">${esc(message)}</p>${id&&dev(id)&&!dev(id).mesh?option('pair',id,'lock','首次配对','在目标电脑的月桥中确认 PIN'):''}${option('go','network','network','检查网络与引擎')}${button('close','关闭')}`)
+}
+async function ping(d){
+ if(d.mesh){const live=linkEstablished(d);return modal('设备连接状态',`${preview(d)}${setting('桌面共享','',d.serving?'可连接':'未就绪')}${setting('当前线路','',live?sessionLine():quality(d))}<p class="hint">${!d.online?'对方月桥离线。':!d.serving?'请稍后再试，或在这台电脑上打开网络诊断查看状态。':'连接时自动协商线路，可在网络诊断中切换中转偏好。'}</p><div class="row actions">${button('go','网络诊断','network','btn soft','network')}${button('close','关闭')}</div>`)}
+ mode='ping'+d.id
+ modal('网络诊断',`${preview(d)}<div class="row"> <span class="spin">${ico('refresh')}</span>正在检测连接路径和串流服务…</div>`)
+ try{
+ const r=demo?await new Promise(ok=>setTimeout(()=>ok({route:d.route||'未检测到路径',ms:d.ms||'',service:d.online?'服务可达':'服务未响应'}),500)):await call('ping',{host:d.ip})
+ diag[d.id]=r;merge();render()
+ if(mode!=='ping'+d.id||!$('modal').open)return
+ modal('检测结果',`${preview(d)}<div>${setting('连接路径','',esc(r.route))}${setting('网络往返延迟','',esc(r.ms||'—'))}${setting('Sunshine / GameStream','',esc(r.service))}</div><p class="hint">${demo?'以上是演示数据。':''}${r.service==='服务可达'?'已收到主机响应。仍需完成配对，实际效果以串流为准。':'请检查主机电源、串流服务、访问策略和防火墙。'}${r.route.includes('中继')?' 当前使用中继，建议先选择省流预设。':''}</p><div class="row actions">${button('ping','重新检测','refresh','btn',d.id)}${button('detail','设备详情','','btn primary',d.id)}</div>`)
+ }catch(e){if(mode==='ping'+d.id)fail(e.message)}
+}
+
+
+let appsList=[],appHost='',showHidden=false,appSearch='',requestID=0
+function appItems(d){
+ const a=store.appPrefs[d.id]||{hidden:[],direct:''}
+ return a
+}
+function drawApps(d){
+ const prefs=appItems(d)
+ const list=appsList.map((x,i)=>({...x,i})).filter(x=>(showHidden||!prefs.hidden.includes(x.name))&&x.name.toLowerCase().includes(appSearch.toLowerCase()))
+ $('appGrid').innerHTML=list.map(x=>{
+  const hidden=prefs.hidden.includes(x.name),direct=prefs.direct===x.name
+  const caption=direct?'直接启动':hidden?'已隐藏':x.name==='Desktop'?'桌面模式':x.hdr?'游戏 · HDR':'游戏模式'
+  const art=x.cover?.startsWith('data:image/png;base64,')?`<img src="${esc(x.cover)}" alt="">`:ico(x.name==='Desktop'?'monitor':'game',25)
+  return `<div class="appTile row"><button class="grow appGo" data-cmd="launch" data-id="${x.i}"><span class="art art${x.i%4}">${art}</span><span class="grow"><b class="ellipsis">${esc(x.name)}</b><small class="${direct?'ok':''}">${caption}</small></span></button>${icon('appMenu','管理 '+esc(x.name),'more',x.i)}</div>`
+ }).join('')||'<p class="hint">没有可显示的应用。可检查搜索词、显示隐藏项目，或在 Sunshine 新增应用。</p>'
+}
+function showApps(d){
+ mode='apps';appHost=d.id
+ modal('游戏与应用',`<div class="spread"><p class="hint ellipsis">${esc(name(d))} · ${demo?'示例应用':appsList.length+' 个项目'}</p>${button('hiddenApps',showHidden?'收起隐藏项目':'显示隐藏项目','','link',d.id)}</div>
+ <label class="appSearch"><input class="field" id="appSearch" type="search" placeholder="搜索游戏或应用" value="${esc(appSearch)}" maxlength="100"></label>
+ <div class="appsGrid" id="appGrid"></div>
+ <div class="spread">${button('apps','刷新','refresh','link',d.id)}${button('custom','按名称启动','','link',d.id)}${button('quit','退出主机应用','','link danger',d.id)}</div>`,true)
+ $('appSearch').oninput=e=>{appSearch=e.target.value;drawApps(d)}
+ drawApps(d)
+}
+async function apps(d){
+ if(d?.mesh&&!linkEstablished(d))return connectMesh(d,'Desktop','apps')
+ const stamp=mode='pendingApps'+(++requestID)
+ modal('游戏与应用',`${preview(d)}<div class="row"><span class="spin">${ico('refresh')}</span>正在读取主机应用，最长约 40 秒…</div>`)
+ try{
+ const list=demo?['Desktop','Steam Big Picture','Playnite','RetroArch'].map(name=>({name})):await call('apps',{host:d.ip})
+ if(mode!==stamp||!$('modal').open)return
+ if(!demo){
+  await syncLibrary()
+  if(mode!==stamp||!$('modal').open)return
+  d=dev(d.id)||d
+  if(!store.appPrefs[d.id]){
+    store.appPrefs[d.id]={hidden:list.filter(x=>x.hidden).map(x=>x.name),direct:list.find(x=>x.direct)?.name||''}
+    save()
+  }
+ }
+ appsList=list;showHidden=false;appSearch=''
+ showApps(d)
+ }catch(e){if(mode===stamp)fail(e.message,d.id)}
+}
+function manageApp(d,index){
+ const a=appsList[index].name,prefs=appItems(d),hidden=prefs.hidden.includes(a),direct=prefs.direct===a
+ modal('管理应用',`<h3 class="wrap">${esc(a)}</h3>${option('launch',index,'play','启动或继续','使用当前串流配置')}
+ ${option('direct',index,'bolt',direct?'取消直接启动':'设为直接启动','替换该主机的快捷入口，仍可从应用列表进入桌面。')}
+ ${option('hidden',index,'grid',hidden?'恢复显示':'隐藏应用','隐藏时同时取消直接启动，可随时恢复。')}
+ ${button('backApps','返回应用列表','','btn',d.id)}`)
+}
+function quitApp(d){
+ modal('退出主机上的应用？',`${preview(d)}<p class="hint">这将关闭这台电脑上正在串流的应用。未保存的进度可能丢失。仅想断开时，请在串流窗口按 Ctrl + Alt + Shift + Q。</p><div class="row actions">${button('close','取消')}${button('doQuit',demo?'模拟退出':'确认退出','','btn danger',d.id)}</div>`)
+}
+
+// A single UI follows a single native child. An opaque id fences delayed notifications.
+let task=null,lastFailed=null,closeAfterTask=false,rehearsal=null
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+const stages={'input stream':'输入通道','audio stream':'音频通道','video stream':'视频通道','rtsp handshake':'协商串流参数','name resolution':'解析地址','control stream':'控制通道','platform initialization':'初始化设备','launching':'启动主机应用'}
+function phaseLabel(raw){
+ const s=String(raw||'').replaceAll('Moonlight','月桥远程')
+ return Object.entries(stages).find(([k])=>s.toLowerCase().includes(k))?.[1]||s
+}
+function pair(d){
+ if(d?.mesh)return connectMesh(d,'Desktop','stream','',true)
+ modal('配对主机',`${preview(d)}<p class="hint">这是手动添加的主机。获取四位 PIN 后，在主机的 Sunshine、Apollo 或兼容客户端中输入。如果两台电脑都已加入月桥，请直接从「全部设备」进入桌面。</p>
+ ${!demo?button('desktop','已经配对，直接进入桌面','monitor','link',d.id):''}
+ <div class="row actions">${button('close','取消')}${button('doPair',demo?'模拟配对':'获取配对码','lock','btn primary',d.id)}</div>`)
+}
+function describeProgress(t){
+ const status=t.status||'正在准备连接',pairing=t.cmd==='pair',quitting=t.cmd==='quit'
+ const title=pairing?(t.d.mesh?'正在连接桌面':'配对主机'):quitting?'退出主机应用':t.connected?'正在串流':'连接设备'
+ const caption=pairing?(t.d.mesh?'正在建立设备信任':'等待主机确认'):quitting?'正在发送请求':t.app==='Desktop'?'远程桌面':t.app
+ const state=t.cancelling?'正在断开连接…':status
+ const rail=`<div class="mlRail">${['查找主机','准备应用','建立连接','开始串流'].map((k,i)=>`<div class="${i<(t.step||0)?'done':i===(t.step||0)?'now':''}"><span>${i<(t.step||0)?ico('check',14):i+1}</span>${k}</div>`).join('')}</div>`
+ let body=`<div class="row sessionTarget">${pc(t.d)}<div class="grow"><h3 class="ellipsis">${esc(name(t.d))}</h3><small class="wrap">${esc(caption)} · ${esc(deviceAddress(t.d))}</small>${t.d.mesh?`<small id="sessionRoute">${esc(sessionLine())}</small>`:''}</div>${demo?'<span class="badge">模拟连接</span>':''}</div>`
+ if(t.pin&&!t.d.mesh&&!t.cancelling)body+=`<div class="pinCode">${[...t.pin].map(n=>`<b>${esc(n)}</b>`).join('')}</div><p class="hint center">${demo?'演示配对码，不能用于真实设备。':'在主机端的配对请求中输入上方数字，仅为你认识的设备授权。'}</p>`
+ if(!pairing&&!quitting)body+=rail
+ body+=`<div id="flowStatus" class="row">${t.connected&&!t.cancelling?'<i class="dot on"></i>':'<span class="spin">'+ico('refresh',16)+'</span>'}<span class="wrap">${esc(state)}</span></div>`
+ if(t.warning)body+=`<p class="hint amber wrap">${esc(t.warning)}</p>`
+ if(!pairing&&!quitting)body+=`<div class="connectNote"><span>${ico('tune',17)}</span><div>${store.settings.inherit?'使用内核保存的参数':esc(fmt(t.settings||store.settings))}<small>Ctrl + Alt + F12 展开操作栏，Ctrl + Alt + Shift + Q 断开</small></div></div>`
+ body+=`<div class="row actions">${t.cancelling?'<button class="btn" disabled>正在结束…</button>':button('stopFlow',t.connected?'断开串流':'取消','','btn'+(t.connected?' danger':''))}${t.pin&&demo&&!t.cancelling?button('acceptDemoPair','模拟确认','check','btn primary'):''}</div>`
+ mode='session';modal(title,body)
+ const x=$('modal').querySelector('[data-cmd="close"]')
+ x.dataset.cmd='stopFlow';x.title=t.connected?'断开串流':'取消';x.setAttribute('aria-label',x.title)
+ if(t.cancelling)x.disabled=true
+}
+function record(t){
+ if(t.recorded||t.cmd!=='stream')return
+ t.recorded=true
+ store.recent.unshift({id:t.d.id,name:name(t.d),time:Date.now(),app:t.app})
+ store.recent=store.recent.slice(0,30);save();render()
+}
+function clientMessage(raw,cmd){
+ const text=String(raw||'').replaceAll('Moonlight','月桥远程')
+ if(cmd==='pair'){
+  if(/pairing request cancel+ed by operator/i.test(text))return '对方拒绝了这次配对请求。'
+  if(/PIN.*(?:match|wrong)|(?:密码|PIN).{0,6}不匹配/i.test(text))return '配对码不匹配，请重新获取四位 PIN。'
+  if(/already in progress|正在进行另一个配对|正在配对/i.test(text))return '对方正在处理另一次配对，请稍后重试。'
+  if(/timed?\s*out|超时/i.test(text))return '配对超时，请确认主机在线，并在主机端输入这次的 PIN。'
+ }
+ return text.replace(/GeForce Experience/g,'被控端')
+}
+function engineMessage(data){
+ const t=task,e=data.engineEvent
+ if(!t||t.request!==data.request||!e)return
+ let text=clientMessage(e.message,t.cmd)
+ if(t.d.mesh&&t.cmd==='pair'&&/PIN|配对码/i.test(text))text='自动授权未完成，请断开后重试。'
+ if(t.d.ts&&t.d.online&&/无法连接|Failed to connect|连接不到/.test(text))text='Tailscale 显示在线，但对方的串流服务未响应。请确认对方月桥的「本机被控」显示「等待连接」，再检查访问策略和防火墙。'
+ switch(e.event){
+  case 'route':t.nativeRoute=text;return
+  case 'searching':t.status=text||'查找主机';t.step=0;break
+  case 'approving':t.status=net.personal?'正在建立安全连接…':'正在自动完成设备授权…';break
+  case 'pin':if(/^\d{4}$/.test(e.pin)){t.pin=e.pin;t.status='等待主机确认'}break
+  case 'paired':t.paired=true;t.pin='';t.status='配对成功';break
+  case 'apps':t.step=1;t.status=text;break
+  case 'initializing':t.step=1;t.status='正在检查画面与输入设备';break
+  case 'stage':t.step=2;t.status='正在建立连接 · '+phaseLabel(text);break
+  case 'warning':t.warning=text;break
+  case 'connected':t.connected=true;t.step=4;t.status='已连接，正在显示串流画面';record(t);break
+  case 'finished':if(e.exitClient)closeAfterTask=true;t.status='正在结束会话';t.pin='';break
+  case 'quitting':t.status=text||'正在结束主机应用';break
+  case 'conflict':t.conflict=text;break
+  case 'failed':case 'error':t.pin='';if(!t.error)t.error=text||'连接失败';t.status='正在整理连接结果';break
+  case 'cancelled':t.cancelling=true;t.pin='';break
+  case 'ended':return finishSession(t,e)
+  default:return
+ }
+ if(mode==='session'&&!t.cancelling)describeProgress(t)
+}
+async function finishSession(t,e){
+ if(t!==task)return
+ task=null;t.pin='';closeDlg(true)
+ if(closeAfterTask){if(t.d.mesh)await dropMesh();closeAfterTask=false;system('exit');return}
+ if(t.d.mesh&&!t.conflict&&(t.cmd!=='pair'||t.error||e.code!==0||e.cancelled||t.cancelling))await dropMesh()
+ if(e.cancelled||t.cancelling){toast(t.connected?'串流已断开':'操作已取消');return}
+ if(t.conflict){
+  lastFailed=t
+  return modal('主机上有应用正在运行',`${preview(t.d)}<p class="hint wrap">切换到「${esc(t.app)}」需要先退出「${esc(t.conflict)}」。未保存的进度可能丢失。</p>
+  <div class="row actions">${button('close','取消')}${button('resumeConflict','继续当前应用','','btn soft')}${button('replaceApp','退出并切换','','btn danger')}</div>`)
+ }
+ if(t.error||e.code!==0){
+  lastFailed=t
+  return modal(t.cmd==='pair'?(t.d.mesh?'桌面连接未完成':'未能配对'):t.cmd==='quit'?'未能退出应用':'连接未完成',`${preview(t.d)}<p class="wrap hint">${esc(t.error||'内核已退出，返回码 '+e.code+'。请确认安装文件完整、主机在线。')}</p>
+   ${t.d.mesh?option('pair',t.d.id,'shield',net.personal?'重新连接':'重新申请授权',net.personal?'刷新这台设备的串流证书':'在对方电脑确认这次连接'):t.cmd==='stream'?option('pair',t.d.id,'lock','配对主机','首次连接独立主机时可能需要输入 PIN'):''}
+   <div class="row actions">${button('close','关闭')}${button('ping','检测网络','network','btn soft',t.d.id)}${button('retrySession','重试','refresh','btn primary')}</div>`)
+ }
+ if(t.cmd==='pair'&&t.paired){
+  if(demo){store.paired={...store.paired,[t.d.id]:true};save()}
+  if(!demo)await syncLibrary()
+  const current=dev(t.d.id)||t.d
+ if(t.d.mesh){const f=meshFlow;if(f)return runMesh(f);return dropMesh()}
+  return modal('配对成功',`${preview(current)}<p class="hint">${demo?'模拟配对已完成。':'已保存这台主机的配对信息。下次连接可以直接进入桌面。'}</p>
+   <div class="row actions">${button('close','完成')}${button('apps','游戏与应用','game','btn soft',current.id)}${button('desktop','进入桌面','monitor','btn primary',current.id)}</div>`)
+ }
+ if(t.cmd==='quit'){if(t.d.core)t.d.core.application='';toast(demo?'模拟退出完成':'主机已退出应用')}
+ else toast('串流已结束')
+ if(!demo)syncLibrary()
+}
+async function beginSession(cmd,d,app='',replace=''){
+ if(d?.mesh&&!linkEstablished(d))return connectMesh(d,app,cmd==='quit'?'quit':'stream',replace)
+ if(!d||task||rehearsal)return
+ if(!active(d)&&cmd!=='pair')return detail(d)
+ if(!demo&&!net.engine)return fail('请完整解压月桥 Windows 版，内核文件缺失。')
+ flush()
+ const t=task={cmd,d,app,settings:streamSettings(d),request:String(++requestID),step:0,status:'正在查找主机'}
+ describeProgress(t)
+ try{
+  if(!demo)return await call(cmd,{host:d.ip,mesh:!!d.mesh,app,replace,settings:t.settings,request:t.request})
+  const emit=e=>engineMessage({request:t.request,engineEvent:e})
+  await wait(300);if(t!==task)return
+  if(cmd==='pair')return emit({event:'pin',pin:'2874'})
+  if(cmd==='quit')return emit({event:'ended',code:0})
+  emit({event:'apps',message:'正在准备应用'})
+  await wait(350);if(t!==task)return
+  emit({event:'stage',message:'视频通道'})
+  await wait(350);if(t!==task)return
+  record(t);task=null;closeDlg(true);showStreamDemo(d,app)
+ }catch(err){if(t===task){task=null;closeDlg(true);if(d.mesh){await dropMesh();meshError(d,err.message)}else fail(err.message,d.id)}}
+}
+const launch=(d,app='Desktop',replace='')=>beginSession('stream',d,app,replace)
+const startPair=d=>beginSession('pair',d)
+function askToStop(exit=false){
+ if(!task)return
+ if(!task.connected&&!exit)return cancelFlow()
+ mode='confirmSession'
+ const why=task.connected?(store.settings.quitAfter?'主机应用也将退出，未保存的进度可能丢失。':store.settings.inherit?'主机应用是否同时退出取决于内核保存的设置。':'主机应用将继续运行。'):'正在进行的操作将被取消。'
+ modal(exit?'关闭月桥远程？':'断开串流？',`<p class="hint">${why}</p><div class="row actions">${button('keepFlow','返回')}${button(exit?'exitFlow':'cancelFlow',exit?'关闭客户端':'确认断开','','btn danger')}</div>`)
+}
+async function cancelFlow(exit=false){
+ if(!task||task.cancelling)return
+ const t=task;t.cancelling=true;t.pin='';closeAfterTask=exit;describeProgress(t)
+ try{
+  if(demo)return finishSession(t,{cancelled:true})
+  const sent=await call('stop')
+  if(!sent&&t===task){
+   await wait(180)
+   if(t===task&&!(await call('stop')))finishSession(t,{cancelled:true})
+  }
+ }catch(err){if(t===task){t.cancelling=false;t.status=err.message;describeProgress(t)}}
+}
+
+
+function showStreamDemo(d,app){
+ const el=document.createElement('div')
+ el.id='demoView';el.className='screen';el.setAttribute('role','dialog');el.setAttribute('aria-label','串流操作栏演示');el.tabIndex=-1
+ document.body.appendChild(el)
+ rehearsal={d,app,el,stats:store.settings.stats,abs:store.settings.mouse==='absolute'||(store.settings.mouse==='smart'&&app==='Desktop'),full:store.settings.display!=='windowed',chosen:-1,confirm:false,hidden:false}
+ el.addEventListener('mousemove',e=>{
+  const t=rehearsal
+  if(!t||!t.hidden)return
+  const r=el.getBoundingClientRect()
+  if(e.buttons||e.clientY-r.top>6||Math.abs(e.clientX-r.left-r.width/2)>131||t.confirm){
+   clearTimeout(t.edge);t.edge=null;return
+  }
+  if(!t.edge)t.edge=setTimeout(()=>{t.edge=null;if(t===rehearsal&&t.hidden&&!t.confirm){t.hidden=false;drawStreamDemo()}},180)
+ })
+ el.addEventListener('click',e=>{if(e.target===el&&!rehearsal.hidden)demoAction('5')})
+ drawStreamDemo();el.focus()
+}
+function compactDemo(t){
+ return `<div class="hudMini"><button data-cmd="demoBar" aria-label="${t.confirm?'取消断开':'展开操作栏'}">${logo}${t.confirm?'取消':'操作栏'}${ico('up',12)}</button><button data-cmd="dAction" data-id="2" class="${t.stats?'selected':''}">${ico('signal',14)}${t.stats?'关闭统计':'性能统计'}</button><button data-cmd="dAction" data-id="4" class="dockQuit ${t.confirm?'selected':''}">${ico('off',14)}${t.confirm?'确认断开':'断开'}</button></div>`
+}
+function drawStreamDemo(){
+ const t=rehearsal;if(!t)return
+ const {d,app,el,abs,stats,full,confirm,hidden,chosen}=t,s=store.settings
+ const labs=[full?'窗口化':'全屏',abs?'游戏鼠标':'桌面鼠标',stats?'关闭统计':'性能统计','最小化',confirm?'确认断开':'断开',confirm?'取消':'收起']
+ const glyph=['expand','pointer','signal','mini','off','up']
+ const hint=confirm?(s.quitAfter?'将同时退出主机应用，未保存的进度可能丢失':'仅断开串流，主机应用将继续运行'):'← →  选择　  Enter  执行　  Esc  收起'
+ const rows=[['视频码率',s.rate+' Mbps'],['接收帧率',s.fps.toFixed(2)+' FPS'],['解码帧率',(s.fps-.04).toFixed(2)+' FPS'],['渲染帧率',(s.fps-.06).toFixed(2)+' FPS'],['主机处理　最小 / 最大 / 均值','1.2/3.5/2.3 ms'],['网络丢帧','0.00%'],['抖动丢帧','0.00%'],['网络延迟',(d.ms||'12 ms')+' (波动 1 ms)'],['解码耗时','1.83 ms'],['帧队列延迟','0.25 ms'],['渲染耗时（含垂直同步）','1.17 ms']]
+ el.classList.toggle('miniView',!full)
+ el.innerHTML=`${hidden?abs?compactDemo(t):'<button data-cmd="demoBar" aria-label="展开操作栏" class="barHandle"></button>':`<div class="hudDock"><div class="hudBar"><div class="hudBrand row">${logo}<div>月桥<small><i class="dot on"></i>在线</small></div></div>${labs.map((x,i)=>`<button data-cmd="dAction" data-id="${i}" class="${i===4?'breakLink ':''}${stats&&i===2||chosen===i||confirm&&i===4?'selected':''}">${ico(glyph[i],21)}${x}</button>`).join('')}</div><div class="demoKey">${hint}</div></div>`}
+ ${stats?`<aside class="hudStats"><div class="row">${logo}<b class="grow">性能统计</b><small>Ctrl + Alt + Shift + S</small></div><div class="streamSize">${esc(s.res.replace('x',' × '))}　${s.fps} FPS　·　${esc(s.codec==='auto'?'HEVC':s.codec)}</div>${rows.map(([a,b],i)=>`<div class="spread sr ${[0,5,8].includes(i)?'rule':''}"><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</aside>`:''}
+ <div class="demoSign"><div class="ellipsis">${esc(name(d))}　·　${esc(app)}　·　${abs?'桌面鼠标':'游戏鼠标'}　·　模拟串流</div><button data-cmd="demoEnd">结束预览</button></div>`
+}
+function endStreamDemo(){
+ if(!rehearsal)return
+ rehearsal.el.remove();rehearsal=null;render()
+}
+function demoAction(i){
+ const t=rehearsal;if(!t)return
+ t.chosen=-1
+ if(i==='0')t.full=!t.full
+ if(i==='1')t.abs=!t.abs
+ if(i==='2')t.stats=!t.stats
+ if(i==='3'){
+  t.el.hidden=true
+  modal('串流已最小化',`${preview(t.d)}<div class="row actions">${button('demoEnd','结束预览')}${button('demoRestore','返回画面','monitor','btn primary')}</div>`)
+  return
+ }
+ if(i==='4'){
+  if(t.confirm){endStreamDemo();toast('已结束模拟串流');return}
+  if(store.settings.quitAfter)t.hidden=false
+  t.confirm=true;t.chosen=4
+  if(t.hidden){clearTimeout(t.confirmTimer);t.confirmTimer=setTimeout(()=>{if(rehearsal===t&&t.confirm&&t.hidden){t.confirm=false;drawStreamDemo()}},5000)}
+ }else{if(i==='5'&&!t.confirm)t.hidden=true;t.confirm=false}
+ drawStreamDemo()
+}
+document.addEventListener('keydown',e=>{
+ if(!rehearsal||rehearsal.el.hidden)return
+ const key=e.key.toLowerCase(),t=rehearsal,chord=e.ctrlKey&&e.altKey&&e.shiftKey
+ if((chord&&key===' ')||(e.ctrlKey&&e.altKey&&key==='f12')){t.hidden=!t.hidden;t.confirm=false;t.chosen=t.hidden?-1:0;drawStreamDemo()}
+ else if(chord&&['s','m','d','x','q','e'].includes(key)){
+  if(key==='q'||key==='e')endStreamDemo()
+  else demoAction(({s:'2',m:'1',d:'3',x:'0'})[key])
+ }else if(key==='escape'){
+  if(t.hidden&&!t.confirm)endStreamDemo();else demoAction('5')
+ }else if(!t.hidden&&['arrowleft','arrowright'].includes(key)){
+   t.chosen=(t.chosen+(key==='arrowleft'?5:1))%6;t.confirm=false;drawStreamDemo()
+ }else if(!t.hidden&&key==='enter'&&t.chosen>=0)demoAction(String(t.chosen))
+ else return
+ e.preventDefault();e.stopImmediatePropagation()
+},true)
+
+
+let capability=null
+async function hardware(){
+ const stamp=mode='hw'+(++requestID)
+ modal('本机检测',`<div class="row hint"><span class="spin">${ico('refresh',18)}</span>正在检查显示器、视频解码器与手柄…</div>`)
+ const info=demo?{arch:'x64',accelerated:true,hdr:true,screens:[{width:2560,height:1440,hz:120}],unmapped:''}:await call('hardware')
+ if(mode!==stamp||!$('modal').open)return
+ capability=info
+ const upper=info.maxWidth>0&&info.maxHeight>0?info.maxWidth+' × '+info.maxHeight:'未报告'
+ const rows=[['处理器架构',info.arch],['硬件解码',info.accelerated?'可用':'未检测到，可能使用软件解码'],['解码尺寸上限',upper],['HDR 解码与渲染',info.hdr?'支持':'未检测到支持'],['必须全屏',info.fullscreen?'是':'否']]
+ modal('本机检测',`<p class="hint">${demo?'此处为示例数据。':'来自本机视频解码器和显示驱动。'}显示器列出当前分辨率下支持的最高刷新率，最终串流规格还取决于主机与网络。</p>
+ <div class="hostData">${rows.map(([k,v])=>`<div class="spread"><small>${k}</small><span class="wrap">${esc(v)}</span></div>`).join('')}</div>
+ <h3>显示器</h3>
+ ${info.screens.map((x,i)=>option('matchScreen',i,'monitor','显示器 '+(i+1)+' · '+x.width+' × '+x.height+(x.hz?' · '+x.hz+' Hz':''),'使用此分辨率'+(x.hz?'和刷新率':'')+'作为串流设置')).join('')||'<p class="hint">未获取到本机显示模式</p>'}
+ ${info.unmapped?option('pads','','game','未映射的手柄',info.unmapped):''}
+ <div class="row actions">${button('hardware','重新检测','refresh')}${button('close','完成','','btn primary')}</div>`,true)
+}
+function matchScreen(i){
+ const screen=capability?.screens?.[i]
+ if(!screen)return
+ const s=store.settings,{width,height,hz}=screen
+ if(Math.min(width,height)<256||Math.max(width,height)>8192)return modal('无法直接使用','<p class="hint">请在画面设置中输入支持的尺寸。</p>'+button('close','完成'))
+ s.res=width+'x'+height
+ if(hz>=10&&hz<=9999)s.fps=Math.round(hz)
+ if(s.autoRate)s.rate=suggest(s)
+ s.inherit=false;pane='video';save();go('settings');toast('已按显示器设置 · '+fmt(s))
+}
+// Navigate only while the launcher has focus. Native streaming owns the controller once connected.
+let padRAF=0,padHeld='',padRepeat=0
+function moveFocus(dx,dy){
+ const scope=$('modal').open?$('modal'):document
+ const focusable=[...scope.querySelectorAll('button:not([disabled]),select,input,[tabindex="0"]')].filter(el=>el.getClientRects().length&&el.getBoundingClientRect().width)
+ const from=document.activeElement
+ if(!focusable.includes(from)){(scope.querySelector('.primary')||focusable[0])?.focus();return}
+ const mid=el=>{const b=el.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}
+ const [x,y]=mid(from)
+ let target,best=Infinity
+ for(const el of focusable){
+   const [xx,yy]=mid(el),a=(xx-x)*dx+(yy-y)*dy,b=Math.abs((xx-x)*dy-(yy-y)*dx)
+   if(a<4)continue
+   const score=a+b*2.8+b*b/(a+24)
+   if(score<best){target=el;best=score}
+ }
+ target?.focus()
+ target?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function pollPad(now){
+ padRAF=0
+ if(!document.hasFocus()||document.hidden||!navigator.getGamepads)return
+ let pads=[]
+ try{pads=Array.from(navigator.getGamepads()).filter(p=>p?.connected)}catch{return}
+ if(!pads.length)return
+ if(!task&&!rehearsal&&!['TEXTAREA'].includes(document.activeElement?.tagName)){
+  const p=pads.find(x=>x.buttons.some(b=>b.pressed)||x.axes.some(v=>Math.abs(v)>.6))||pads[0]
+  const b=i=>!!p.buttons[i]?.pressed
+  const key=b(0)?'ok':b(1)?'back':b(12)||p.axes[1]<-.6?'up':b(13)||p.axes[1]>.6?'down':b(14)||p.axes[0]<-.6?'left':b(15)||p.axes[0]>.6?'right':''
+  if(key&&(key!==padHeld||now>padRepeat)){
+   padRepeat=key==='ok'||key==='back'?Infinity:now+(padHeld===key?145:410)
+   const focus=document.activeElement
+   if(key==='back'){$('modal').open?closeDlg():go('devices')}
+   else if(key==='ok'){
+    if(focus?.matches('button,article'))focus.click()
+    else moveFocus(0,1)
+   }else if((key==='left'||key==='right')&&focus?.matches('select,input[type=range]')){
+    const step=key==='left'?-1:1
+    if(focus.tagName==='SELECT'){focus.selectedIndex=Math.max(0,Math.min(focus.options.length-1,focus.selectedIndex+step))}
+    else{if(step>0)focus.stepUp();else focus.stepDown();focus.dispatchEvent(new Event('input',{bubbles:true}))}
+    focus.dispatchEvent(new Event('change',{bubbles:true}))
+   }else moveFocus(key==='left'?-1:key==='right'?1:0,key==='up'?-1:key==='down'?1:0)
+  }
+  padHeld=key
+ }
+ padRAF=requestAnimationFrame(pollPad)
+}
+function watchPads(){if(!padRAF&&navigator.getGamepads)padRAF=requestAnimationFrame(pollPad)}
+window.addEventListener('gamepadconnected',watchPads);window.addEventListener('focus',watchPads)
+window.addEventListener('blur',()=>{cancelAnimationFrame(padRAF);padRAF=0;padHeld=''})
+watchPads()
+
+
+function system(op){if(native)window.chrome.webview.postMessage({key:0,cmd:'window',op})}
+$('bar').addEventListener('mousedown',e=>{if(e.button===0&&!e.target.closest('button'))system('drag')})
+$('bar').addEventListener('dblclick',e=>{if(!e.target.closest('button'))system('max')})
+async function act(cmd,id){
+ if(cmd.startsWith('mesh'))return meshAction(cmd,id)
+ if(cmd.startsWith('host'))return hostAction(cmd,id)
+ const d=dev(id)
+ switch(cmd){
+ case 'hardware':await hardware();break
+ case 'matchScreen':matchScreen(Number(id));break
+ case 'library':libraryDialog();break
+ case 'discover':await scan();break
+ case 'info':if(d)deviceInfo(d);break
+ case 'resume':if(d?.core?.application)await launch(d,d.core.application);break
+ case 'wakeSaved':if(d?.core?.uuid){if(!demo)await call('wakeSaved',{uuid:d.core.uuid});closeDlg();toast(demo?'已模拟唤醒':'已发送唤醒请求')}break
+ case 'forget':if(d?.core)modal('忘记这台主机？',`${preview(d)}<p class="hint">删除本机保存的配对信息和应用封面，再次连接需要重新配对。网络设备和主机上的应用会保留。</p><div class="row actions">${button('info','取消','','btn',d.id)}${button('doForget','忘记主机','','btn danger',d.id)}</div>`);break
+ case 'doForget':if(d?.core?.uuid){
+  if(!demo)await call('forget',{uuid:d.core.uuid})
+  else{store.forgotten=[...new Set([...(store.forgotten||[]),d.id])];delete store.paired?.[id]}
+  delete store.appPrefs[id];delete store.mac[id];delete store.alias[id]
+  store.hidden=store.hidden.filter(k=>k!==id);save();closeDlg();await syncLibrary();toast('已移除本机配对记录')
+ }break
+ case 'pads':await gamepads();break
+ case 'editPad':editPad(Number(id));break
+ case 'savePad':await savePad(false);break
+ case 'resetPad':await savePad(true);break
+ case 'stopFlow':askToStop();break
+ case 'keepFlow':if(task)describeProgress(task);break
+ case 'cancelFlow':await cancelFlow();break
+ case 'exitFlow':await cancelFlow(true);break
+ case 'acceptDemoPair':if(demo&&task?.pin){task.paired=true;store.forgotten=store.forgotten?.filter(k=>k!==task.d.id);await finishSession(task,{code:0});await syncLibrary()}break
+ case 'retrySession':if(lastFailed)await beginSession(lastFailed.cmd,lastFailed.d,lastFailed.app);break
+ case 'replaceApp':if(lastFailed)await launch(lastFailed.d,lastFailed.app,lastFailed.conflict);break
+ case 'resumeConflict':if(lastFailed)await launch(lastFailed.d,lastFailed.conflict);break
+ case 'tryStream':closeDlg();showStreamDemo(samples[0],'Desktop');break
+ case 'dAction':demoAction(id);break
+ case 'demoBar':if(rehearsal){if(rehearsal.confirm)rehearsal.confirm=false;else rehearsal.hidden=false;drawStreamDemo()}break
+ case 'demoEnd':closeDlg(true);endStreamDemo();break
+ case 'demoRestore':closeDlg(true);if(rehearsal){rehearsal.el.hidden=false;rehearsal.el.focus()}break
+
+
+ case 'win':if(id==='exit')flush();system(id);break
+ case 'go':go(id);break
+ case 'help':help();break
+ case 'self':modal('本机信息',`<h3 class="wrap">${esc(net.self||'当前电脑')}</h3>${net.personal?'<p class="hint">同一网络里的个人电脑可以互相操作桌面。退出月桥后本机离线。</p>':'<p class="hint">这台电脑可以控制其他设备，也可以接受连接。退出月桥会关闭本机被控。</p>'}${net.personal?option('go','network','devices','我的设备','查看或管理网络中的电脑'):option("go","receive","shield","本机被控",shareTitle())}${setting(net.mesh?'月桥网络':'Tailscale','',net.ready?'已连接':'未连接')}${setting('月桥内核','',demo?'模拟引擎':net.engine?'已找到':'未配置')}${button('hardware','本机检测','monitor','btn soft')}${button('help','使用帮助','help','btn soft')}${native?net.personal?button('tryStream','体验串流操作栏'):button('demo',demo?'返回真实设备':'体验演示模式') :''}`);break
+ case 'demo':
+ if(!native)return modal('演示模式','<p class="hint">这是月桥远程的交互演示，设备、配对和网络数据均为示例。请打开 Windows 版 MoonLink.exe 使用月桥网络和内置串流内核。</p>'+button('close','知道了','','btn primary'))
+ if(net.personal)return showStreamDemo(samples[0],'Desktop')
+ if(!demo&&(serving()||hostBusy||meshFlow||net.session?.sid))return toast('进入演示模式前，请先关闭本机被控')
+  if(busy||pending.size||scanBusy)return toast('请等待当前操作结束')
+ flush();closeDlg();demo=!demo;sharing=idleHost();savedPCs=[];scanToken++;libraryRead++;scanBusy=false;diag={};initStore();page='devices';query='';hosts=[];net={};$('main').innerHTML='';$('bar').innerHTML='';$('rail').innerHTML='';await refresh(true);break
+ case 'theme':{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=v;write('theme',v);frame();system(v);break}
+ case 'view':store.view=view=id;save();results();break
+ case 'refresh':await refresh();break
+ case 'clearquery':query='';devicePage();break
+ case 'close':closeDlg();break
+ case 'star':{
+ if(!d)return
+ store.favorite=fav(d)?store.favorite.filter(k=>k!==id):[id,...store.favorite]
+ save();render();if($('modal').open){const el=$('modal').querySelector('[data-cmd="star"]');if(el)el.outerHTML=star(d)}else toast(fav(d)?'已添加到我的收藏':'已取消收藏')
+ break}
+ case 'detail':if(d)detail(d);break
+ case 'ping':if(d)await ping(d);break
+ case 'add':add();break
+ case 'pick':pick();break
+ case 'restore':restore(id);break
+ case 'manual':manual();break
+ case 'savehost':savehost();break
+ case 'pair':if(d)pair(d);break
+ case 'doPair':if(d)await startPair(d);break
+ case 'apps':if(d)await apps(d);break
+ case 'launch':await launch(dev(appHost),appsList[Number(id)].name);break
+ case 'quick':if(d){if(d.mesh)await connectMesh(d,appItems(d).direct||'Desktop');else if(!demo&&!d.core?.paired)pair(d);else await launch(d,appItems(d).direct||'Desktop')}break
+ case 'appMenu':manageApp(dev(appHost),Number(id));break
+ case 'backApps':showApps(d);break
+ case 'hiddenApps':showHidden=!showHidden;showApps(d);break
+ case 'direct':case 'hidden':{
+  const h=dev(appHost),a=appsList[Number(id)].name,p=appItems(h)
+  if(!demo&&h.core?.uuid&&appsList[Number(id)].id){
+   const op=cmd==='direct'?(p.direct===a?'clear':'direct'):(p.hidden.includes(a)?'show':'hide')
+   await call('appPref',{uuid:h.core.uuid,appId:appsList[Number(id)].id,op})
+  }
+  if(cmd==='direct'){p.direct=p.direct===a?'':a;p.hidden=p.hidden.filter(x=>x!==a)}
+  else if(p.hidden.includes(a))p.hidden=p.hidden.filter(x=>x!==a)
+  else{p.hidden.push(a);if(p.direct===a)p.direct=''}
+  store.appPrefs[h.id]=p;save();render();showApps(h);break
+ }
+ case 'quit':quitApp(d);break
+ case 'doQuit':await beginSession('quit',d);break
+ case 'wake':wake(d);break
+ case 'doWake':{
+  const mac=$('mac').value.trim()
+  if(!/^(?:[a-f0-9]{2}[:-]){5}[a-f0-9]{2}$/i.test(mac)||parseInt(mac.slice(0,2),16)%2||/^00([:-]00){5}$/.test(mac))return $('mac').setCustomValidity('请填写有效的网卡 MAC 地址'),$('mac').reportValidity()
+  if(!demo)await call('wake',{mac})
+  store.mac[id]=mac;save();closeDlg();toast(demo?'模拟完成，未发送唤醒包':'已向本地网络发送唤醒包，稍后刷新查看状态');break
+ }
+ case 'custom':modal('按名称启动',`<label>Sunshine 应用名<input id="appName" class="field" maxlength="160" placeholder="请输入完整应用名"></label>${button('doCustom','启动应用','play','btn primary',id)}`);$('appName').focus();break
+ case 'doCustom':{const a=$('appName').value.trim();if(a)await launch(d,a);else $('appName').focus();break}
+ case 'desktop':if(d)await launch(d);break
+ case 'again':{const r=store.recent[Number(id)];await launch(dev(r.id),r.app);break}
+ case 'clear':modal('清空记录','<p class="hint">将移除本机保存的启动记录，设备和配对不受影响。</p><div class="row actions">'+button('close','取消')+button('doClear','确认清空','','btn danger')+'</div>');break
+ case 'doClear':store.recent=[];save();go('recent');break
+ case 'rename':modal('设备备注',`<label>仅在此客户端显示<input class="field" id="alias" value="${esc(store.alias[id]||'')}" placeholder="${esc(d.name)}" maxlength="36"></label><div class="row actions">${button('detail','取消','','btn',id)}${button('doRename','保存','','btn primary',id)}</div>`);$('alias').focus();break
+ case 'doRename':{
+ const alias=$('alias').value.trim()
+ if(!demo&&d.core?.uuid)await call('rename',{uuid:d.core.uuid,name:alias||d.name})
+ store.alias[id]=alias
+ if(d.lan&&alias)d.name=alias
+ save();render();detail(d);break}
+ case 'hide':modal(d.manual&&!d.core?'移除设备':'隐藏设备',`<p class="hint">仅从月桥的本地列表中${d.manual&&!d.core?'移除':'隐藏'}「${esc(name(d))}」，不会删除网络设备或撤销主机授权。${d.manual&&!d.core?'':'可从「添加设备」恢复。'}</p><div class="row actions">${button('close','取消')}${button('doHide','确认','','btn danger',id)}</div>`);break
+ case 'doHide':if(d.manual&&!d.core){store.manual=store.manual.filter(x=>x.id!==id);store.favorite=store.favorite.filter(x=>x!==id);delete store.alias[id];delete store.mac[id];delete store.appPrefs[id]}else store.hidden.push(id);save();merge();closeDlg();render();break
+ case 'pane':pane=id;render();$('scroll').scrollTop=0;break
+ case 'prefs':await prefsDialog();break
+ case 'prefToggle':{
+    const on=prefDraft[id]!=='true'
+    prefDraft[id]=String(on)
+    const el=$('modal').querySelector('[data-id="'+id+'"]')
+    el.classList.toggle('active',on);el.setAttribute('aria-checked',String(on))
+    break
+ }
+ case 'savePrefs':{
+   const dest=$('prefError')
+   try{
+    if(demo){store.samplePrefs={...prefDraft};save()}
+    else await call('savePrefs',{prefs:prefDraft,before:prefBefore})
+    autoHighRate=prefDraft.unlockbitrate==='true'
+    discoveryEnabled=prefDraft.mdns==='true'
+    if(dest.isConnected){closeDlg();toast(demo?'已保存演示偏好':'已保存偏好设置')}
+   }catch(e){dest.textContent=e.message}
+   break
+ }
+ case 'shortcuts':shortcuts();break
+ case 'useLocal':store.settings.inherit=false;save();render();break
+ case 'packet':modal('自定义数据包大小',`<label>每包字节数<input class="field" id="packet" type="number" min="1024" max="65507" step="1" placeholder="自动" value="${store.settings.packet||''}"></label><p class="hint">留空表示自动。手动设置过大可能导致分片或串流失败，建议仅在了解路径 MTU 时使用。</p><div class="row actions">${button('close','取消')}${button('savePacket','保存','','btn primary')}</div>`);break
+ case 'savePacket':if($('packet').reportValidity()){store.settings.packet=Number($('packet').value);save();closeDlg();render()}break
+ case 'customVideo':customVideo();break
+ case 'saveVideo':{
+  if(!['cw','ch','cf'].every(k=>$(k).reportValidity()))return
+  const s=store.settings;s.res=Number($('cw').value)+'x'+Number($('ch').value);s.fps=Number($('cf').value)
+  if(s.autoRate)s.rate=suggest(s)
+  save();closeDlg();render();break
+ }
+ case 'recommend':setAuto();break
+ case 'preset':{const [,,res,fps,rate]=presets[Number(id)];Object.assign(store.settings,{res,fps,rate,autoRate:false});save();render();break}
+ case 'defaults':store.settings={...defaults};save();render();toast('已恢复默认串流设置');break
+ case 'toggle':{
+  const el=document.querySelector('.switch[data-id="'+id+'"]')
+  if(!el||el.disabled)return
+  const val=!store.settings[id]
+  store.settings[id]=val
+  el.classList.toggle('active',val)
+  el.setAttribute('aria-checked',String(val))
+  if(id==='vsync')document.querySelector('[data-id="pacing"]').disabled=!val
+  if(id==='autoRate'&&val)setAuto()
+  if(id==='yuv'){
+   $('recommend').textContent='使用推荐值 · '+suggest(store.settings)+' Mbps'
+   if(store.settings.autoRate)setAuto()
+  }
+  scheduleSave()
+  break
+ }
+ }
+}
+document.addEventListener('contextmenu',e=>{
+ const c=e.target.closest('article.card,.hero')
+ if(!c||$('modal').open)return
+ e.preventDefault()
+ const d=dev(c.dataset.id||c.querySelector('[data-cmd="detail"]')?.dataset.id)
+ if(d)detail(d)
+})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-cmd]');if(!a||a.disabled)return
+ act(a.dataset.cmd,a.dataset.id).catch(e=>fail(e.message))
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+ const a=e.target
+ if(a.matches('article'))a.click()
+ if(['alias','ip','label','appName'].includes(a.id))$('modal').querySelector('.primary')?.click()
+ }
+ if(e.key==='Escape'&&!$('modal').open&&query){query='';devicePage()}
+ if(e.ctrlKey&&e.key.toLowerCase()==='f'&&!$('modal').open&&$('search')){e.preventDefault();$('search').focus()}
+})
+document.addEventListener('change',e=>{
+ if(e.target.id==='relayLimit'){const n=Number(e.target.value);if(relayLevels.includes(n)){store.relayLimit=n;save();toast('中转码率偏好将在下次连接生效')}return}
+ if(e.target.id==='relayPolicy'){store.routePolicy=e.target.value==='https'?'https':'auto';save();toast('连接偏好将在下次连接生效');return}
+ const el=e.target,key=el.dataset.setting
+ if(el.dataset.pref){prefDraft[el.dataset.pref]=el.value;return}
+ if(key){
+   const s=store.settings
+   if(el.value==='custom'){el.value=s[key];customVideo();return}
+   s[key]=key==='fps'?Number(el.value):el.value
+   if(['fps','res'].includes(key)){
+     $('recommend').textContent='使用推荐值 · '+suggest(s)+' Mbps'
+     if(s.autoRate)setAuto()
+     else updateRate(s.rate,true)
+     if(key==='fps'&&s.fps<=480)el.closest('.setting').querySelector('small')?.remove()
+   }
+   save()
+ }
+ else if(el.id==='rate'||el.id==='rateVal'){
+   const raw=el.value===''?store.settings.rate:Number(el.value)
+   const rate=Math.min(500,Math.max(.5,Math.round(raw*2)/2))
+   if(rate!==raw||el.value==='')toast('已调整为 '+rate+' Mbps')
+   updateRate(rate,true)
+ }
+})
+function updateRate(rate,commit,auto=false){
+  if(+$('rate').value!==rate)$('rate').value=rate
+  if(commit||document.activeElement!==$('rateVal'))$('rateVal').value=rate
+  if($('rateWarn').hidden!==(rate<=150))$('rateWarn').hidden=rate<=150
+  if(commit)document.querySelectorAll('.preset').forEach((el,i)=>{const [,,r,f,b]=presets[i];el.classList.toggle('active',r===store.settings.res&&f===store.settings.fps&&b===rate)})
+  store.settings.rate=rate
+  if(commit){
+    if(!auto){store.settings.autoRate=false;syncSwitch('autoRate',false)}
+    save()
+  }
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='mac')e.target.setCustomValidity('')
+ if(e.target.id==='rate')updateRate(Number(e.target.value),false)
+ if(e.target.id==='rateVal'&&e.target.validity.valid)updateRate(Number(e.target.value),false)
+})
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rateVal')e.target.blur()})
+// One process can be a controller or a host. Personal devices follow the authenticated network lifetime.
+const idleHost=()=>({stage:'off',active:false,clients:[],requests:[],detail:'',ip:'',input:true,sound:true})
+let approval=null
+let sharing=idleHost(),hostBusy=false,hostDemoClients=[{id:'example-1',name:'书房游戏主机',enabled:true}]
+const serving=()=>['starting','on','stopping'].includes(sharing.stage)
+const hostWanted=()=>serving()||!!(net.mesh&&sharing.wanted)
+const hostPrefs=()=>({input:store.share?.input!==false,sound:store.share?.sound??!net.mesh,extras:store.share?.extras??!net.mesh})
+const demoRequest={id:'example-2',name:'工作站',address:'100.85.42.8'}
+const shareTitle=()=>calling()?'收到连接请求':sharing.active?'正在共享桌面':sharing.requests.length?sharing.requests.length+' 个配对请求':({on:'被控已开启',starting:'被控启动中',stopping:'正在停止',off:'本机被控',error:'被控未开启'})[sharing.stage]
+function personalStatus(){
+ if(net.accessError)return button('go','设备数据异常','shield','hostPill sharing','network')
+ if(net.session?.host&&net.session.sid&&net.session.connected)return button('meshEndShare',sharing.active?'正在共享 · 断开':'正在连接 · 断开','monitor','hostPill sharing',net.session.sid)
+ if(sharing.stage==='error')return button('go','桌面未就绪','monitor','hostPill waiting','network')
+ return ''
+}
+const hostButton=()=>net.personal?personalStatus():`<button class="hostPill ${sharing.active?'sharing':sharing.requests.length?'waiting':serving()?'live':''}" data-cmd="go" data-id="receive" title="管理本机被控" aria-live="polite">${ico(sharing.active?'monitor':'shield',15)}${shareTitle()}</button>`
+const hostSwitch=(k,label,on,disabled=false)=>`<button role="switch" aria-label="${esc(label)}" aria-checked="${!!on}" data-cmd="hostSwitch" data-id="${k}" class="switch ${on?'active':''}" ${disabled?'disabled':''}></button>`
+function hostSteps(){
+ if(net.mesh)return `<div class="box"><div class="spread"><h3>如何连接这台电脑</h3>${button('go','查看其他设备','arrow','link','devices')}</div>
+ <div class="hostSteps">${[['加入网络','管理员核对 ID，加入后默认开启被控。'],['选择本机','在另一台电脑的「全部设备」点「进入桌面」。'],['确认授权','首次在这里点「允许连接」，以后即可直接进入。']].map(([t,h],i)=>`<div class="hostStep"><b>${i+1}</b><div><strong>${t}</strong><small>${h}</small></div></div>`).join('')}</div></div>`
+ return `<div class="box"><div class="spread"><h3>如何连接这台电脑</h3>${button('go','去控制其他设备','arrow','link','devices')}</div>
+ <div class="hostSteps">${[['连接网络','两台电脑打开月桥，连接到同一个 Tailscale 网络。'],['选择这台电脑','在对方的「全部设备」中找到本机，点击「配对连接」。'],['核对配对码','在本机输入对方显示的四位 PIN。反向控制时交换两台电脑的操作。']].map(([t,h],i)=>`<div class="hostStep"><b>${i+1}</b><div><strong>${t}</strong><small>${h}</small></div></div>`).join('')}</div></div>`
+}
+function hostDetail(){
+ const s=sharing,enabled=s.stage==='on'
+ let label='已关闭',hint=net.mesh?(s.wanted?'正在准备本机被控…':'已记住关闭选择。重新开启后，已授权设备可直接连接。'):'开启后，已授权设备可以连接桌面。退出月桥会停止共享。',action='',type='shield'
+ if(s.stage==='error'){label='无法开启';hint=s.detail;type='off';action=button('hostStart','重试','refresh','link')}
+ else if(s.stage==='starting'||s.stage==='stopping'){label='';hint=s.detail;type='clock';if(s.stage==='starting')action=button('hostStop','取消启动','','link')}
+ else if(s.active){label='正在共享桌面';hint=(net.mesh&&net.session?.host?net.session.name+' · '+sessionLine()+'　':'')+(s.input?'对方可以查看桌面并远程操作。':'对方只能查看画面。');type='monitor';action=button('hostStop','关闭被控','off','btn danger')}
+ else if(enabled){label='等待连接';hint=net.mesh?'打开月桥后自动待机。首次连接需确认，手动关闭后会记住选择。':'首次连接需要你在本机输入 PIN。退出月桥会停止共享。';if(demo&&!s.requests.length)action=button('hostSimulate','模拟配对请求','add','link')}
+ else if(!net.ready||!net.selfIp){label='等待联网';type='tail';hint=net.mesh?(s.wanted?'入网后自动开启。':'已记住关闭选择。')+meshNote():'请在两台电脑上登录同一个 Tailscale 网络。';action=button('hostNetwork','连接说明','help','link')}
+ return `<div class="row">${ico(type,17)}<span class="wrap">${label?'<b>'+esc(label)+'</b>　':''}${esc(hint)}</span></div>${action}`
+}
+function participant(r){
+ const peer=net.peers?.find(d=>compareHost(d.ip)===compareHost(r.address))
+ return (peer?.name||r.name||'新设备').replace(/[\u0000-\u001f\u007f]/g,'').slice(0,32)
+}
+function hostRequests(){
+ if(net.mesh)return networkRequests()+meshIncoming()
+ if(!sharing.requests.length)return ''
+ return `<section class="box hostRequests"><div class="spread listTitle"><h3>待确认的配对请求</h3><small>只允许你认识的设备</small></div><div>${sharing.requests.map(r=>`<div class="row hostClient"><span class="avatar">${ico('devices',20)}</span><div class="grow"><b class="ellipsis">${esc(participant(r))}</b><small class="code">${esc(r.address)}</small></div><div class="row actions">${button('hostReject','拒绝','','link danger',r.id)}${button('hostReview','输入 PIN','lock','btn primary',r.id)}</div></div>`).join('')}</div></section>`
+}
+function hostClients(){
+ const s=sharing
+ if(s.stage!=='on'||!s.clients.length)return `<div class="hostEmpty"><span class="avatar">${ico('shield',21)}</span><div><p>${s.stage==='on'?'还没有授权设备':'开启后可管理授权设备'}</p><small>${s.stage==='on'?'配对成功后，设备会显示在这里。':'关闭被控会断开连接，保留已配对的设备。'}</small></div></div>`
+ return `<div>${s.clients.map(c=>`<div class="row hostClient"><span class="avatar">${ico(c.enabled?'monitor':'lock',20)}</span><div class="grow"><b class="ellipsis" title="${esc(c.name)}">${esc(c.name||'已配对设备')}</b><small class="${c.enabled?'ok':''}">${c.enabled?'允许连接':'已暂停'}</small></div><div class="row actions">${button(c.enabled?'hostDisable':'hostEnable',c.enabled?'暂停':'恢复','','link',c.id)}${button('hostRemove','移除','','link danger',c.id)}</div></div>`).join('')}</div>`
+}
+function hostPage(){
+ const s=sharing,options=serving()?s:hostPrefs(),address=net.mesh?did(net.selfIp):s.ip||net.selfIp,enabled=s.stage==='on'
+ return `<header class="spread"><div class="row title"><h1>本机被控</h1></div>${button('refresh','刷新状态','refresh')}</header>
+ <div class="hostStack">
+ <section class="box hostIntro">
+ <div class="row hostTop"><div class="hostDevice">${pc({type:'pc',os:'Windows'})}<span id="hostShield" class="${enabled?'available':''}">${ico('shield',21)}</span></div>
+ <div class="grow"><small>这台电脑</small><h2 class="ellipsis hostName" title="${esc(net.self)}">${esc(net.self||'当前电脑')}</h2>
+ <div class="row hostMeta muted">${ico(net.mesh?'shield':'tail',16)}${address&&net.ready?`<span class="code" id="myHostIp">${esc(address)}</span>${icon('hostCopy',net.mesh?'复制设备 ID':'复制本机地址','copy')}`:net.mesh?meshLabel():'Tailscale 未连接'}</div></div>
+ <div class="col hostArm">${hostSwitch('allowHost','允许本机被控',hostWanted()&&s.stage!=='stopping',s.stage==='stopping')}<span>允许本机被控</span></div></div>
+ <div id="hostDetail" role="status" class="spread hostDetail ${s.stage==='error'||s.active?'alert':''}">${hostDetail()}</div></section>
+ <div id="hostPending" aria-live="polite">${hostRequests()}</div>
+ <div class="hostColumns"><div class="box"><h3>共享权限</h3>
+ ${setting('允许远程操作',options.input?'允许键盘和鼠标输入':'只允许观看桌面',hostSwitch('hostInput','允许远程操作',options.input,serving()))}
+ ${setting('手柄与触控','额外允许手柄、触摸和手写笔输入',hostSwitch('hostExtras','手柄与触控',options.input&&options.extras,serving()||!options.input))}
+ ${setting('传输本机声音','将系统声音发送给对方',hostSwitch('hostSound','传输本机声音',options.sound,serving()))}
+ <small class="hostSmall" id="hostPermNote">${serving()?'先关闭本机被控，再修改权限。':'权限对所有已授权的设备生效。'}</small>
+ </div><section class="box"><div class="spread listTitle"><h3>已授权设备</h3><small id="hostCount">${enabled?s.clients.length+' 台':''}</small></div><div id="hostClients">${hostClients()}</div><div class="hostFoot">暂停后可随时恢复，移除后需要重新配对。</div></section></div>
+ ${hostSteps()}</div>`
+}
+function updateHostPage(){
+ if(page!=='receive'||!$('hostDetail'))return
+ const s=sharing,enabled=s.stage==='on'
+ syncSwitch('allowHost',hostWanted()&&s.stage!=='stopping')
+ document.querySelector('[data-id=allowHost]').disabled=s.stage==='stopping'
+ for(const k of ['hostInput','hostSound'])document.querySelector('[data-id='+k+']').disabled=serving()
+ $('hostShield').classList.toggle('available',enabled)
+ $('hostDetail').classList.toggle('alert',s.stage==='error'||s.active)
+ $('hostDetail').innerHTML=hostDetail()
+ const options=serving()?s:hostPrefs()
+ syncSwitch('hostInput',options.input);syncSwitch('hostSound',options.sound);syncSwitch('hostExtras',options.input&&options.extras)
+ document.querySelector('[data-id=hostExtras]').disabled=serving()||!options.input
+ document.querySelector('[data-id=hostInput]').closest('.setting').querySelector('small').textContent=options.input?'允许键盘和鼠标输入':'只允许观看桌面'
+ $('hostPermNote').textContent=serving()?'先关闭本机被控，再修改权限。':'权限对所有已授权的设备生效。'
+ $('hostCount').textContent=enabled?s.clients.length+' 台':''
+ $('hostClients').innerHTML=hostClients()
+ $('hostPending').innerHTML=hostRequests()
+}
+function updateLocalStreamSettings(){
+ const box=$('localStreamSettings')
+ if(!box||!net.personal||page!=='settings')return
+ const locked=!!net.session?.sid||sharing.stage==='starting'||sharing.stage==='stopping'||hostBusy
+ const o=hostPrefs()
+ for(const [key,value] of [['hostInput',o.input],['hostExtras',o.input&&o.extras],['hostSound',o.sound]]){
+   const btn=box.querySelector('[data-id='+key+']')
+   if(!btn)continue
+   btn.disabled=locked||key==='hostExtras'&&!o.input
+   syncSwitch(key,value)
+   if(key==='hostInput')btn.closest('.setting').querySelector('small').textContent=o.input?'从其他个人设备操作本机':'其他设备只能观看画面'
+ }
+}
+function setHost(s,announce=false){
+ if(!s||!Array.isArray(s.requests)||!Array.isArray(s.clients)||!s.stage)return
+ if(!demo&&s.change!==undefined&&sharing.change!==undefined&&s.change<sharing.change)return
+ const before=sharing,requested=s.requests.find(r=>!before.requests.some(x=>x.id===r.id))
+ sharing=s
+ if(!store)return
+ frame();updateHostPage();updateLocalStreamSettings()
+ if(net.personal&&page==='network'&&s.stage!==before.stage&&document.activeElement?.tagName!=='SELECT')render()
+ if(mode==='incoming'&&!s.requests.some(r=>r.id===$('incomingCode')?.dataset.id)){
+  closeDlg(true);if(!hostBusy)toast('配对请求已结束')
+ }
+ if(approval&&s.clients.some(c=>!approval.known.has(c.id))){
+  clearTimeout(approval.timer);approval=null
+  toast('配对成功，对方可以连接这台电脑了')
+ }else if(approval&&s.stage!=='on'){clearTimeout(approval.timer);approval=null}
+ if(!net.personal&&announce&&requested&&!task&&!rehearsal&&!$('modal').open)hostReview(requested.id)
+ else if(announce&&s.stage==='error'&&before.stage!=='error'&&page!=='receive')toast(s.detail)
+ else if(announce&&s.active!==before.active)toast(s.active?'这台电脑正在共享桌面':'桌面共享已结束')
+}
+function hostNetwork(){
+ if(net.mesh)return go(net.ready?'network':'devices')
+ modal('连接 Tailscale',`<p class="hint">月桥使用 Tailscale 连接两台电脑。两端都要加入同一网络，并允许彼此通信。</p>
+ ${net.installed?`<p class="wrap">在 Windows 任务栏右下角找到 Tailscale，登录并选择连接。完成后回到月桥刷新状态。</p>`:`<p>尚未检测到 Tailscale。请在浏览器打开官方下载页，安装 Windows 客户端并登录。</p><div class="code hostHintLink">https://tailscale.com/download/windows</div>`}
+ <div class="row actions">${button('close','稍后再说')}${button('hostRefresh','已连接，刷新','refresh','btn primary')}</div>`)
+}
+function hostReview(id){
+ const r=sharing.requests.find(x=>x.id===id)
+ if(!r)return toast('配对请求已结束')
+ const label=participant(r)
+ modal('确认配对请求',`<div class="row hostIdentity"><span class="avatar">${ico('devices',21)}</span><div class="grow"><b class="ellipsis">${esc(label)}</b><small class="code">${esc(r.address)}</small></div></div>
+ <p class="hint">${demo?'这是演示请求，可输入 2874 体验配对。':'请核对设备和地址，输入对方月桥显示的四位 PIN。'}${sharing.input?'配对后，这台设备可以查看并操作你的桌面。':'配对后，这台设备可查看你的桌面。'}</p>
+ <label class="hostPinLabel">配对码<input id="incomingCode" class="field hostPin" aria-label="配对码" inputmode="numeric" autocomplete="off" data-id="${esc(id)}" placeholder="0000" maxlength="4"></label>
+ <label>设备备注<input id="incomingName" class="field" maxlength="32" value="${esc(label)}" autocomplete="off"></label>
+ <p class="hostInlineError" id="hostError" role="alert"></p>
+ <div class="row actions">${button('hostReject','拒绝','','btn danger',id)}${button('hostAccept','允许配对','check','btn primary',id)}</div>`)
+ mode='incoming'
+ $('incomingCode').focus()
+ $('incomingCode').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);$('hostError').textContent=''}
+ $('incomingCode').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();document.querySelector('#modal [data-cmd=hostAccept]')?.click()}}
+}
+async function hostReply(id,deny){
+ if(hostBusy)return
+ const r=sharing.requests.find(x=>x.id===id)
+ if(!r)return toast('配对请求已结束')
+ const pin=$('incomingCode')?.value||'',label=$('incomingName')?.value.trim()||''
+ if(!deny){
+  if($('incomingCode')?.dataset.id!==id)return
+  if(!/^\d{4}$/.test(pin)){$('hostError').textContent='请输入四位数字';$('incomingCode').focus();return}
+  if(!label){$('hostError').textContent='请填写设备备注';$('incomingName').focus();return}
+ }
+ hostBusy=true
+ try{
+  if(demo){
+   if(!deny&&pin!=='2874'){$('hostError').textContent='演示配对码是 2874，请重新输入';return}
+   if(!deny)hostDemoClients.push({id:'client-'+Date.now(),name:label,enabled:true})
+   setHost({...sharing,requests:sharing.requests.filter(x=>x.id!==id),clients:[...hostDemoClients]})
+  }else{
+   if(mode==='incoming'){
+    const submit=document.querySelector('#modal [data-cmd=hostAccept]')
+    submit.disabled=true
+    submit.textContent=deny?'正在拒绝…':'正在确认配对…'
+    document.querySelector('#modal [data-cmd=hostReject]').disabled=true
+    $('incomingCode').readOnly=true;$('incomingName').readOnly=true
+   }
+   const known=new Set(sharing.clients.map(c=>c.id))
+   const result=await call(deny?'hostDecline':'hostPair',deny?{id}:{id,pin,name:label})
+   if(!deny){
+    if(approval)clearTimeout(approval.timer)
+    if(sharing.clients.some(c=>!known.has(c.id))){
+     approval=null;toast('配对成功，对方可以连接这台电脑了')
+    }else{
+     approval={known,timer:setTimeout(()=>{approval=null;toast('未收到配对确认，请核对控制端结果，必要时重新配对')},18000)}
+     toast('已提交配对码，正在确认连接')
+    }
+   }
+   setHost(result)
+  }
+  if(mode==='incoming')closeDlg(true)
+  if(deny)toast('已拒绝配对请求')
+  else if(demo)toast('模拟配对成功')
+ }catch(e){
+  if(mode==='incoming')closeDlg(true)
+  toast(e.message)
+ }finally{hostBusy=false}
+}
+async function changeClient(id,action){
+ if(hostBusy)return
+ hostBusy=true
+ try{
+  if(demo){
+   hostDemoClients=hostDemoClients.filter(c=>c.id!==id||action!=='remove').map(c=>c.id===id?{...c,enabled:action==='enable'}:c)
+   setHost({...sharing,clients:[...hostDemoClients]})
+  }else setHost(await call('hostChange',{id,action}))
+  closeDlg();toast({enable:'已恢复连接权限',disable:'已暂停连接权限',remove:'已移除授权'}[action])
+ }finally{hostBusy=false}
+}
+function askHostExit(){
+ if(!serving()||net.mesh&&!sharing.active&&!net.session?.sid)return system('exitApproved')
+ if(net.personal)return modal('断开并退出月桥？',`<p class="hint">当前连接将断开，本机离线。下次打开月桥后可重新连接。</p><div class="row actions">${button('close','取消')}${button('hostExit','断开并退出','','btn danger')}</div>`)
+ modal('关闭月桥并停止被控？',`<p class="hint">${sharing.active?'当前桌面连接将立即断开。':'本机将不再接受远程连接。'}已授权的设备会保留。${net.mesh&&sharing.wanted?'下次打开月桥会自动待机。':'下次可手动开启被控。'}</p><div class="row actions">${button('close','取消')}${button('hostExit','停止并退出','off','btn danger')}</div>`)
+}
+async function hostAction(cmd,id){
+ if(cmd==='hostReview')return hostReview(id)
+ if(cmd==='hostReject'||cmd==='hostAccept')return hostReply(id,cmd==='hostReject')
+ if(cmd==='hostNetwork')return hostNetwork()
+ if(cmd==='hostRefresh'){closeDlg();return refresh()}
+ if(cmd==='hostCopy'){
+  const a=$('myHostIp')
+  if(!a)return
+  try{await navigator.clipboard.writeText(a.textContent);toast(net.mesh?'已复制设备 ID':'已复制本机地址')}
+  catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(a);if(document.execCommand('copy')){selection.removeAllRanges();toast(net.mesh?'已复制设备 ID':'已复制本机地址')}else toast('地址已选中，按 Ctrl + C 复制')}
+  return
+ }
+ if(cmd==='hostExit'){flush();system('exitApproved');return}
+ if(cmd==='hostSimulate'&&demo&&sharing.stage==='on'){setHost({...sharing,requests:[demoRequest]});return hostReview(demoRequest.id)}
+ if(cmd==='hostEnable')return changeClient(id,'enable')
+ if(cmd==='hostRemove'||cmd==='hostDisable'){
+  const c=sharing.clients.find(x=>x.id===id)
+  if(!c)return
+  const remove=cmd==='hostRemove'
+  if(!remove&&!sharing.active)return changeClient(id,'disable')
+  modal(remove?'移除这台设备？':'暂停连接权限？',`<p class="hint wrap">${esc(c.name)} ${remove?'下次连接需要重新配对。':'恢复权限前无法再次连接。'}${sharing.active?'当前正在共享桌面，此操作也会停止本机被控。':''}</p>
+  <div class="row actions">${button('close','取消')}${button(remove?'hostConfirmRemove':'hostConfirmDisable',remove?'确认移除':'确认暂停','','btn danger',id)}</div>`);return
+ }
+ if(cmd==='hostConfirmRemove'||cmd==='hostConfirmDisable')return changeClient(id,cmd==='hostConfirmRemove'?'remove':'disable')
+ if(cmd==='hostSwitch'){
+  if(id==='allowHost'&&net.personal)return
+  if(id==='allowHost')return hostAction(hostWanted()?'hostStop':'hostStart')
+  if(hostBusy||(!net.personal&&serving())||!['hostInput','hostExtras','hostSound'].includes(id))return
+  const option=id==='hostInput'?'input':id==='hostExtras'?'extras':'sound',prefs=hostPrefs()
+  if(option==='extras'&&!prefs.input)return
+  if(net.personal){
+   if(net.session?.sid)return toast('请在连接结束后修改')
+   hostBusy=true
+   try{
+    prefs[option]=!prefs[option];syncSwitch(id,prefs[option])
+    const h=await call('hostApply',prefs)
+    store.share=prefs;save();setHost(h)
+   }finally{hostBusy=false;updateLocalStreamSettings()}
+   return
+  }
+  prefs[option]=!prefs[option];store.share=prefs;syncSwitch(id,prefs[option]);save()
+  if(!demo&&net.mesh)call('hostPolicy',prefs).then(h=>setHost(h)).catch(e=>toast(e.message))
+  if(option==='input'){
+   document.querySelector('[data-id=hostInput]').closest('.setting').querySelector('small').textContent=prefs.input?'允许键盘和鼠标输入':'只允许观看桌面'
+   document.querySelector('[data-id=hostExtras]').disabled=!prefs.input;syncSwitch('hostExtras',prefs.input&&prefs.extras)
+  }
+  return
+ }
+ if(cmd==='hostStart'){
+  if(serving())return
+  if(!net.mesh&&(!net.ready||!net.selfIp))return hostNetwork()
+  const options=hostPrefs()
+  if(demo){
+   setHost({...idleHost(),...options,ip:net.selfIp,stage:'on',clients:[...hostDemoClients]})
+   return
+  }
+  hostBusy=true
+  try{setHost(await call('hostStart',options))}
+  finally{hostBusy=false}
+  return
+ }
+ if(cmd==='hostStop'){
+  if(!hostWanted())return
+  setHost(demo?idleHost():await call('hostStop'))
+ }
+}
+document.documentElement.dataset.theme=read('theme')||(native?'dark':'light')
+initStore()
+system(document.documentElement.dataset.theme)
+system('state')
+$('main').innerHTML='<div class="row muted">正在读取本机设备…</div>'
+refresh(true).then(()=>{
+ if(!native&&location.hash==='#host'){
+    sharing={...idleHost(),ip:net.selfIp,stage:'on',clients:hostDemoClients,requests:[demoRequest]}
+    go('receive')
+  }
+  if(!native&&location.hash==='#stream')showStreamDemo(samples[0],'Desktop')
+ if(!demo&&!net.mesh&&discoveryEnabled&&!location.hash&&typeof window.__noAutoDiscovery==='undefined')scan(true)
+})
+if(native)setInterval(()=>{if(!demo&&!task&&!rehearsal&&!document.hidden&&!$('modal').open&&!query&&!pending.size&&['devices','favorite','network','receive'].includes(page)&&document.activeElement?.tagName!=='INPUT')refresh(true)},45000)
+
+// Only exchange view state and preset scene names with the surrounding demo.
+;(() => {
+  if (window.parent === window) return;
+  const notify = state => window.parent.postMessage({app:'moonlink-sample',state},'*');
+  const phone = document.getElementById('phone');
+  let playing = false;
+  const observe = () => {
+    const screen = document.getElementById(phone ? 'preview' : 'demoView');
+    const active = !!screen && !screen.hidden;
+    if (active !== playing) {
+      playing = active;
+      notify(active ? 'play' : 'stop');
+    }
+  };
+  new MutationObserver(observe).observe(document.body, {attributeFilter:['hidden'],subtree:true,childList:true});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape' && !playing) notify('esc')});
+  if (phone) window.addEventListener('message', e => {
+    if (e.source !== window.parent || playing || !SAMPLE) return;
+    const name = e.data?.scene;
+    if (!['stream','quality','guide'].includes(name)) return;
+    if (modal) cancel();
+    if (name === 'guide') explain('guide');
+    if (name === 'quality') document.querySelector('[data-act="tab:prefs"]').click();
+    if (name === 'stream') connect(samplePeers[0].id);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => notify('ready')));
+})();
+
+</script></body></html>

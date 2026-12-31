@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-7WWqxE686J6yfijSpjOvrn4S8EgucnZRXY4Qy3NQRLo='; img-src 'self' data: https://xiaozhou156.github.io/MoonLink-Public/lake.png; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>月桥远程</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --bg:#f4f6f9;--navbg:#fff;--card:#fff;--surface:#ebeff4;
+ --ink:#171b23;--sub:#636b7b;--muted:#717b8d;--line:#e7ebf0;
+ --tint:#275fed;--accent:#2c63f4;--on:#fff;--soft:#eaf0ff;--ok:#07845d;
+ --dot:#25c68c;--danger:#c63842;--shade:0 4px 18px rgba(17,29,48,.036);
+ --gap:19px;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);
+ color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","MiSans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+ color:var(--ink);font-size:15px;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;
+}
+:root[data-theme=dark]{
+ --bg:#1c1d1f;--card:#292a2d;--navbg:#252628;--surface:#353639;
+ --ink:#f2f3f5;--sub:#b3b7be;--muted:#a5abb4;--line:#3a3c40;--tint:#a8c7fc;
+ --accent:#a8c7fa;--on:#0d3269;--soft:#343f50;--ok:#8cdeba;--danger:#ff9aa0;
+ --shade:none;color-scheme:dark
+}
+html,body,#phone{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+body{-webkit-user-select:none;user-select:none}
+#phone{position:relative;margin:auto;isolation:isolate}
+[hidden]{display:none!important}
+button,input,select{font:inherit;appearance:none;-webkit-appearance:none;background:none;color:inherit;border:0;border-radius:0;padding:0;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation;transition:opacity .1s,transform .12s ease-out;letter-spacing:.05px}
+button:active{opacity:.72;transform:scale(.98)}
+button:disabled{opacity:.46;pointer-events:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+input{-webkit-user-select:text;user-select:text}
+svg{flex-shrink:0;display:block}
+p,h1,h2,h3{margin:0}
+h1{font-size:26px;font-weight:760;letter-spacing:.1px}h2{font-size:19px;font-weight:700}
+h3{font-size:16px;line-height:1.4}p{font-size:13px;line-height:1.68;color:var(--sub)}
+main{height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;outline:none;padding:calc(var(--top) + 13px) max(env(safe-area-inset-right),var(--gap)) calc(var(--bot) + 99px) max(env(safe-area-inset-left),var(--gap))}
+main::-webkit-scrollbar,#sheet::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.inner{max-width:610px;margin:auto}
+.row,.header,.between,.brand,.tag,.sec,.stat,.item,.lead{display:flex;align-items:center}
+.header,.between,.sec{justify-content:space-between}
+.row{gap:9px}.icon{border-radius:50%;height:42px;width:42px;flex:none}
+.header{height:47px;margin-bottom:20px}.header>.row{gap:0;margin-right:-8px}
+.brand{font-size:21px;letter-spacing:.25px;gap:10px;font-weight:750}
+.logo{display:inline-flex;background:linear-gradient(140deg,#6fbdff 1%,#4277fd 38%,#3348ec 92%);box-shadow:0 4px 11px #345eff27;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center}
+.netbtn{gap:6px;font-size:12px;color:var(--sub);padding:8px 4px 8px 7px;min-height:42px}
+.dot{border-radius:50%;width:7px;height:7px;display:inline-flex;background:#969eab;flex:none}
+.dot.good{background:var(--dot)}.dot.warm{background:#f3ac55}
+net{font-size:11px}
+.hero{margin-top:1px;min-height:214px;position:relative;overflow:hidden;isolation:isolate;color:white;border-radius:23px;background:#253459;box-shadow:0 8px 20px rgba(28,46,94,.1);padding:18px 20px 19px;display:flex;flex-direction:column}
+.hero:before,.screenbg{content:"";position:absolute;inset:0;z-index:-1;background:url("lake.png") 79% center/cover no-repeat}
+.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,rgba(13,22,44,.91) 0%,rgba(17,26,51,.7) 31%,rgba(12,27,53,.04) 87%),linear-gradient(0deg,rgba(5,18,40,.47),transparent 80%)}
+.hero .tag{color:#e5ecff;gap:6px;font-size:12px;font-weight:500;line-height:25px}
+.hero .icon{color:#fff;background:#1b22384d;height:37px;width:37px;margin:-5px -5px -5px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero h2{font-size:26px;line-height:1.28;letter-spacing:-.45px;margin:16px 0 6px;max-width:100%;text-shadow:0 1px 5px #0003}
+.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat{font-size:12px;line-height:19px;gap:6px;color:var(--sub)}
+.hero .stat{color:#edf3ff;font-size:13px;gap:7px}.hero .dot.good{background:#68e8a6}
+.line{height:12px;width:1px;background:currentColor;opacity:.36;margin:0 3px}
+.herobottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:24px;margin-top:auto}
+.primary,.mutebtn,.cardbtn{font-weight:650;min-height:46px;border-radius:14px;padding:0 18px;background:var(--accent);color:var(--on);font-size:15px}
+.primary.full,.mutebtn.full{width:100%;margin-top:16px;min-height:49px}
+.hero .primary{border-radius:30px;min-height:44px;background:#fff;color:#17439c;padding:0 19px}
+.hero .primary svg{margin-left:4px}
+.heroq{color:#fff;background:#2027407a;border:1px solid #ffffff27;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-radius:12px;font-size:12px;min-height:34px;padding:0 10px;gap:6px}
+.previewtag{font-size:11px;letter-spacing:0;font-weight:550;color:var(--tint);background:var(--soft);padding:3px 6px;border-radius:7px}
+.sec{margin:24px 0 12px;min-height:27px;gap:6px}
+.sec h2{display:flex;align-items:baseline;gap:8px}
+.sec small{color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.2px}
+.link{font-size:13px;font-weight:520;color:var(--sub);min-height:35px;gap:3px}
+.chips{display:flex;align-items:center;gap:8px;overflow:auto;scrollbar-width:none}
+.chips button{height:33px;padding:0 15px;border-radius:18px;white-space:nowrap;font-size:13px;font-weight:500;color:var(--sub);background:var(--card)}
+.chips .sel,.choices .sel{color:var(--tint);background:var(--soft);font-weight:650}
+.device,.card{border-radius:19px;background:var(--card);box-shadow:var(--shade);margin:12px 0}
+.device{display:flex;align-items:center;gap:6px;padding:15px 15px 15px 14px}
+.device .lead{flex:1;justify-content:flex-start;gap:13px;text-align:left;min-height:53px}
+.flex{flex:1;min-width:0}.txt{font-size:16px;font-weight:640;line-height:1.4;display:block}
+.device .stat{margin-top:5px}
+.cardbtn{min-height:36px;font-size:13px;color:var(--tint);background:var(--soft);padding:0 15px;border-radius:20px}
+.device .icon{color:var(--muted);width:33px;margin-right:-6px}
+.monitor{display:block;width:53px;height:43px;position:relative;flex:none}
+.monitor i{position:absolute;inset:2px 0 9px;background:linear-gradient(150deg,#4b78ff,#a3e9ff 62%,#7193ff);border:2.5px solid #3f4859;border-radius:5px;overflow:hidden}
+.monitor i:before,.monitor i:after{content:"";position:absolute;width:55px;height:22px;background:#7393f8;transform:rotate(-35deg);top:18px;left:-7px;border-radius:80% 0}
+.monitor i:after{background:#3962d8;left:11px;top:17px;transform:rotate(-23deg)}
+.monitor b{position:absolute;width:20px;bottom:2px;height:2.5px;border-radius:2px;background:#8995a8;left:16px}
+.monitor b:before{content:"";position:absolute;left:7px;bottom:1px;width:6px;height:7px;background:linear-gradient(#65738b,#8995a8)}
+.monitor.off{filter:grayscale(.91);opacity:.68}
+.monitor.alt i{background:linear-gradient(140deg,#8397fd,#fed6af)}.monitor.alt i:before{background:#b291fa}.monitor.alt i:after{background:#7457d6}
+.blank{padding:27px 16px;display:flex;text-align:center;align-items:center;gap:10px;flex-direction:column}
+.blank>svg{color:var(--muted)}
+nav{background:var(--navbg);position:absolute;inset:auto 0 0;padding:6px max(env(safe-area-inset-right),13px) calc(var(--bot) + 6px) max(env(safe-area-inset-left),13px);display:flex;box-shadow:0 -1px 0 var(--line);z-index:2}
+nav button{flex:1;flex-direction:column;gap:4px;height:54px;font-size:11.5px;color:var(--muted);font-weight:500}
+nav .sel{color:var(--tint);font-weight:650}
+nav .sel svg{stroke-width:2.05}
+nav span{display:flex;justify-content:center;align-items:center;min-width:55px;height:29px;border-radius:20px}
+nav .sel span{background:var(--soft)}
+
+.card{padding:0 16px}.card>.item:not(:last-child){border-bottom:1px solid var(--line)}
+.item{width:100%;text-align:left;justify-content:space-between;gap:12px;min-height:58px;padding:10px 0;font-size:15px;font-weight:520}
+.item p{font-weight:400;font-size:12.5px;margin-top:4px}
+.item>svg:first-child{color:var(--tint)}
+.item .value{color:var(--sub);font-size:13px;max-width:45%}
+.item>svg:last-child{color:var(--muted);margin-left:-7px}
+.card.padded{padding:17px}.card.padded .between{gap:10px}
+.small{color:var(--sub);font-size:12px}.hint{padding:0 3px;line-height:1.65;font-size:12.5px}
+.choices{padding:4px;border-radius:12px;background:var(--surface);display:flex;margin:14px 0 5px;gap:2px}
+.choices button{flex:1;min-height:36px;border-radius:9px;font-size:13px;color:var(--sub)}
+.choices .sel{background:var(--card);box-shadow:0 2px 7px #0b19430d;color:var(--tint)}
+.field{padding:16px 0 10px}.field:not(:last-child){border-bottom:1px solid var(--line)}
+.field strong{font-size:14px;font-weight:600}.field .value{font-weight:650;color:var(--tint);font-size:13px}
+.switch{width:46px;height:27px;flex:none;border-radius:19px;background:#afb5bf;display:inline-flex;align-items:center;transition:background-color .15s;position:relative}
+.switch:after{content:"";position:absolute;left:3px;width:21px;height:21px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .16s cubic-bezier(.2,.88,.4,1)}
+[aria-checked=true] .switch{background:var(--accent)}
+[aria-checked=true] .switch:after{transform:translate3d(19px,0,0);background:var(--on)}
+input[type=range]{width:100%;height:38px;appearance:none;display:block;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--accent) var(--amount),var(--surface) var(--amount))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:var(--accent);box-shadow:0 1px 4px #0002;height:19px;width:19px;border-radius:50%;margin-top:-7px}
+input[type=number]{width:68px;height:35px;appearance:textfield;text-align:center;background:var(--surface);border-radius:9px;color:var(--tint);font-size:16px;font-weight:600}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=text],input[type=search]{border-radius:13px;width:100%;padding:13px;background:var(--surface);font-size:16px}
+input[type=search]{margin:7px 0 12px}
+.me{display:flex;align-items:center;gap:14px;padding:21px 18px;margin-top:4px}
+.me .mark{display:grid;place-items:center;flex:none;background:var(--soft);border-radius:19px;color:var(--tint);width:56px;height:56px}
+.me .stat{margin-top:7px}.me .icon{margin-right:-7px;color:var(--sub)}
+.muted{color:var(--sub)}.danger{color:var(--danger)!important}
+.mutebtn{color:var(--tint);background:var(--soft)}
+#veil{position:absolute;inset:0;background:rgba(10,14,24,.46);z-index:6;animation:veil .16s ease-out}
+#sheet{background:var(--card);border-radius:26px 26px 0 0;position:absolute;bottom:0;left:0;right:0;max-height:calc(100% - var(--top) - 12px);max-width:570px;margin:auto;overflow:auto;overscroll-behavior:contain;padding:10px max(var(--gap),env(safe-area-inset-right)) calc(var(--bot) + 22px) max(var(--gap),env(safe-area-inset-left));z-index:7;box-shadow:0 -2px 38px #0001;animation:slide .22s cubic-bezier(.18,.8,.31,1)}
+.handle{margin:0 auto 11px;height:4px;width:36px;border-radius:4px;background:var(--muted);opacity:.34}
+.shead{margin-bottom:11px}.shead .icon{width:33px;height:33px;background:var(--surface);color:var(--sub)}
+#sheet .item{min-height:58px}#sheet .item:not(:last-child){border-bottom:1px solid var(--line)}
+#sheet p{font-size:14px;margin-bottom:8px}
+#sheet .item p{font-size:12.5px;margin-bottom:0}
+#sheet .mark{display:flex;justify-content:center;margin:14px 0 21px}
+#sheet .mark .monitor{transform:scale(1.34)}
+#sheet .mark .logo{transform:scale(1.35)}
+.center{text-align:center}
+.join{padding:21px 20px}.join h2{margin:13px 0 8px}.join .identity{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:13px;padding:15px;margin:18px 0 4px}
+.identity b{font-variant-numeric:tabular-nums;letter-spacing:1.2px;font-size:19px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.steps{display:flex;align-items:flex-start;gap:12px;padding:9px 0}.steps>b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--soft);color:var(--tint);font-size:13px}
+.steps strong{line-height:25px;display:block;margin-bottom:4px}.steps p{font-size:13px!important}
+#toast{z-index:10;position:absolute;bottom:calc(var(--bot) + 88px);left:50%;transform:translate(-50%,8px);background:#101318e8;box-shadow:var(--shade);max-width:calc(100% - 36px);width:max-content;font-size:14px;color:white;pointer-events:none;opacity:0;padding:12px 18px;border-radius:22px;transition:opacity .16s,transform .16s}
+#toast.visible{transform:translate(-50%,0);opacity:1}
+.pulse{height:38px;width:38px;border:3px solid var(--soft);border-top-color:var(--tint);border-radius:50%;animation:spin .85s linear infinite;margin:12px auto 19px}
+.center h3{margin-bottom:6px}
+#sheet .between.bottom{gap:12px}
+.between.bottom button{flex:1}
+.quality{padding:6px 0}.quality .field{padding-top:12px}
+.guide{font-weight:600;color:var(--sub);background:transparent;display:flex;gap:7px;margin:19px auto;font-size:13px;padding:10px}
+.footer{margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+@keyframes slide{from{transform:translate3d(0,30px,0);opacity:.5}}
+@keyframes veil{from{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:365px){
+ :root{--gap:14px}.brand{font-size:19px;gap:7px}.header{margin-bottom:15px}.logo{width:31px;height:31px}
+ .hero{padding:17px;min-height:201px}.hero .primary{padding:0 14px;font-size:14px}.heroq{font-size:11px;padding:0 7px}
+ .device{padding:13px 10px}.device .lead{gap:9px}.device .txt{font-size:14px}.device .stat{font-size:11px}
+ .netbtn{font-size:11px}.netbtn svg{display:none}.choices button{font-size:12px}.chips button{padding:0 12px}.cardbtn{padding:0 12px}
+}
+@media(max-width:335px){.brand{font-size:17px}.heroq svg{display:none}.previewtag{display:none}.header>.row>.icon{width:35px}.hero .primary{padding:0 11px}.hero{padding:16px}.hero h2{font-size:23px}.card{padding-left:13px;padding-right:13px}.device .monitor{width:43px;height:38px}}
+@media(min-width:700px) and (min-height:540px){
+ nav{justify-content:center}nav button{max-width:203px}
+ .hero{min-height:239px;padding:24px}.hero:before{background-position:85% center}
+ .hero h2{font-size:32px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ main{padding-top:calc(var(--top) + 5px);padding-bottom:calc(var(--bot) + 70px)}
+ .header{margin-bottom:7px}.hero{min-height:174px;padding:13px 19px}.hero h2{margin:10px 0 5px}.herobottom{padding-top:15px}
+ nav button{flex-direction:row;height:36px;font-size:13px;gap:2px}nav span{min-width:40px}
+ #sheet{max-width:560px}
+}
+@media(prefers-reduced-motion:reduce){
+ *:not(.pulse),*:before,*:after{transition:none!important;animation:none!important}
+}
+
+#preview{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#090a0b;color:white}
+.desk{width:min(100%,177.77778vh);aspect-ratio:16/9;position:relative;isolation:isolate;touch-action:none;cursor:crosshair}
+.desk .screenbg{background-position:65% center}
+.apps{display:flex;gap:14px;flex-direction:column;position:absolute;left:2.4%;top:4%}.apps span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;text-shadow:0 1px 3px #000}.apps>span>svg{color:#91d9ff;fill:#2166a4}
+.task{display:flex;gap:14px;align-items:center;justify-content:center;position:absolute;bottom:0;left:0;right:0;height:8%;background:#1e2534c9}.task .logo{width:20px;height:20px;border-radius:5px}.win{height:16px;width:16px;background:conic-gradient(#2da1ff 0 0);border:1px solid transparent;position:relative}.win:after,.win:before{content:"";width:100%;height:1px;background:#182a40;position:absolute;top:50%}.win:before{transform:rotate(90deg)}
+#strip,#keys,#perf{display:flex;align-items:center;gap:3px;position:absolute;background:#26272af5;border:1px solid #ffffff28;box-shadow:0 6px 18px #0004;padding:4px;border-radius:16px}
+#strip{top:calc(var(--top) + 7px)}#strip button,#keys button{height:39px;border-radius:11px;flex-shrink:0;font-size:13px;padding:0 11px}
+#strip button:first-child{width:33px;padding:0}
+#strip .exit{color:#ffa7a8;background:#633638}#strip .active{color:#aecfff;background:#334361}
+#perf{top:calc(var(--top) + 65px);left:calc(env(safe-area-inset-left) + 12px);font-size:12px;line-height:1.5;padding:8px 12px;border-radius:11px;flex-direction:column;align-items:flex-start;gap:0;white-space:pre;background:#1c1d20d5;font-variant-numeric:tabular-nums}
+#perf .brief{display:none}
+#preview:has(#keys:not([hidden])) #perf{left:auto;flex-direction:row;padding-block:5px}
+#preview:has(#keys:not([hidden])) #perf span+span:not(.brief)::before{content:"   |   "}
+@media(max-width:540px){
+ #perf{top:calc(var(--top) + 70px)}
+ #preview:has(#keys:not([hidden])) #perf span{display:none}
+ #preview:has(#keys:not([hidden])) #perf .brief{display:block}
+}
+#keys{bottom:calc(var(--bot) + 30px);max-width:100%;overflow:auto}
+#keys button{background:#ffffff15;min-width:45px}
+.watermark{position:absolute;bottom:calc(var(--bot) + 7px);right:max(env(safe-area-inset-right),15px);font-size:11px;color:#ffffffad;text-shadow:0 1px 3px #000}
+.cursor{position:absolute;top:56%;left:49%;color:#111}
+@media(max-width:540px){#strip button{flex-direction:column;gap:2px;height:45px;font-size:11px;padding:0 12px}.task .logo,.task svg,.win{width:13px;height:13px}}
+@media(min-width:900px) and (min-height:600px){
+ body{background:#141619;display:grid;place-items:center}#phone{width:min(410px,100%);height:min(870px,94vh);border-radius:33px;box-shadow:0 0 0 6px #383b40,0 21px 70px #0007}#phone:has(#preview:not([hidden])){width:min(1024px,98vw);height:min(576px,84vh)}
+}
+
+        body{display:block}#phone,#phone:has(#preview:not([hidden])){width:100%;height:100%;border-radius:0;box-shadow:none}
+        @media(max-width:380px){#strip button,#keys button{padding-inline:7px;min-width:36px}#strip button:first-child{min-width:28px}}
+        @media(max-height:340px){#keys{bottom:16px}.watermark{font-size:9px;bottom:2px}}
+        </style>
+</head>
+<body>
+<div id="phone">
+  <main id="page" tabindex="-1"></main>
+  <nav id="nav" aria-label="导航"></nav>
+  <div id="veil" hidden></div>
+  <section id="sheet" role="dialog" aria-modal="true" hidden></section>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <section id="preview" hidden></section>
+</div>
+<script>'use strict';
+const sampleStorage={cache:new Map(),getItem(key){return this.cache.get(key)??null},setItem(key,value){this.cache.set(key,value)}};
+'use strict';
+const SAMPLE=true;
+const shapes={
+  logo:'<path fill="white" stroke="none" d="M14.1 3.8a8.55 8.55 0 1 0 6.2 12.4A8.1 8.1 0 0 1 14.1 3.8Z"/><path fill="white" stroke="none" d="M17.5 3q.5 4 4.5 4.6-4 .5-4.5 4.5Q17 8 13 7.6q4-.6 4.5-4.6"/>',
+  pc:'<rect x="2" y="4" width="20" height="14" rx="2.3"/><path d="M12 18v3m-4 0h8"/>',
+  devices:'<rect x="2" y="4" width="16" height="13" rx="2"/><path d="M9 17v3m-3 0h5"/><rect x="15" y="9" width="7" height="12" rx="1.7" fill="var(--navbg)"/>',
+  phone:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10.5 18.5h3"/>',
+  user:'<circle cx="12" cy="7.6" r="4.2"/><path d="M3.7 21a8.4 7 0 0 1 16.6 0"/>',
+  tune:'<path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="10.5" cy="18" r="2.3"/>',
+  star:'<path d="m12 2.6 2.92 5.98 6.6.92-4.8 4.62 1.16 6.58L12 17.58 6.12 20.7l1.16-6.58L2.48 9.5l6.6-.92Z"/>',
+  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  right:'<path d="m9 5 7 7-7 7"/>',
+  clock:'<path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h6m3-4v5l3 2"/>',
+  refresh:'<path d="M20.7 10A9 9 0 0 0 4.3 7.5L3 10m0 0h5m-5 0V5m.3 9a9 9 0 0 0 16.4 2.5L21 14m0 0h-5m5 0v5"/>',
+  signal:'<path stroke-width="2.7" d="M4 20v-2m5 2v-6m5 6V9m5 11V4"/>',
+  net:'<circle cx="12" cy="4.7" r="2.7"/><circle cx="5" cy="18" r="2.7"/><circle cx="19" cy="18" r="2.7"/><path d="M10 7 6.2 15M14 7l3.8 8M8 18h8"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  close:'<path d="m5 5 14 14M5 19 19 5"/>',
+  add:'<path d="M4 12h16M12 4v16"/>',
+  more:'<g stroke-width="3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></g>',
+  search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+  help:'<circle cx="12" cy="12" r="9.2"/><path d="M8.9 9a3.1 2.8 0 1 1 5.2 2.1C13 12 12 12 12 13.5m0 3.2h.01"/>',
+  key:'<rect x="1.7" y="5" width="20.6" height="14" rx="2.5"/><path d="M5 9h.01M8.5 9h.01M12 9h.01M15.5 9h.01M19 9h.01M5 12h.01M8.5 12h.01M12 12h.01M15.5 12h.01M19 12h.01M8 15.2h8"/>',
+  mouse:'<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v3"/>',
+  stats:'<path d="M2 13h5l3-9 4 16 3-10 2 3h3"/>',
+  quit:'<path d="M7.5 4.9a8.8 8.8 0 1 0 9 0M12 2v10"/>',
+  moon:'<path d="M20.5 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.5 14Z"/>',
+  info:'<circle cx="12" cy="12" r="9.2"/><path d="M12 16v-5M12 7.5h.01"/>',
+  edit:'<path d="m4 15-1 6 6-1L21 8l-5-5Zm9-9 5 5"/>',
+  lock:'<rect x="4" y="10" rx="2.1" width="16" height="11"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 4v3"/>',
+  game:'<path d="M8 6h8q4 0 5 7t-2 6q-1 0-4-3H9q-3 3-4 3-3 1-2-6t5-7ZM6 11h4M8 9v4m7-1h.1M18 10h.1"/>',
+  rotate:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M18 10v4"/>',
+  cursor:'<path fill="currentColor" stroke="#fff" d="M4 2v17l4.5-4 3 6.5 3.5-1.7-3-6.3h6Z"/>',
+  down:'<path d="m5 9 7 7 7-7"/>',
+  wifi:'<path d="M2 8a17 17 0 0 1 20 0M5.5 12a11 11 0 0 1 13 0M9 16a5.1 5.1 0 0 1 6 0m-3 3h.01"/>'
+};
+function ic(name,n=21,fill='none'){
+  return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+shapes[name]+'</svg>';
+}
+function logo(){return '<span class="logo">'+ic('logo',28)+'</span>'}
+function esc(value){return String(value==null?'':value).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))}
+function btn(a,icon,label,cls='icon',n=21){return '<button class="'+cls+'" data-act="'+a+'" aria-label="'+esc(label)+'">'+ic(icon,n)+'</button>'}
+
+// Only the offline preview bundle includes demo devices and the simulated desktop.
+const demoQuery=new URLSearchParams(location.search);
+const samplePeers=[
+ {id:'a'.repeat(64),name:'书房工作站',online:true,ready:true},
+ {id:'b'.repeat(64),name:'游戏电脑',online:true,ready:true},
+ {id:'c'.repeat(64),name:'随身笔记本',online:false,ready:false}
+];
+let demoStatus=demoQuery.get('status')||'roster',demoToken=0,demoPrefs={},demoName='我的手机',demoStats=false,demoTouch=true;
+try{demoPrefs=JSON.parse(sampleStorage.getItem('mlsample')||'{}')||{}}catch(_){}
+function simulate(o){
+  const evt=window.mobileReceive;
+  switch(o.kind){
+  case 'ready':
+    const prefs=Object.assign({recent:[samplePeers[0].id],stars:[samplePeers[0].id]},demoPrefs);
+    if(demoQuery.has('theme'))prefs.theme=demoQuery.get('theme');
+    evt({kind:'init',name:demoName,os:'手机预览',prefs});evt({kind:'identity',id:'91db07e419fb'+'0'.repeat(52)});
+    evt({kind:demoStatus,peers:samplePeers});break;
+  case 'rename':demoName=o.name;break;
+  case 'save':demoPrefs=o.prefs;try{sampleStorage.setItem('mlsample',JSON.stringify(demoPrefs))}catch(_){}break;
+  case 'retry':evt({kind:demoStatus,peers:samplePeers});break;
+  case 'requestJoin':
+    demoStatus='pending';evt({kind:'pending'});
+    setTimeout(()=>{demoStatus='roster';evt({kind:'roster',peers:samplePeers})},1800);break;
+  case 'stop':demoToken++;break;
+  case 'connect':{
+    const t=++demoToken;
+    ['asking','checking','up','launching','playing'].forEach((kind,i)=>setTimeout(()=>{
+      if(t!==demoToken||!attempt)return;
+      evt({kind,peer:o.peer,route:pref.path==='auto'?'p2p':'https'});
+      if(kind==='playing')demoStream();
+    },i*220));break;
+  }}
+}
+function demoStream(){
+  const p=$('#preview');
+  demoStats=pref.stats;demoTouch=pref.trackpad;
+  p.hidden=false;
+  p.innerHTML='<div class="desk"><div class="screenbg"></div><div class="apps"><span>'+ic('pc',30)+'此电脑</span><span>'+logo()+'月桥远程</span></div><div class="task"><span class="win"></span>'+logo()+ic('pc',19)+ic('game',21)+'</div><span class="cursor">'+ic('cursor',22)+'</span></div><div id="strip"></div><div id="perf"></div><div id="keys" hidden></div><span class="watermark">操作预览 · 非实机画面</span>';
+  demoBar();
+  const d=$('.desk'),c=$('.cursor');let coord=null;
+  d.onpointerdown=e=>{coord=[e.clientX,e.clientY];d.setPointerCapture(e.pointerId);if(!demoTouch)d.onpointermove(e)};
+  d.onpointerup=d.onpointercancel=()=>coord=null;
+  d.onpointermove=e=>{
+    if(!coord)return;const r=d.getBoundingClientRect();
+    const x=demoTouch?c.offsetLeft+e.clientX-coord[0]:e.clientX-r.x,y=demoTouch?c.offsetTop+e.clientY-coord[1]:e.clientY-r.y;
+    c.style.left=Math.max(0,Math.min(r.width-10,x))+'px';c.style.top=Math.max(0,Math.min(r.height-10,y))+'px';coord=[e.clientX,e.clientY];
+  };
+}
+function demoBar(){
+ const b=(k,i,t,cls='')=>'<button data-act="demo'+k+'" class="'+cls+'">'+ic(i,18)+t+'</button>';
+ $('#strip').innerHTML=b('Hide','down','')+b('Keys','key','键盘')+b('Touch','mouse',demoTouch?'触控板':'触摸')+b('Stats','stats','性能',demoStats?'active':'')+b('Quit','quit','断开','exit');
+ const route=pref.path==='https'?'加密中转':'P2P 直连',fps=pref.path==='https'?30:pref.fps;
+ const height=pref.path==='https'?720:pref.resolution;
+ const codec={h264:'H.264',av1:'AV1'}[pref.codec]||'HEVC';
+ $('#perf').hidden=!demoStats;
+ $('#perf').innerHTML='<span>'+route+'  ·  18 ms</span><span>'+height*16/9+' × '+height+'   '+codec+'   '+fps+'.0 FPS</span><span>解码 3.2 ms   丢帧 0.0%</span><span class="brief">18 ms  ·  '+fps+'.0 FPS</span>';
+}
+function previewAction(a){
+ switch(a){
+ case 'demoHide':$('#strip').innerHTML=btn('demoShow','down','展开工具栏','icon',19);break;
+ case 'demoShow':demoBar();break;
+ case 'demoKeys':{
+  const k=$('#keys');k.hidden=!k.hidden;
+  k.innerHTML=['Esc','Ctrl','Alt','Win','Tab','Enter','⌫'].map(t=>action('demoInput',t,'')).join('');break;}
+ case 'demoStats':demoStats=!demoStats;demoBar();break;
+ case 'demoTouch':demoTouch=!demoTouch;demoBar();break;
+ case 'demoInput':toast('预览不会向电脑发送按键');break;
+ case 'demoQuit':window.mobileReceive({kind:'finished'});break;
+ }
+}
+function previewBack(){if(!$('#keys').hidden)$('#keys').hidden=true;else previewAction('demoQuit');return true}
+function endPreview(){$('#preview').hidden=true;$('#preview').innerHTML=''}
+
+const $=s=>document.querySelector(s),page=$('#page'),nav=$('#nav'),sheet=$('#sheet'),veil=$('#veil');
+const defaults={resolution:1080,fps:60,bitrate:15,codec:'auto',path:'auto',trackpad:true,stats:false,hostSound:false,theme:'system',stars:[],recent:[],aliases:{}};
+const deviceID=/^[0-9a-f]{64}$/;
+const paths={direct:'局域网直连',p2p:'P2P 直连',turn:'高速中转',https:'加密中转',checking:'正在选路'};
+const errors={
+  denied:'这台电脑未接受连接，请检查设备是否仍在月桥网络中，或更新电脑端。',
+  notReady:'电脑在线，但串流服务暂不可用。请检查电脑端的串流主机状态。',
+  busy:'这台电脑正在串流，稍后可以再试。',
+  timeout:'等待连接超时，请检查网络和电脑的在线状态。',
+  failed:'无法建立串流通道，可以在串流设置中切换为加密中转再试。',
+  pairing:'未能完成设备验证。请确认电脑端已更新至月桥 0.6.0 或更高版本。',
+  changed:'电脑的串流证书已更换。请确认你刚重新安装过这台电脑的串流服务，再选择重新验证。',
+  desktop:'电脑没有可用的桌面。请检查电脑端串流服务和显示器。',
+  appBusy:'电脑正在运行其他串流应用，请先在电脑上结束该会话。',
+  stream:'播放未能开始。可先尝试 720p、30 帧和 H.264 编码。',
+  closed:'连接已结束。电脑可能进入休眠，或当前网络发生了变化。',
+  offline:'手机与月桥网络的连接中断，正在重新连接。',
+  device:'无法读取手机的设备身份，请解锁后重试。',
+  config:'没有可用的月桥网络配置，请使用与你的电脑配套的安装包。',
+  memberLimit:'网络中的设备数已达到上限，请先在管理电脑移除不用的设备。',
+  saveFailed:'未能保存入网申请，稍后再试。',
+  duplicate:'设备身份已在其他位置使用。请核对手机身份。'
+};
+let pref={...defaults},tab='home',filter='all',searching=false,term='',modal='',selected='',os='手机',name='',id='',version='0.7.1',status='starting',peers=[],attempt=null,toastTimer=0;
+const scheme=window.matchMedia('(prefers-color-scheme:dark)');
+const currentTheme=()=>pref.theme==='system'?(scheme.matches?'dark':'light'):pref.theme;
+const label=d=>(d&&pref.aliases[d.id])||(d&&d.name)||'我的电脑';
+const online=d=>!!(d&&d.online&&d.ready);
+const deviceState=d=>!d||!d.online?'离线':d.ready?'可连接':'串流未就绪';
+const keyShort=k=>k?k.slice(0,12).toUpperCase().match(/.{1,4}/g).join('-'):'获取中…';
+const dot=(v,w=false)=>'<i class="dot '+(v?'good':w?'warm':'')+'"></i>';
+const getDevice=k=>peers.find(d=>d.id===k);
+const settings=()=>({resolution:pref.resolution,fps:pref.fps,bitrate:pref.bitrate,codec:pref.codec,path:pref.path,trackpad:pref.trackpad,hostSound:pref.hostSound,stats:pref.stats});
+function send(data){return simulate(data)}
+function save(){send({kind:'save',prefs:pref})}
+function theme(){
+  document.documentElement.dataset.theme=currentTheme();
+  $('meta[name=theme-color]').content=currentTheme()==='dark'?'#1c1d1f':'#f4f6f9';
+  send({kind:'theme',dark:currentTheme()==='dark'});
+}
+if(scheme.addEventListener)scheme.addEventListener('change',theme);else scheme.addListener(theme);
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.className='visible';clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.className='',2600);
+}
+function monitor(d,n=0){return '<span class="monitor '+(!online(d)?'off':n%2?'alt':'')+'"><i></i><b></b></span>'}
+function favorite(d){return !!d&&pref.stars.includes(d.id)}
+function rank(d){return (online(d)?0:d.online?10000:20000)+(pref.recent.includes(d.id)?pref.recent.indexOf(d.id):500)+(favorite(d)?0:100)}
+function ranked(){return peers.slice().sort((a,b)=>rank(a)-rank(b)||label(a).localeCompare(label(b),'zh-Hans-CN'))}
+function network(){
+  const t={roster:'已联网',offline:'重连中',pending:'待加入',unregistered:'未入网',rejected:'未入网',starting:'连接中',device:'身份异常',config:'配置异常',duplicate:'身份冲突'}[status]||'未连接';
+  return '<button class="netbtn" data-act="network">'+dot(status==='roster',status==='pending')+'月桥网络 · '+t+'</button>';
+}
+function header(){
+  if(tab==='home')return '<div class="header"><div class="brand">'+logo()+'月桥远程'+(SAMPLE?'<span class="previewtag">预览</span>':'')+'</div><div class="row">'+network()+btn('add','add','添加设备','icon',24)+'</div></div>';
+  return '<div class="header"><h1>'+(tab==='prefs'?'串流设置':'我的')+'</h1>'+(tab==='prefs'?'<button class="link" data-act="reset">恢复默认</button>':btn('about','info','关于月桥'))+'</div>';
+}
+function action(a,title,kind='primary full'){return '<button class="'+kind+'" data-act="'+a+'">'+title+'</button>'}
+function step(n,title,body){return '<div class="steps"><b>'+n+'</b><div><strong>'+title+'</strong><p>'+body+'</p></div></div>'}
+function row(a,icon,title,value='',subtitle=''){
+ return '<button class="item" data-act="'+a+'">'+ic(icon,20)+'<div class="flex">'+title+(subtitle?'<p>'+subtitle+'</p>':'')+'</div>'+(value?'<span class="value cut">'+value+'</span>':'')+ic('right',16)+'</button>';
+}
+function hero(d){
+  const starred=favorite(d),usable=online(d),recent=pref.recent.includes(d.id);
+  return '<article class="hero"><div class="between"><span class="tag">'+ic(recent?'clock':starred?'star':'pc',16)+(recent?'最近连接':starred?'我的收藏':'我的电脑')+'</span><div class="row"><button class="icon" data-act="star:'+d.id+'" aria-label="'+(starred?'取消收藏':'收藏')+'">'+ic('star',20,starred?'#ffda7a':'none')+'</button>'+btn('detail:'+d.id,'more','设备详情','icon',22)+'</div></div>'+
+    '<h2 class="cut">'+esc(label(d))+'</h2><div class="stat">'+dot(usable,d.online)+deviceState(d)+'<span class="line"></span>Windows'+(usable?'<span class="line"></span>'+ic('signal',14)+(pref.path==='https'?'加密中转':'自动选路'):'')+'</div>'+
+    '<div class="herobottom">'+action((usable?'connect:':'detail:')+d.id,usable?'进入桌面'+ic('arrow',18):'查看详情','primary')+action('quality',ic('tune',15)+pref.resolution+'p · '+pref.fps+' 帧','heroq')+'</div></article>';
+}
+function device(d,n){
+ return '<article class="device"><button class="lead" data-act="detail:'+d.id+'">'+monitor(d,n)+'<span class="flex"><span class="txt cut">'+esc(label(d))+'</span><span class="stat">'+dot(online(d),d.online)+deviceState(d)+(favorite(d)?ic('star',13,'currentColor'):'')+'</span></span></button>'+
+    (online(d)?action('connect:'+d.id,'连接','cardbtn'):'' )+btn('detail:'+d.id,'more','更多操作','icon',18)+'</article>';
+}
+function blank(icon,title,body='',button=''){return '<div class="card blank">'+ic(icon,32)+'<h3>'+title+'</h3>'+(body?'<p>'+body+'</p>':'')+button+'</div>'}
+function welcome(){
+  const wait=status==='pending',join=['pending','unregistered','rejected'].includes(status);
+  if(!join)return '<div class="card blank">'+(status==='starting'||status==='offline'?'<div class="pulse"></div>':ic('info',32))+'<h3>'+(status==='starting'?'正在连接月桥网络':status==='offline'?'正在重新连接':'无法连接')+'</h3><p>'+esc(errors[status]||'正在同步你的电脑列表')+'</p>'+(status==='starting'?'':action('retry','重新连接','mutebtn'))+'</div>';
+  return '<div class="card join">'+(wait?ic('clock',29):ic('net',29))+'<h2>'+(wait?'等待添加手机':status==='rejected'?'尚未加入网络':'把手机加入月桥')+'</h2><p>'+(wait?'在管理电脑的「全部设备」中核对这台手机的标识，点「添加为我的设备」。添加后这里会自动更新。':'首次加入时，用管理电脑确认一次。之后直接点电脑卡片就能进入桌面。')+'</p><div class="identity"><span class="small cut">'+esc(name||os)+' · 设备标识</span><b>'+esc(keyShort(id))+'</b></div>'+(wait?action('retry','刷新状态','mutebtn full'):action('join',status==='rejected'?'重新申请加入':'申请加入我的网络'))+'</div>'+
+   '<div class="card">'+row('rename','phone','手机名称',esc(name||os))+row('how','help','怎样添加这台手机？')+'</div>';
+}
+function deviceList(){
+  let devices=ranked(),current=devices[0];
+  if(filter==='star')devices=devices.filter(favorite);
+  if(filter==='recent')devices=pref.recent.map(getDevice).filter(Boolean);
+  if(searching)devices=devices.filter(d=>(label(d)+' '+d.name).toLowerCase().includes(term.trim().toLowerCase()));
+  if(filter==='all'&&!searching&&current)devices=devices.slice(1);
+  if(!devices.length){
+    if(searching)return blank('search','没有找到设备','试试搜索电脑名称或备注');
+    if(filter==='star')return blank('star','还没有收藏','轻点电脑卡片上的星标即可收藏');
+    if(filter==='recent')return blank('clock','暂无连接记录');
+    if(peers.length)return '<div class="card">'+row('add','add','添加另一台电脑')+'</div>';
+    return blank('pc','还没有电脑','在电脑上安装月桥远程，并加入同一个网络。',action('add','添加电脑','mutebtn'));
+  }
+  return devices.map(device).join('');
+}
+function home(){
+  if(status!=='roster')return welcome();
+  const first=ranked()[0],count=peers.filter(online).length;
+  return (first&&!searching&&filter==='all'?hero(first):'')+
+   '<div class="sec"><h2>我的设备<small>'+count+' / '+peers.length+' 可用</small></h2><div class="row">'+btn('search',searching?'close':'search',searching?'关闭搜索':'搜索设备','icon',20)+btn('retry','refresh','刷新设备','icon',19)+'</div></div>'+
+   (searching?'<input type="search" id="term" maxlength="42" placeholder="搜索设备" value="'+esc(term)+'" aria-label="搜索设备">':'')+
+   '<div class="chips">'+[['all','全部'],['star','收藏'],['recent','最近连接']].map(([k,v])=>action('filter:'+k,v,k===filter?'sel':'')).join('')+'</div><div id="list">'+deviceList()+'</div>'+
+   action('guide',ic('mouse',16)+'触控操作指南','guide');
+}
+const opts={
+  resolution:[[720,'720p'],[1080,'1080p'],[1440,'2K'],[2160,'4K']],
+  fps:[[30,'30'],[60,'60'],[90,'90'],[120,'120']],
+  codec:[['auto','自动'],['h264','H.264'],['hevc','HEVC'],['av1','AV1']],
+  path:[['auto','直连优先'],['https','加密中转']],
+  theme:[['system','跟随系统'],['light','浅色'],['dark','深色']],
+  trackpad:[[true,'触控板'],[false,'直接触摸']]
+};
+function choice(key,title){
+  return '<div class="field"><div class="between"><strong>'+title+'</strong></div><div class="choices" role="group" aria-label="'+title+'">'+opts[key].map(([v,t],i)=>'<button class="'+(v===pref[key]?'sel':'')+'" aria-pressed="'+(v===pref[key])+'" data-act="opt:'+key+':'+i+'">'+t+'</button>').join('')+'</div></div>';
+}
+function toggle(key,title,help=''){
+  return '<button class="item" role="switch" data-act="toggle:'+key+'" aria-checked="'+pref[key]+'"><div class="flex">'+title+(help?'<p>'+help+'</p>':'')+'</div><span class="switch"></span></button>';
+}
+const pct=()=>((pref.bitrate-.5)/499.5*100).toFixed(2)+'%';
+function quality(){
+ return choice('resolution','分辨率')+choice('fps','帧率 · FPS')+
+  '<div class="field"><div class="between"><strong>视频码率</strong><label class="row small"><input type="number" id="rate" aria-label="视频码率" inputmode="decimal" min="0.5" max="500" step="0.5" value="'+pref.bitrate+'">Mbps</label></div><input type="range" id="range" aria-label="调整视频码率" min=".5" max="500" step=".5" value="'+pref.bitrate+'" style="--amount:'+pct()+'"><div class="between small"><span>0.5</span>'+action('suggest','使用推荐值','link')+'<span>500</span></div></div>';
+}
+function prefs(){
+  return '<p class="hint">自动保存，下一次连接时生效</p><div class="card">'+quality()+choice('codec','视频编码')+'</div><p class="hint">最高可设置 500 Mbps。高帧率和高码率需要手机解码器、电脑和网络同时支持。</p>'+
+  '<div class="sec"><h2>网络</h2></div><div class="card">'+choice('path','连接方式')+'</div><p class="hint">优先尝试 P2P 直连，失败时通过你的服务器加密中转。通过 HTTPS 中转连接时使用 720p、30 帧，码率最高 2 Mbps。</p>'+
+  '<div class="sec"><h2>操作与声音</h2></div><div class="card">'+choice('trackpad','默认鼠标模式')+toggle('stats','显示性能统计','串流中也可以随时切换')+toggle('hostSound','电脑同时播放声音','关闭后仅在手机上播放')+'</div>'+
+  '<div class="card">'+row('guide','mouse','触控操作指南')+'</div>';
+}
+function account(){
+ return '<div class="card me"><span class="mark">'+ic('phone',32)+'</span><div class="flex"><h2 class="cut">'+esc(name||os)+'</h2><span class="stat">'+dot(status==='roster')+esc(os)+' · 控制端</span></div>'+btn('rename','edit','修改名称','icon',19)+'</div>'+
+  '<div class="card">'+row('network','net','月桥网络',status==='roster'?'已连接':status==='pending'?'待加入':'未连接')+row('id','lock','设备标识',esc(keyShort(id)))+row('clear','clock','清空最近连接')+'</div>'+
+  '<div class="card">'+choice('theme','外观')+row('guide','mouse','触控操作指南')+row('how','help','设备与连接帮助')+row('about','info','关于月桥','v'+esc(version))+'</div><p class="hint">仅连接你自己的电脑。如手机丢失，在管理电脑的月桥网络中移除此设备。</p>';
+}
+function render(reset=false){
+  const active=document.activeElement;
+  const focus=active&&active.id==='term';
+  const previous=page.scrollTop;
+  page.innerHTML='<div class="inner">'+header()+(tab==='home'?home():tab==='prefs'?prefs():account())+'</div>';
+  nav.innerHTML=[['home','devices','设备'],['prefs','tune','串流'],['me','user','我的']].map(([k,i,t])=>'<button data-act="tab:'+k+'" class="'+(k===tab?'sel':'')+'" '+(k===tab?'aria-current="page"':'')+'><span>'+ic(i,23)+'</span>'+t+'</button>').join('');
+  page.scrollTop=reset?0:previous;
+  if((focus||reset&&searching)&&$('#term'))$('#term').focus({preventScroll:true});
+}
+function dismiss(){
+  sheet.hidden=veil.hidden=true;sheet.innerHTML='';modal='';page.removeAttribute('inert');nav.removeAttribute('inert');
+}
+function show(key,title,content,closable=true){
+  modal=key;
+  sheet.innerHTML='<div class="handle"></div><div class="between shead"><h2 class="cut">'+esc(title)+'</h2>'+(closable?btn('dismiss','close','关闭','icon',18):'')+'</div>'+content;
+  sheet.setAttribute('aria-label',title);sheet.hidden=veil.hidden=false;sheet.scrollTop=0;
+  page.setAttribute('inert','');nav.setAttribute('inert','');
+}
+function detail(d){
+  if(!d){dismiss();return}
+  selected=d.id;
+  show('detail',label(d),'<div class="row" style="margin:19px 0 15px">'+monitor(d)+'<div class="flex"><div class="cut">'+esc(d.name)+'</div><div class="stat">'+dot(online(d),d.online)+deviceState(d)+' · '+esc(keyShort(d.id))+'</div></div></div>'+
+   row('star:'+d.id,'star',favorite(d)?'取消收藏':'收藏电脑')+row('alias','edit','设置备注',esc(pref.aliases[d.id]||'未设置'))+
+   row('quality','tune','串流画质',pref.resolution+'p · '+pref.fps+' 帧')+
+   (online(d)?action('connect:'+d.id,'进入桌面'):'<p style="margin-top:14px">'+(d.online?'请确认目标是 Windows 电脑并且串流主机服务已启动。手机只作为控制端。':'这台设备目前不在线，请确认电脑已开机并连接月桥网络。')+'</p>'+action('retry','重新检查','mutebtn full')));
+}
+function showQuality(){
+  show('quality','串流画质','<div class="quality">'+quality()+'</div>'+action('dismiss','完成'));
+}
+function explain(k){
+ switch(k){
+ case 'add':
+ case 'how':
+  show(k,k==='add'?'添加设备':'加入你的月桥网络',
+    step(1,'打开电脑上的月桥远程','安装与你的手机配套的月桥 Windows 版，建议使用 0.6.0 或更高版本。')+
+    step(2,'新设备首次加入','在新设备上点「申请加入」，在管理电脑的「全部设备」里核对设备标识，点「添加为我的设备」。')+
+    step(3,'点一次进入桌面','同一网络中的设备会自动出现。电脑显示「可连接」后，手机可直接进入桌面，不需要输入配对码。')+
+    action('dismiss','知道了'));break;
+ case 'guide':
+  show(k,'触控操作指南',
+   step(1,'移动和点击','触控板模式下，单指滑动移动鼠标，轻点左键。直接触摸模式下，轻点屏幕上对应的位置。')+
+   step(2,'右键与滚动','触控板模式下，双指轻点为右键，双指上下滑动滚动页面。')+
+   step(3,'文字输入','轻点顶部「键盘」打开手机输入法。再点一次可收起。')+
+   step(4,'随时退出','顶部工具条可切换鼠标模式、查看性能或断开连接。收起后点顶端的小横条重新展开。')+action('dismiss','知道了'));break;
+ case 'network':
+  show(k,'月桥网络','<div class="item"><span>本机</span><span class="value cut">'+esc(name||os)+'</span></div><div class="item"><span>网络状态</span>'+network()+'</div><div class="item"><span>连接策略</span><span class="value">'+(pref.path==='https'?'加密中转':'直连优先，失败转中转')+'</span></div><p style="margin-top:16px">只有已加入个人网络的设备才能发起连接。移除设备后，该设备将不能继续访问。</p>'+action('retry','刷新网络','mutebtn full'));break;
+ case 'about':
+  show(k,'关于月桥','<div class="center"><div class="mark">'+logo()+'</div><h3>月桥远程 '+esc(version)+'</h3><p>'+esc(os)+' · 个人网络版</p></div><p>使用 MoonLink、Moonlight、moonlight-common-c、Pion ICE 与 quic-go。串流组件遵循 GNU GPL v3，源码和第三方声明随发行版提供。</p>'+action('dismiss','完成','mutebtn full'));break;
+ case 'id':
+  show(k,'设备标识','<p>核对这里的前 12 位，确认管理电脑添加的是这台手机。</p><div class="identity"><b>'+esc(id||'正在获取')+'</b></div>'+action('dismiss','完成'));break;
+ case 'rename':
+ case 'alias':{
+  const alias=k==='alias',d=getDevice(selected);
+  show(k,alias?'给电脑设置备注':'修改手机名称','<input maxlength="32" id="edit" type="text" aria-label="设备名称" autocorrect="off" value="'+esc(alias?pref.aliases[selected]||'':name)+'" placeholder="'+esc(alias&&d?d.name:os)+'"><p style="margin:9px 0 3px">'+(alias?'备注仅在这台手机上显示。清空后恢复电脑名。':'其他设备会看到这个名称，保存后将重新联网。')+'</p>'+action('commit','保存'));
+  $('#edit').focus();break;}
+ case 'reset':
+ case 'clear':
+  show(k,k==='clear'?'清空最近连接？':'恢复默认串流设置？','<p>'+(k==='clear'?'只删除本机最近连接记录，保留收藏和设备身份。':'画质、声音、网络和操作方式将恢复默认。')+'</p>'+action('confirm','确认'));break;
+ }
+}
+
+function progress(title,text){
+  if(!attempt)return;
+  if(modal==='wait'){
+    $('#stage').textContent=title;$('#stageNote').textContent=text;return;
+  }
+  show('wait',attempt.name,'<div class="center"><div class="pulse"></div><h3 id="stage">'+esc(title)+'</h3><p id="stageNote">'+esc(text)+'</p></div>'+action('cancel','取消连接','mutebtn full'),false);
+}
+function connect(k){
+  if(attempt)return;
+  const d=getDevice(k);
+  if(!online(d)){detail(d);return}
+  selected=k;
+  attempt={peer:k,name:label(d),timer:setTimeout(()=>fail('timeout'),95000)};
+  progress('正在连接电脑','正在确认电脑的在线状态');
+  send({kind:'connect',peer:k,settings:settings()});
+}
+function finish(){
+ if(!attempt)return;
+ clearTimeout(attempt.timer);attempt=null;
+ if(modal==='wait')dismiss();
+ if(SAMPLE)endPreview();
+}
+function cancel(){
+ if(attempt){finish();send({kind:'stop'});render()}
+ else dismiss();
+}
+function fail(reason){
+  const wasPlaying=attempt&&attempt.playing;
+  const was=attempt&&attempt.peer;
+  finish();
+  if(was){selected=was;send({kind:'stop'})}
+  show('error',wasPlaying?'连接已断开':'未能连接','<p>'+esc(errors[reason]||errors.failed)+'</p><div class="between bottom">'+action('dismiss','关闭','mutebtn full')+(was?action(reason==='changed'?'renew':'reconnect',reason==='changed'?'重新验证':'重新连接'):'')+'</div>');
+}
+function hydrate(p){
+ if(!p||typeof p!=='object')return;
+ for(const k of Object.keys(opts))if(opts[k].some(v=>v[0]===p[k]))pref[k]=p[k];
+ for(const k of ['stats','hostSound'])if(typeof p[k]==='boolean')pref[k]=p[k];
+ for(const k of ['stars','recent'])if(Array.isArray(p[k]))pref[k]=p[k].filter(k=>deviceID.test(k)).slice(0,64);
+ if(p.aliases&&typeof p.aliases==='object'){
+  for(const k of Object.keys(p.aliases))if(deviceID.test(k)&&typeof p.aliases[k]==='string')pref.aliases[k]=p.aliases[k].slice(0,32);
+ }
+ if(typeof p.bitrate==='number'&&p.bitrate>=.5&&p.bitrate<=500)pref.bitrate=Math.round(p.bitrate*2)/2;
+}
+window.mobileReceive=function(e){
+ if(!e||typeof e.kind!=='string')return;
+ if(e.kind==='init'){
+  os=e.os||os;version=e.version||version;name=e.name||name;hydrate(e.prefs);theme();render();return;
+ }
+ if(e.kind==='identity'){
+  id=e.id;name=e.name||name;render();return;
+ }
+ if(e.kind==='roster'){
+  const before=status;status='roster';id=e.id||id;
+  const next=(e.peers||[]).filter(d=>deviceID.test(d.id));
+  if(before===status&&JSON.stringify(next)===JSON.stringify(peers))return;
+  peers=next;render();
+  if(modal==='detail')detail(getDevice(selected));
+  if(before==='pending'){dismiss();toast('手机已加入月桥网络')}
+  return;
+ }
+ if(['unregistered','pending','offline','starting','rejected','duplicate','device','config'].includes(e.kind)){
+  if(attempt)fail(e.kind==='offline'?'offline':'closed');
+  if(status===e.kind)return;
+  status=e.kind;id=e.id||id;peers=[];if(modal==='detail')dismiss();render();return;
+ }
+ if(e.kind==='saveFailed'||e.kind==='memberLimit'){toast(errors[e.kind]);return}
+ if(e.kind==='info'){toast(e.message||'已更新');return}
+ if(!attempt||e.peer&&e.peer!==attempt.peer||e.sid&&attempt.sid&&attempt.sid!==e.sid)return;
+ if(e.sid)attempt.sid=e.sid;
+ switch(e.kind){
+ case 'asking':progress('正在连接电脑','确认设备身份');break;
+ case 'checking':progress('正在建立加密通道',pref.path==='https'?'正在连接你的中转服务器':'优先尝试 P2P 直连');break;
+ case 'up':attempt.route=e.route;progress('通道已建立',paths[e.route]||'正在连接串流服务');break;
+ case 'pairing':progress('正在验证设备','已通过月桥网络认证，自动完成首次配对');break;
+ case 'launching':progress('正在打开桌面',(paths[attempt.route]||'已连接')+(attempt.route==='https'?' · 已调整为低带宽画质':''));break;
+ case 'playing':
+  clearTimeout(attempt.timer);attempt.playing=true;dismiss();
+  pref.recent=[attempt.peer,...pref.recent.filter(k=>k!==attempt.peer)].slice(0,12);save();render();break;
+ case 'finished':finish();render();toast('已断开，电脑继续运行');break;
+ case 'error':fail(e.code);break;
+ case 'path':attempt.route=e.route;break;
+ default:if(errors[e.kind])fail(e.kind);
+ }
+};
+function setRate(v,changing=false){
+  if(!Number.isFinite(v))v=pref.bitrate;
+  pref.bitrate=Math.min(500,Math.max(.5,Math.round(v*2)/2));
+  if($('#range')){
+    if(!changing)$('#range').value=pref.bitrate;
+    $('#range').style.setProperty('--amount',pct());$('#rate').value=pref.bitrate;
+  }
+  if(!changing)save();
+}
+function back(){
+ if(SAMPLE&&!$('#preview').hidden)return previewBack();
+ if(modal){cancel();return true}
+ if(searching){searching=false;term='';render(true);return true}
+ if(tab!=='home'||filter!=='all'){tab='home';filter='all';render(true);return true}
+ return false;
+}
+window.mobileBack=back;
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='range')setRate(Number(t.value),true);
+ if(t.id==='term'){term=t.value;$('#list').innerHTML=deviceList()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='rate'||e.target.id==='range')setRate(e.target.valueAsNumber);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')back();
+ if(e.key==='Enter'&&e.target.id==='edit'&&!e.isComposing)handle('commit');
+ if(e.key==='Enter'&&e.target.id==='rate')e.target.blur();
+});
+document.addEventListener('click',e=>{
+ if(e.target===veil){if(modal!=='wait')dismiss();return}
+ const t=e.target.closest('[data-act]');if(t&&!t.disabled)handle(t.dataset.act,t);
+});
+function handle(key,target){
+ const [a,v,n]=key.split(':');
+ switch(a){
+ case 'tab':tab=v;searching=false;term='';render(true);break;
+ case 'filter':filter=v;render();break;
+ case 'search':searching=!searching;term='';render(true);break;
+ case 'join':send({kind:'requestJoin'});if(target)target.disabled=true;setTimeout(()=>{if(target)target.disabled=false},2800);break;
+ case 'retry':dismiss();if(attempt)return;send({kind:'retry'});toast('正在刷新');break;
+ case 'dismiss':dismiss();render();break;
+ case 'detail':detail(getDevice(v));break;
+ case 'connect':connect(v);break;
+ case 'cancel':cancel();break;
+ case 'reconnect':dismiss();connect(selected);break;
+ case 'renew':show('renew','重新验证这台电脑？','<p>仅在确认你重新安装了电脑端服务后继续。将清除本机保存的这台电脑的串流证书，并在下一次连接时重新配对。</p>'+action('forget','确认重新验证'));break;
+ case 'forget':dismiss();send({kind:'forget',peer:selected});connect(selected);break;
+ case 'commit':{
+  const text=$('#edit').value.trim();
+  if(modal==='alias'){
+   if(text)pref.aliases[selected]=text;else delete pref.aliases[selected];
+   save();dismiss();render();break;
+  }
+  if(!text)return toast('请输入手机名称');
+  name=text;dismiss();send({kind:'rename',name:text});render();break;
+ }
+ case 'star':{
+  if(!getDevice(v))return;
+  if(pref.stars.includes(v)){pref.stars=pref.stars.filter(k=>k!==v);toast('已取消收藏')}
+  else{pref.stars=[v,...pref.stars].slice(0,64);toast('已收藏')}
+  save();render();if(modal==='detail')dismiss();break;
+ }
+ case 'quality':showQuality();break;
+ case 'opt':{
+  pref[v]=opts[v][Number(n)][0];save();if(v==='theme')theme();
+  const group=target.parentElement;
+  Array.from(group.children).forEach((el,i)=>{el.classList.toggle('sel',i===Number(n));el.setAttribute('aria-pressed',String(i===Number(n)))});
+  break;
+ }
+ case 'suggest':setRate(Math.ceil(({720:5,1080:15,1440:26,2160:55})[pref.resolution]*pref.fps/60));break;
+ case 'toggle':pref[v]=!pref[v];target.setAttribute('aria-checked',String(pref[v]));save();break;
+ case 'confirm':if(modal==='clear')pref.recent=[];else pref={...pref,...defaults,stars:pref.stars,recent:pref.recent,aliases:pref.aliases,theme:pref.theme};save();dismiss();render();toast('已完成');break;
+ default:if(SAMPLE&&a.startsWith('demo'))previewAction(a);else explain(a);
+ }
+}
+theme();render();send({kind:'ready'});
+
+// Only exchange view state and preset scene names with the surrounding demo.
+;(() => {
+  if (window.parent === window) return;
+  const notify = state => window.parent.postMessage({app:'moonlink-sample',state},'*');
+  const phone = document.getElementById('phone');
+  let playing = false;
+  const observe = () => {
+    const screen = document.getElementById(phone ? 'preview' : 'demoView');
+    const active = !!screen && !screen.hidden;
+    if (active !== playing) {
+      playing = active;
+      notify(active ? 'play' : 'stop');
+    }
+  };
+  new MutationObserver(observe).observe(document.body, {attributeFilter:['hidden'],subtree:true,childList:true});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape' && !playing) notify('esc')});
+  if (phone) window.addEventListener('message', e => {
+    if (e.source !== window.parent || playing || !SAMPLE) return;
+    const name = e.data?.scene;
+    if (!['stream','quality','guide'].includes(name)) return;
+    if (modal) cancel();
+    if (name === 'guide') explain('guide');
+    if (name === 'quality') document.querySelector('[data-act="tab:prefs"]').click();
+    if (name === 'stream') connect(samplePeers[0].id);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => notify('ready')));
+})();
+
+</script>
+</body>
+</html>
